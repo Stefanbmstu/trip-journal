@@ -28,9 +28,10 @@ nav a{text-decoration:none}nav a:hover{color:var(--gold)}
 @keyframes rise{from{opacity:0;transform:translateY(34px)}}
 
 .scroll{position:relative;isolation:isolate;margin-block:34px;padding:clamp(34px,5vw,64px) clamp(18px,4.5vw,60px)}
-.scroll:before{content:"";position:absolute;inset:0;z-index:-1;filter:url(#torn) drop-shadow(0 18px 22px #000b);
+.scroll:before{content:"";position:absolute;inset:0;z-index:-1;clip-path:var(--torn,none);
  background:radial-gradient(circle at 12% 18%,#8a5a1c26 0 6%,#0000 14%),radial-gradient(circle at 88% 74%,#8a5a1c30 0 5%,#0000 16%),radial-gradient(circle at 70% 12%,#8a5a1c1c 0 8%,#0000 18%),var(--parch);
  box-shadow:inset 0 0 70px #7a4a14aa,inset 0 0 16px #4a2604cc}
+.scroll:after{content:"";position:absolute;inset:12px;z-index:-2;box-shadow:0 18px 28px #000a;pointer-events:none}
 .nail{position:absolute;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe2a0,#a9741f 50%,#3d2705);box-shadow:0 3px 5px #0008;top:16px;left:16px}
 .nail+.nail{left:auto;right:16px}
 h2{font-size:clamp(38px,5.6vw,68px);color:var(--blood);text-align:center}
@@ -201,4 +202,15 @@ const aim=()=>{
  if(!busy){busy=true;requestAnimationFrame(draw)}
 };
 addEventListener('scroll',aim,{passive:true});addEventListener('resize',aim);aim();
-})();</script><script>try{var t=window.Telegram&&Telegram.WebApp;if(t){t.ready();t.expand();t.disableVerticalSwipes&&t.disableVerticalSwipes();}}catch(e){}</script></body></html>
+})();</script><script>try{var t=window.Telegram&&Telegram.WebApp;if(t){t.ready();t.expand();t.disableVerticalSwipes&&t.disableVerticalSwipes();}}catch(e){}</script><script>
+// рваный край бумаги считается один раз (статичный clip-path вместо живого SVG-фильтра, который дёргался при прокрутке)
+(()=>{let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const edge=n=>{let v=5,a=[];for(let i=0;i<=n;i++){v=Math.min(11,Math.max(0,v+(rnd()-.5)*7));a.push(v.toFixed(1))}return a};
+document.querySelectorAll('.scroll').forEach(el=>{const N=48,t=edge(N),r=edge(N),b=edge(N),l=edge(N),P=[];
+for(let i=0;i<=N;i++)P.push(`${(i*100/N).toFixed(2)}% ${t[i]}px`);
+for(let i=0;i<=N;i++)P.push(`calc(100% - ${r[i]}px) ${(i*100/N).toFixed(2)}%`);
+for(let i=N;i>=0;i--)P.push(`${(i*100/N).toFixed(2)}% calc(100% - ${b[i]}px)`);
+for(let i=N;i>=0;i--)P.push(`${l[i]}px ${(i*100/N).toFixed(2)}%`);
+el.style.setProperty('--torn',`polygon(${P.join(',')})`)})})();
+</script>
+</body></html>
