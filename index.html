@@ -535,10 +535,10 @@ h1 span{font-weight:400;color:var(--muted)}
           +'<div class="body"><p class="when"><span>'+t.period+'</span>'+(plan?'<span class="stamp">план</span>':'')+'</p>'
           +'<h3><a class="open" href="'+(t.demo?'#':t.id+'/')+'">'+t.title+'</a></h3>'
           +'<p class="meta">'+t.length+' · '+n+' '+plural(n,'место','места','мест')+'</p>'
-          +(t.desc?'<p class="desc">'+t.desc+'</p>':'')
+          +(t.desc?'<p class="desc">'+t.desc.replace(/\.$/,'')+'</p>':'')
           +'</div>'
           +'<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
-        a.querySelector('.tile').addEventListener('click',function(e){if(!touchy()&&e.detail>0)return;hap('sel');if(active===t.id&&activeBy==='tile')select(null);else select(t.id,'tile')});
+        a.querySelector('.tile').addEventListener('click',function(e){hap('sel');if(active===t.id&&(activeBy==='tile'||!touchy()))select(null);else select(t.id,'tile')});
         a.addEventListener('pointerdown',function(e){lastPT=e.pointerType},true);
         /* на касании первое нажатие по карточке показывает карту, второе открывает журнал */
         a.querySelector('.open').addEventListener('click',function(e){
