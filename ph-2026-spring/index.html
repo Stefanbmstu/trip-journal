@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇵🇭 Холостяцкий тур · Филиппины 2026</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #f5f5f0;
+  color: #1a1a1a;
+}
+
+/* HEADER */
+.header {
+  background: #1a1a2e;
+  color: #fff;
+  padding: 32px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.header-left h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.header-left h1 span { color: #f9a825; }
+.header-left p {
+  font-size: 14px;
+  color: #9099bb;
+  margin-top: 4px;
+}
+.header-stats {
+  display: flex;
+  gap: 32px;
+}
+.stat { text-align: center; }
+.stat-num { font-size: 26px; font-weight: 800; color: #f9a825; }
+.stat-label { font-size: 11px; color: #9099bb; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+
+/* MAP */
+.map-section {
+  width: 100%;
+  height: 460px;
+  border-bottom: 3px solid #1a1a2e;
+}
+.map-section iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* TIMELINE */
+.timeline-section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+.timeline-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #9099bb;
+  margin-bottom: 32px;
+}
+
+.stop {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 0 20px;
+  margin-bottom: 0;
+  position: relative;
+}
+
+/* Vertical line */
+.stop:not(:last-child) .stop-line {
+  position: absolute;
+  left: 29px;
+  top: 50px;
+  bottom: -1px;
+  width: 2px;
+  background: #e0e0d8;
+  z-index: 0;
+}
+
+/* Number */
+.stop-num-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4px;
+  position: relative;
+  z-index: 1;
+}
+.stop-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Card */
+.stop-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  border: 1px solid #ebebeb;
+}
+
+.stop-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.stop-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+.stop-subtitle {
+  font-size: 12px;
+  color: #9099bb;
+  margin-top: 2px;
+}
+
+.stop-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.meta-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.tag-dates { background: #f0f4ff; color: #4a6cf7; }
+.tag-work  { background: #e8f4fd; color: #1976d2; }
+.tag-fun   { background: #f3e8ff; color: #7c3aed; }
+.tag-tour  { background: #e8f5e9; color: #2e7d32; }
+.tag-transit { background: #fff8e1; color: #f57f17; }
+
+.stop-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.section-block { }
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #bbb;
+  margin-bottom: 6px;
+}
+.section-items { }
+.section-item {
+  font-size: 13px;
+  color: #444;
+  line-height: 1.6;
+  padding-left: 14px;
+  position: relative;
+}
+.section-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ddd;
+}
+
+/* Transport badge between stops */
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0 8px 72px;
+  color: #aaa;
+  font-size: 12px;
+  font-weight: 500;
+}
+.transport-icon { font-size: 16px; }
+.transport-line { flex: 1; height: 1px; background: #e0e0d8; max-width: 200px; }
+
+/* Footer */
+.footer {
+  background: #1a1a2e;
+  color: #9099bb;
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+}
+
+@media(max-width:700px){
+ .header{flex-direction:column;align-items:flex-start;padding:24px 18px;gap:16px}
+ .header-left h1{font-size:22px}
+ .header-stats{gap:20px;flex-wrap:wrap}
+ .map-section{height:320px}
+ .timeline-section{padding:28px 12px 48px}
+ .stop{grid-template-columns:42px 1fr;gap:0 10px}
+ .stop-badge{width:36px;height:36px;font-size:14px}
+ .stop:not(:last-child) .stop-line{left:20px;top:44px}
+ .stop-card{padding:16px}
+ .transport{padding-left:52px;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <h1>🇵🇭 Холостяцкий тур <span>· Филиппины 2026</span></h1>
+    <p>Стефан · 23 апреля — 20 мая</p>
+  </div>
+  <div class="header-stats">
+    <div class="stat"><div class="stat-num">27</div><div class="stat-label">дней</div></div>
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">поселений</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">островов</div></div>
+    <div class="stat"><div class="stat-num">6</div><div class="stat-label">перелётов</div></div>
+  </div>
+</div>
+
+<!-- MAP -->
+<div class="map-section">
+  <iframe
+    src="https://www.google.com/maps/d/embed?mid=1U56wwIDAT8_d-II59xtEpE1jVyzZbfc&ehbc=2E312F&noprof=1"
+    allowfullscreen>
+  </iframe>
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline-section">
+  <div class="timeline-title">Маршрут по дням</div>
+
+  <!-- 1. Манила -->
+  <div class="stop">
+    <div class="stop-line"></div>
+    <div class="stop-num-col">
+      <div class="stop-badge" style="background:#e53935">1</div>
+    </div>
+    <div class="stop-card">
+      <div class="stop-card-header">
+        <div>
+          <div class="stop-name">Манила</div>
+          <div class="stop-subtitle">Luzon · Район Pasay</div>
+        </div>
+        <div class="stop-meta">
+          <span class="meta-tag tag-dates">23 апр · 1 ночь</span>
+          <span class="meta-tag tag-transit">транзит</span>
+        </div>
+      </div>
+      <div class="stop-sections">
+        <div class="section-block">
+          <div class="section-label">Жильё</div>
+          <div class="section-item">Kabayan Hotel Pasay (рядом с NAIA T3)</div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Вечер</div>
+          <div class="section-item">Ermita / Malate — бары, живая музыка</div>
+          <div class="section-item">Intramuros — испанская крепость XVI в.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="transport"><span class="transport-icon">✈️</span> Перелёт Манила → Себу <div class="transport-line"></div></div>
+
+  <!-- 2. Себу -->
+  <div class="stop">
+    <div class="stop-line"></div>
+    <div class="stop-num-col">
+      <div class="stop-badge" style="background:#fb8c00">2</div>
+    </div>
+    <div class="stop-card">
+      <div class="stop-card-header">
+        <div>
+          <div class="stop-name">Себу</div>
+          <div class="stop-subtitle">Cebu Island · Район IT Park (Lahug)</div>
+        </div>
+        <div class="stop-meta">
+          <span class="meta-tag tag-dates">24–27 апр · 3 ночи</span>
+          <span class="meta-tag tag-fun">тусовка</span>
+          <span class="meta-tag tag-tour">экскурсии</span>
+        </div>
+      </div>
+      <div class="stop-sections">
+        <div class="section-block">
+          <div class="section-label">День 1 — вечер (24 апр)</div>
+          <div class="section-item">Заселение, ужин в IT Park, разведка баров</div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">День 2 — город (25 апр)</div>
+          <div class="section-item">Basilica del Santo Niño</div>
+          <div class="section-item">Magellan's Cross (1521)</div>
+          <div class="section-item">Fort San Pedro</div>
+          <div class="section-item">Taoist Temple (Beverley Hills)</div>
+          <div class="section-item">Tops Lookout — закат над городом</div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">День 3 — активности (26 апр)</div>
+          <div class="section-item">Osmena Peak — горный трек</div>
+          <div class="section-item">Heritage of Cebu Monument</div>
+          <div class="section-item">Клубы: Liv Super Club, The Social Bar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="transport"><span class="transport-icon">✈️</span> Перелёт Себу → Пуэрто-Принсеса <div class="transport-line"></div></div>
+
+  <!-- 3. Пуэрто-Принсеса -->
+  <div class="stop">
+    <div class="stop-line"></div>
+    <div class="stop-num-col">
+      <div class="stop-badge" style="background:#43a047">3</div>
+    </div>
+    <div class="stop-card">
+      <div class="stop-card-header">
+        <div>
+          <div class="stop-name">Пуэрто-Принсеса</div>
+          <div class="stop-subtitle">Palawan Island</div>
+        </div>
+        <div class="stop-meta">
+          <span class="meta-tag tag-dates">27–28 апр · 1 ночь</span>
+          <span class="meta-tag tag-tour">туры ✅</span>
+        </div>
+      </div>
+      <div class="stop-sections">
+        <div class="section-block">
+          <div class="section-label">Вечер (27 апр)</div>
+          <div class="section-item">Тур: Светлячки Iwahig — лодка по реке</div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">День (28 апр)</div>
+          <div class="section-item">Тур: Подземная река UNESCO (~8 км по пещере)</div>
+          <div class="section-item">Трансфер в Эль-Нидо включён в тур (~5–6 ч на вэне)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="transport"><span class="transport-icon">🚐</span> Вэн от Подземной реки (Сабанг) → Эль-Нидо (~3–4 ч) <div class="transport-line"></div></div>
+
+  <!-- 4. Эль-Нидо -->
+  <div class="stop">
+    <div class="stop-line"></div>
+    <div class="stop-num-col">
+      <div class="stop-badge" style="background:#00897b">4</div>
+    </div>
+    <div class="stop-card">
+      <div class="stop-card-header">
+        <div>
+          <div class="stop-name">Эль-Нидо</div>
+          <div class="stop-subtitle">Palawan · Район Corong-Corong / центр</div>
+        </div>
+        <div class="stop-meta">
+          <span class="meta-tag tag-dates">28 апр – 3 мая · 5 дней</span>
+          <span class="meta-tag tag-tour">природа</span>
+          <span class="meta-tag tag-fun">тусовка</span>
+        </div>
+      </div>
+      <div class="stop-sections">
+        <div class="section-block">
+          <div class="section-label">Тур C</div>
+          <div class="section-item">Secret Beach</div>
+          <div class="section-item">Hidden Beach</div>
+          <div class="section-item">Matinloc Shrine</div>
+          <div class="section-item">Tapiutan Island</div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Тур D</div>
+          <div class="section-item">Cadlao Lagoon</div>
+          <div class="section-item">Bukal Beach</div>
+          <div class="section-item">Paradise Beach</div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Вечерняя жизнь</div>
+          <div class="section-item">Centro Beach — бары с закатом</div>
+          <div class="section-item">Altrove Bar, Art Cafe</div>
+          <div class="section-item">Ром Tanduay с кокосом в baryo-барах</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="transport"><span class="transport-icon">✈️</span> Перелёт Эль-Нидо → Тагбиларан (Бохол) <div class="transport-line"></div></div>
+
+  <!-- 5. Алона Бич -->
+  <div class="stop">
+    <div class="stop-line"></div>
+    <div class="stop-num-col">
+      <div class="stop-badge" style="background:#8e24aa">5</div>
+    </div>
+    <div class="stop-card">
+      <div class="stop-card-header">
+        <div>
+          <div class="stop-name">Алона Бич, Панглао</div>
+          <div class="stop-subtitle">Panglao Island · Bohol</div>
+        </div>
+        <div class="stop-meta">
+          <span class="meta-tag tag-dates">3–10 мая · 7 ночей</span>
+          <span class="meta-tag tag-work">работа</span>
+          <span class="meta-tag tag-tour">экскурсии</span>
+        </div>
+      </div>
+      <div class="stop-sections">
+        <div class="section-block">
+          <div class="section-label">Работа</div>
+          <div class="section-item">4–8 мая — пн–пт</div>
+          <div class="section-item">Стендап 16:00 PH time</div>
+          <div class="section-item">Нужен стабильный WiFi</div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">9 мая (сб) — выходной</div>
+          <div class="section-item">Круиз по реке Лобок с обедом</div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">10 мая (вс) — выходной</div>
+          <div class="section-item">Лодочный тур (острова, дельфины)</div>
+          <div class="section-item">Тагбиларан — местный колорит, рынок, Blood Compact, церковь Бакалайон</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="transport"><span class="transport-icon">⛴️</span> Паром Тагбиларан → Себу → ✈️ Себу → Катиклан → ⛵ лодка → Боракай <div class="transport-line"></div></div>
+
+  <!-- 6. Боракай -->
+  <div class="stop">
+    <div class="stop-line"></div>
+    <div class="stop-num-col">
+      <div class="stop-badge" style="background:#f4511e">6</div>
+    </div>
+    <div class="stop-card">
+      <div class="stop-card-header">
+        <div>
+          <div class="stop-name">Боракай</div>
+          <div class="stop-subtitle">Boracay Island · White Beach</div>
+        </div>
+        <div class="stop-meta">
+          <span class="meta-tag tag-dates">11–15 мая · 5 ночей</span>
+          <span class="meta-tag tag-fun">тусовка</span>
+          <span class="meta-tag tag-work">работа</span>
+        </div>
+      </div>
+      <div class="stop-sections">
+        <div class="section-block">
+          <div class="section-label">11 мая (пн) — выходной</div>
+          <div class="section-item">Дорога + заселение, первый вечер на White Beach</div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Работа</div>
+          <div class="section-item">12–15 мая — пн–пт</div>
+          <div class="section-item">WiFi в гостинице / кафе IT Park</div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Досуг</div>
+          <div class="section-item">White Beach — 4 км белого песка</div>
+          <div class="section-item">Водный спорт: парасейлинг, кайтсёрфинг</div>
+          <div class="section-item">Ночная жизнь, знакомства, D'Mall</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="transport"><span class="transport-icon">⛵</span> Лодка → Катиклан → ✈️ Себу → 🚐 Мауалбоал <div class="transport-line"></div></div>
+
+  <!-- 7. Мауалбоал -->
+  <div class="stop">
+    <div class="stop-line"></div>
+    <div class="stop-num-col">
+      <div class="stop-badge" style="background:#00acc1">7</div>
+    </div>
+    <div class="stop-card">
+      <div class="stop-card-header">
+        <div>
+          <div class="stop-name">Мауалбоал</div>
+          <div class="stop-subtitle">Cebu Island · Kawasan Falls area</div>
+        </div>
+        <div class="stop-meta">
+          <span class="meta-tag tag-dates">16–17 мая · 1 ночь</span>
+          <span class="meta-tag tag-tour">каньонинг</span>
+        </div>
+      </div>
+      <div class="stop-sections">
+        <div class="section-block">
+          <div class="section-label">16 мая (сб) — приезд</div>
+          <div class="section-item">Боракай → Катиклан → Себу → Мауалбоал</div>
+          <div class="section-item">Ночёвка рядом с водопадами Кавасан</div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">17 мая (вс) — каньонинг</div>
+          <div class="section-item">Каньонинг на водопадах Кавасан (полдня)</div>
+          <div class="section-item">Возвращение в Себу вечером</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="transport"><span class="transport-icon">🚐</span> Вэн Мауалбоал → Себу (~2 ч) <div class="transport-line"></div></div>
+
+  <!-- 8. Себу финал -->
+  <div class="stop">
+    <div class="stop-num-col">
+      <div class="stop-badge" style="background:#e53935">8</div>
+    </div>
+    <div class="stop-card">
+      <div class="stop-card-header">
+        <div>
+          <div class="stop-name">Себу — финал</div>
+          <div class="stop-subtitle">Cebu City · Mactan Airport</div>
+        </div>
+        <div class="stop-meta">
+          <span class="meta-tag tag-dates">17–20 мая · 3 ночи</span>
+          <span class="meta-tag tag-work">работа</span>
+          <span class="meta-tag tag-transit">вылет</span>
+        </div>
+      </div>
+      <div class="stop-sections">
+        <div class="section-block">
+          <div class="section-label">Работа</div>
+          <div class="section-item">18–19 мая — пн–вт</div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Отдых</div>
+          <div class="section-item">Рестораны, IT Park</div>
+          <div class="section-item">Прогулки по городу</div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Вылет</div>
+          <div class="section-item">20 мая — 02:40 ✈️</div>
+          <div class="section-item">Аэропорт Mactan-Cebu International</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Филиппины 2026 · Стефан · 23 апр — 20 мая
+</div>
+
+<script>
+try{var t=window.Telegram&&Telegram.WebApp;if(t){t.ready();t.expand();if(t.BackButton){t.BackButton.show();t.BackButton.onClick(function(){location.href='../'})}}}catch(e){}
+</script>
+</body>
+</html>
