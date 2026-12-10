@@ -484,7 +484,9 @@ h1 span{font-weight:400;color:var(--muted)}
   }
 
   /* карта выезжает сверху, только если основная карта уже прокручена за экран */
-  var lastPT='mouse',stagewrap=$('stagewrap'),peeking=false,peekY=0,leaveT=0;
+  var lastPT='mouse',HOVER=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  function touchy(){return lastPT!=='mouse'||!HOVER}
+  var stagewrap=$('stagewrap'),peeking=false,peekY=0,leaveT=0;
   function mapInView(){var r=stagewrap.getBoundingClientRect();if(r.height<1)return true;var vis=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);return vis/r.height>.9}
   function showPeek(){if(peeking||stage.hidden||mapInView())return;stagewrap.style.height=stage.offsetHeight+'px';stage.classList.add('peek');void stage.offsetWidth;stage.classList.add('in');peeking=true;peekY=window.scrollY}
   function hidePeek(snap){if(!peeking)return;peeking=false;if(snap){stage.classList.add('snap');stage.classList.remove('in','peek','ghost','snap');stagewrap.style.height='';return}stage.classList.remove('in');var done=function(){if(peeking)return;stage.classList.remove('peek','ghost');stagewrap.style.height=''};if(REDUCED)done();else setTimeout(done,520)}
@@ -530,14 +532,14 @@ h1 span{font-weight:400;color:var(--muted)}
           +(t.desc?'<p class="desc">'+t.desc+'</p>':'')
           +'</div>'
           +'<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
-        a.querySelector('.tile').addEventListener('click',function(){hap('sel');if(active===t.id&&activeBy==='tile')select(null);else select(t.id,'tile')});
+        a.querySelector('.tile').addEventListener('click',function(e){if(!touchy()&&e.detail>0)return;hap('sel');if(active===t.id&&activeBy==='tile')select(null);else select(t.id,'tile')});
         a.addEventListener('pointerdown',function(e){lastPT=e.pointerType},true);
         /* на касании первое нажатие по карточке показывает карту, второе открывает журнал */
         a.querySelector('.open').addEventListener('click',function(e){
-          if(lastPT!=='mouse'&&active!==t.id){e.preventDefault();hap('sel');select(t.id,'tile');return}
+          if(touchy()&&!(active===t.id&&activeBy==='tile')){e.preventDefault();hap('sel');select(t.id,'tile');return}
           hap('tap')});
         var tl=a.querySelector('.tile');
-        tl.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;clearTimeout(leaveT);if(active!==t.id)select(t.id,'hover')});
+        tl.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse'||!HOVER)return;clearTimeout(leaveT);if(active!==t.id)select(t.id,'hover')});
         tl.addEventListener('pointerleave',function(e){if(e.pointerType!=='mouse'||activeBy!=='hover')return;clearTimeout(leaveT);leaveT=setTimeout(function(){if(activeBy==='hover')select(null)},140)});
         tl.addEventListener('focus',function(){if(active!==t.id&&tl.matches(':focus-visible'))select(t.id,'focus')});
         tl.addEventListener('blur',function(){if(activeBy==='focus')select(null)});
