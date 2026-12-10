@@ -73,6 +73,7 @@ h1 span{font-weight:400;color:var(--muted)}
 .stage.peek{position:fixed;top:calc(env(safe-area-inset-top,0px) + var(--tg-top));left:0;right:0;width:min(100%,480px);margin:0 auto;box-sizing:border-box;background:var(--bg);box-shadow:0 14px 28px -12px rgba(0,0,0,.32);border-radius:0 0 var(--r) var(--r);transform:translateY(calc(-100% - 24px));opacity:0;transition:transform .5s var(--ease),opacity .3s}
 .stage.peek.in{transform:none;opacity:1}
 .stage.peek.ghost{pointer-events:none}
+.stage.peek.snap{transition:none}
 .map{position:relative;height:var(--map-h);border-radius:var(--r);overflow:hidden;background:var(--sea);box-shadow:inset 0 0 0 1px var(--coast);isolation:isolate;touch-action:pan-y;
   -webkit-user-select:none;user-select:none}
 .map svg.land{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -483,10 +484,10 @@ h1 span{font-weight:400;color:var(--muted)}
   }
 
   /* карта выезжает сверху, только если основная карта уже прокручена за экран */
-  var stagewrap=$('stagewrap'),peeking=false,peekY=0,leaveT=0;
+  var lastPT='mouse',stagewrap=$('stagewrap'),peeking=false,peekY=0,leaveT=0;
   function mapInView(){var r=stagewrap.getBoundingClientRect();if(r.height<1)return true;var vis=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);return vis/r.height>.9}
   function showPeek(){if(peeking||stage.hidden||mapInView())return;stagewrap.style.height=stage.offsetHeight+'px';stage.classList.add('peek');void stage.offsetWidth;stage.classList.add('in');peeking=true;peekY=window.scrollY}
-  function hidePeek(){if(!peeking)return;peeking=false;stage.classList.remove('in');var done=function(){if(peeking)return;stage.classList.remove('peek','ghost');stagewrap.style.height=''};if(REDUCED)done();else setTimeout(done,520)}
+  function hidePeek(snap){if(!peeking)return;peeking=false;if(snap){stage.classList.add('snap');stage.classList.remove('in','peek','ghost','snap');stagewrap.style.height='';return}stage.classList.remove('in');var done=function(){if(peeking)return;stage.classList.remove('peek','ghost');stagewrap.style.height=''};if(REDUCED)done();else setTimeout(done,520)}
   document.addEventListener('click',function(e){if(peeking&&!stage.contains(e.target)&&!e.target.closest('.tile'))select(null)});
   map.addEventListener('click',function(){if(active){hap('sel');select(null)}});
   resetBtn.addEventListener('click',function(e){e.stopPropagation();hap('sel');select(null)});
@@ -530,7 +531,11 @@ h1 span{font-weight:400;color:var(--muted)}
           +'</div>'
           +'<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
         a.querySelector('.tile').addEventListener('click',function(){hap('sel');if(active===t.id&&activeBy==='tile')select(null);else select(t.id,'tile')});
-        a.querySelector('.open').addEventListener('click',function(){hap('tap')});
+        a.addEventListener('pointerdown',function(e){lastPT=e.pointerType},true);
+        /* на касании первое нажатие по карточке показывает карту, второе открывает журнал */
+        a.querySelector('.open').addEventListener('click',function(e){
+          if(lastPT!=='mouse'&&active!==t.id){e.preventDefault();hap('sel');select(t.id,'tile');return}
+          hap('tap')});
         var tl=a.querySelector('.tile');
         tl.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;clearTimeout(leaveT);if(active!==t.id)select(t.id,'hover')});
         tl.addEventListener('pointerleave',function(e){if(e.pointerType!=='mouse'||activeBy!=='hover')return;clearTimeout(leaveT);leaveT=setTimeout(function(){if(activeBy==='hover')select(null)},140)});
@@ -569,7 +574,10 @@ h1 span{font-weight:400;color:var(--muted)}
   }
 
   /* прокрутка просто закрывает выезд, карту не переключает */
-  window.addEventListener('scroll',function(){if(peeking&&Math.abs(window.scrollY-peekY)>56)select(null)},{passive:true});
+  window.addEventListener('scroll',function(){if(!peeking)return;var up=window.scrollY<peekY;
+    /* при прокрутке вверх выезд не уезжает, а без рывка уступает место основной карте, когда та доезжает до него */
+    if(up){if(stagewrap.getBoundingClientRect().top>-6){hidePeek(true);select(null)}}
+    else if(window.scrollY-peekY>56)select(null)},{passive:true});
 
   function measureStage(){var r=map.getBoundingClientRect();W=r.width;H=r.height;document.documentElement.style.setProperty('--stage-h',(stage.offsetHeight)+'px')}
 
