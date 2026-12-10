@@ -65,10 +65,13 @@ h1 span{font-weight:400;color:var(--muted)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .bar.has-seg .chips{margin-right:0}
 
-/* карта: липнет сверху, список едет под ней */
-.stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--tg-top));z-index:10;padding:8px 0 14px;margin:0 calc(var(--pad)*-1);padding-inline:var(--pad);
+/* карта лежит вверху страницы; при нажатии на плитку поездки выезжает сверху (peek) */
+.stagewrap{position:relative}
+.stage{position:relative;z-index:10;padding:8px 0 14px;margin:0 calc(var(--pad)*-1);padding-inline:var(--pad);
   background:linear-gradient(var(--bg) calc(100% - 14px),transparent)}
 .stage[hidden]{display:none}
+.stage.peek{position:fixed;top:calc(env(safe-area-inset-top,0px) + var(--tg-top));left:0;right:0;width:min(100%,480px);margin:0 auto;box-sizing:border-box;background:var(--bg);box-shadow:0 14px 28px -12px rgba(0,0,0,.32);border-radius:0 0 var(--r) var(--r);transform:translateY(calc(-100% - 24px));opacity:0;transition:transform .5s var(--ease),opacity .3s}
+.stage.peek.in{transform:none;opacity:1}
 .map{position:relative;height:var(--map-h);border-radius:var(--r);overflow:hidden;background:var(--sea);box-shadow:inset 0 0 0 1px var(--coast);isolation:isolate;touch-action:pan-y;
   -webkit-user-select:none;user-select:none}
 .map svg.land{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -184,7 +187,7 @@ h1 span{font-weight:400;color:var(--muted)}
       <div class="chips" id="chips" role="group" aria-label="Фильтр по странам"></div>
       <div class="seg" id="seg" role="group" aria-label="Вид"><button type="button" data-v="map" aria-pressed="true">Карта</button><button type="button" data-v="list" aria-pressed="false">Список</button></div>
     </div>
-    <div class="stage" id="stage">
+    <div class="stagewrap" id="stagewrap"><div class="stage" id="stage">
       <div class="map" id="map" role="group" aria-label="Карта поездок">
         <svg class="land" id="msvg" preserveAspectRatio="none" aria-hidden="true">
           <g class="grid" id="grid"></g>
@@ -195,7 +198,7 @@ h1 span{font-weight:400;color:var(--muted)}
         <a class="pill" id="pill" tabindex="-1"><i></i><b></b><em></em><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></a>
         <button class="reset" id="reset" type="button" aria-label="Показать все поездки" tabindex="-1"><span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></span></button>
       </div>
-    </div>
+    </div></div>
     <div id="trips"></div>
     <noscript><p class="meta"><a href="ph-2027-jan/">Корон — Эль-Нидо, январь 2027</a><br><a href="ph-2026-spring/">Филиппины. Весна 2026</a></p></noscript>
   </main>
@@ -204,7 +207,10 @@ h1 span{font-weight:400;color:var(--muted)}
 (function(){
   var tg=window.Telegram&&Telegram.WebApp;
   if(tg){
-    try{tg.ready();tg.expand();}catch(e){}
+    try{tg.ready();tg.expand();
+      /* страницы поездок включают «назад» и гасят свайп вниз; на главной возвращаем обычное закрытие */
+      if(tg.BackButton)tg.BackButton.hide();
+      if(tg.enableVerticalSwipes)tg.enableVerticalSwipes();}catch(e){}
     var sp=tg.initDataUnsafe&&tg.initDataUnsafe.start_param;
     if(sp&&/^[a-z0-9-]+$/.test(sp)){location.replace(sp+'/');return;}
     if(tg.platform&&tg.platform!=='unknown')try{
@@ -439,7 +445,7 @@ h1 span{font-weight:400;color:var(--muted)}
       var ts=tripsOf(k);if(!ts.length)return;
       var i=ts.map(function(t){return t.id}).indexOf(active),next=i<0?ts[0]:ts[i+1];
       hap('sel');
-      if(next){select(next.id,'pin');scrollToCard(next.id)}else select(null);
+      if(next){select(next.id,'pin')}else select(null);
     });
     map.appendChild(b);pins[k]=rec;pinList.push(rec);
   });
@@ -455,6 +461,7 @@ h1 span{font-weight:400;color:var(--muted)}
 
   function select(id,by){
     active=id;activeBy=id?(by||'x'):'';
+    if(!id)hidePeek();
     var t=id&&byId(id);
     pinList.forEach(function(p){
       var on=!!(t&&t.places.indexOf(p.k)>-1);p.on=on;p.el.classList.toggle('on',on);p.el.setAttribute('aria-pressed',on?'true':'false');
@@ -468,12 +475,15 @@ h1 span{font-weight:400;color:var(--muted)}
       pill.setAttribute('aria-label','Открыть журнал: '+t.title)}
     placeRoute();
     fly(t?fit([t]):fit(shown));
+    if(t&&(by==='tile'||by==='hover'||by==='focus'))showPeek();
   }
-  function scrollToCard(id){
-    var row=document.querySelector('.trip[data-id="'+id+'"]');if(!row)return;
-    var r=row.getBoundingClientRect(),sb=stage.getBoundingClientRect().bottom;if(r.top>=sb&&r.bottom<=innerHeight)return;
-    lockUntil=Date.now()+1000;row.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'});
-  }
+
+  /* карта выезжает сверху, только если основная карта уже прокручена за экран */
+  var stagewrap=$('stagewrap'),peeking=false,peekY=0;
+  function mapInView(){var r=stagewrap.getBoundingClientRect();return r.bottom>70&&r.top<innerHeight*.8}
+  function showPeek(){if(peeking||stage.hidden||mapInView())return;stagewrap.style.height=stage.offsetHeight+'px';stage.classList.add('peek');void stage.offsetWidth;stage.classList.add('in');peeking=true;peekY=window.scrollY}
+  function hidePeek(){if(!peeking)return;peeking=false;stage.classList.remove('in');var done=function(){if(peeking)return;stage.classList.remove('peek');stagewrap.style.height=''};if(REDUCED)done();else setTimeout(done,520)}
+  document.addEventListener('click',function(e){if(peeking&&!stage.contains(e.target)&&!e.target.closest('.tile'))select(null)});
   map.addEventListener('click',function(){if(active){hap('sel');select(null)}});
   resetBtn.addEventListener('click',function(e){e.stopPropagation();hap('sel');select(null)});
   pill.addEventListener('click',function(e){e.stopPropagation();hap('tap')});
@@ -515,12 +525,13 @@ h1 span{font-weight:400;color:var(--muted)}
           +(t.desc?'<p class="desc">'+t.desc+'</p>':'')
           +'</div>'
           +'<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
-        a.querySelector('.tile').addEventListener('click',function(){hap('sel');if(active===t.id)select(null);else select(t.id,'tile')});
+        a.querySelector('.tile').addEventListener('click',function(){hap('sel');if(active===t.id&&activeBy==='tile')select(null);else select(t.id,'tile')});
         a.querySelector('.open').addEventListener('click',function(){hap('tap')});
-        a.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&active!==t.id)select(t.id,'hover')});
-        a.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&activeBy==='hover')select(null)});
-        a.addEventListener('focusin',function(){if(active!==t.id)select(t.id,'focus')});
-        a.addEventListener('focusout',function(e){if(!a.contains(e.relatedTarget)&&activeBy==='focus')select(null)});
+        var tl=a.querySelector('.tile');
+        tl.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&active!==t.id)select(t.id,'hover')});
+        tl.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&activeBy==='hover')select(null)});
+        tl.addEventListener('focus',function(){if(active!==t.id&&tl.matches(':focus-visible'))select(t.id,'focus')});
+        tl.addEventListener('blur',function(){if(activeBy==='focus')select(null)});
         sec.appendChild(a);
       });
       listEl.appendChild(sec);
@@ -553,16 +564,8 @@ h1 span{font-weight:400;color:var(--muted)}
     renderList();refreshPins();select(null);window.scrollTo({top:0,behavior:'auto'});
   }
 
-  /* ---- прокрутка списка управляет картой ---- */
-  var ticking=false;
-  function spy(){
-    ticking=false;if(Date.now()<lockUntil||stage.hidden||listEl.classList.contains('roomy'))return;
-    var sb=stage.getBoundingClientRect().bottom,rows=listEl.querySelectorAll('.trip'),pick=null;
-    if(window.scrollY<40){if(activeBy==='spy'){select(null);}return}
-    for(var i=0;i<rows.length;i++){var r=rows[i].getBoundingClientRect();if(r.bottom>sb+36){pick=rows[i];break}}
-    if(pick&&pick.dataset.id!==active){hap('sel');select(pick.dataset.id,'spy')}
-  }
-  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(spy)}},{passive:true});
+  /* прокрутка просто закрывает выезд, карту не переключает */
+  window.addEventListener('scroll',function(){if(peeking&&Math.abs(window.scrollY-peekY)>56)select(null)},{passive:true});
 
   function measureStage(){var r=map.getBoundingClientRect();W=r.width;H=r.height;document.documentElement.style.setProperty('--stage-h',(stage.offsetHeight)+'px')}
 
