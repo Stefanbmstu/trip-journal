@@ -484,19 +484,19 @@ h1 span{font-weight:400;color:var(--muted)}
   }
 
   /* карта выезжает сверху, только если основная карта уже прокручена за экран */
-  var lastPT='mouse',HOVER=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var hideT=0,lastPT='mouse',HOVER=matchMedia('(hover:hover) and (pointer:fine)').matches;
   function touchy(){return lastPT!=='mouse'||!HOVER}
   var stagewrap=$('stagewrap'),peeking=false,peekY=0,leaveT=0;
   function mapInView(){var r=stagewrap.getBoundingClientRect();if(r.height<1)return true;var vis=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);return vis/r.height>.9}
-  function showPeek(){if(peeking||stage.hidden||mapInView())return;stagewrap.style.height=stage.offsetHeight+'px';stage.classList.add('peek');void stage.offsetWidth;stage.classList.add('in');peeking=true;peekY=window.scrollY}
-  function hidePeek(snap){if(!peeking)return;peeking=false;if(snap){stage.classList.add('snap');stage.classList.remove('in','peek','ghost','snap');stagewrap.style.height='';return}var w=stagewrap.getBoundingClientRect(),sr=stage.getBoundingClientRect(),vis=w.bottom>60&&w.top<innerHeight-60;
+  function showPeek(){if(peeking||stage.hidden||mapInView())return;clearTimeout(hideT);stage.style.transform='';stage.style.opacity='';stage.style.transition='';stage.classList.remove('snap');stagewrap.style.height=stage.offsetHeight+'px';stage.classList.add('peek');void stage.offsetWidth;stage.classList.add('in');peeking=true;peekY=window.scrollY}
+  function hidePeek(snap){if(!peeking)return;peeking=false;clearTimeout(hideT);if(snap){stage.classList.add('snap');stage.classList.remove('in','peek','ghost','snap');stagewrap.style.height='';return}var w=stagewrap.getBoundingClientRect(),sr=stage.getBoundingClientRect(),vis=w.bottom>60&&w.top<innerHeight-60;
     var done=function(){if(peeking)return;stage.classList.add('snap');stage.classList.remove('in','peek','ghost');stage.style.transform='';stage.style.opacity='';stage.style.transition='';stagewrap.style.height='';void stage.offsetWidth;stage.classList.remove('snap')};
     if(REDUCED){done();return}
     /* карта возвращается на своё место: плывёт к основной карте, если та на экране, иначе мягко гаснет на месте */
     stage.style.transition='transform .45s var(--ease),opacity .3s ease .12s';
-    if(vis){stage.style.transform='translateY('+Math.round(w.top-sr.top)+'px)';stage.style.opacity='1';setTimeout(done,470)}
-    else{stage.style.transform='translateY(-14px)';stage.style.opacity='0';setTimeout(done,420)}}
-  document.addEventListener('click',function(e){if(peeking&&!stage.contains(e.target)&&!e.target.closest('.tile'))select(null)});
+    if(vis){stage.style.transform='translateY('+Math.round(w.top-sr.top)+'px)';stage.style.opacity='1';hideT=setTimeout(done,470)}
+    else{stage.style.transform='translateY(-14px)';stage.style.opacity='0';hideT=setTimeout(done,420)}}
+  document.addEventListener('click',function(e){if(peeking&&!stage.contains(e.target)&&!e.target.closest('.trip'))select(null)});
   map.addEventListener('click',function(){if(active){hap('sel');select(null)}});
   resetBtn.addEventListener('click',function(e){e.stopPropagation();hap('sel');select(null)});
   pill.addEventListener('click',function(e){e.stopPropagation();hap('tap')});
