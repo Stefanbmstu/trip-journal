@@ -50,6 +50,7 @@ h2{font-size:clamp(38px,5.6vw,68px);color:var(--blood);text-align:center}
 .chart .place:hover .name{fill:var(--blood)}
 .sailer{pointer-events:none;filter:drop-shadow(0 5px 4px #3c1d0377)}
 .rock{animation:rock 3.2s ease-in-out infinite}
+.chart.off .course,.chart.off .rock{animation-play-state:paused}
 @keyframes rock{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .hint{text-align:center;font-size:14px;margin:12px 0 0;opacity:.8}
 
@@ -60,6 +61,8 @@ h2{font-size:clamp(38px,5.6vw,68px);color:var(--blood);text-align:center}
 
 .spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start}
 .atlas{display:grid;gap:28px}
+/* карты с фильтрами и поворотом рисуются один раз на отдельном слое: при прокрутке слой только сдвигается, подписи не пересчитываются и не мерцают */
+.chart,.sticky{will-change:transform;backface-visibility:hidden}
 .atlas .chart:nth-child(1){transform:rotate(-1deg)}.atlas .chart:nth-child(2){transform:rotate(.9deg)}
 .sticky{position:sticky;top:76px}
 .entry{display:grid;grid-template-columns:74px 46px minmax(0,1fr);gap:14px;padding:22px 0;border-bottom:2px dashed #5b3c1877}
@@ -202,6 +205,7 @@ const aim=()=>{
  if(!busy){busy=true;requestAnimationFrame(draw)}
 };
 addEventListener('scroll',aim,{passive:true});addEventListener('resize',aim);aim();
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{map.classList.toggle('off',!e.isIntersecting)}));io.observe(map)}
 })();</script><script>try{var t=window.Telegram&&Telegram.WebApp;if(t){t.ready();t.expand();t.disableVerticalSwipes&&t.disableVerticalSwipes();if(t.BackButton){t.BackButton.show();t.BackButton.onClick(function(){location.href='../'})}}}catch(e){}</script><script>
 // рваный край бумаги считается один раз (статичный clip-path вместо живого SVG-фильтра, который дёргался при прокрутке)
 (()=>{let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
