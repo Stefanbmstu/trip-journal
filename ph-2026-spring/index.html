@@ -63,6 +63,14 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 .hero h1 .s{display:inline-block;margin-top:12px;font-size:clamp(17px,4.4vw,30px);font-weight:600;letter-spacing:-.01em;background:var(--red);padding:.28em .5em .32em;border-radius:6px;transform:rotate(-2deg)}
 .motto{margin-top:22px;font:500 clamp(15px,3.9vw,19px)/1.4 var(--text);max-width:34ch;color:#dfe6ff;text-wrap:balance}
 .motto b{color:var(--sun);font-weight:600}
+.film{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:6px 18px 6px 6px;border-radius:999px;background:var(--blue-night);color:#fff;text-decoration:none;font:600 16px/1.1 var(--cond);letter-spacing:.06em;text-transform:uppercase;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:background .25s var(--ease)}
+.film small{display:block;margin-top:3px;font:500 12px/1 var(--cond);letter-spacing:.08em;color:#b9c6ef}
+.film-i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--sun);color:var(--ink)}
+.film-i svg{width:16px;height:16px;margin-left:2px}
+.film:hover{background:var(--red)}
+.film:hover .film-i{transform:scale(1.06)}
+.film-end{margin-top:16px;background:var(--blue);box-shadow:none}
+.film-end small{color:#dfe6ff}
 
 /* printer slot + master pass */
 .kiosk{position:relative;margin:clamp(36px,7vh,64px) auto 0;max-width:880px}
@@ -133,6 +141,7 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 .pass-master .who dd{margin-top:4px;font:600 17px/1.2 var(--text)}
 .counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px;margin-top:20px;border-top:1px dashed var(--line);padding-top:16px}
 .counts dt{font:600 12px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+@container (max-width:250px){.counts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .counts dd{margin-top:4px;font:600 17px/1.2 var(--text);font-variant-numeric:tabular-nums}
 .board{margin-top:auto;font:600 12px/1.3 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);text-align:center}
 .board a{display:inline-flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--red)}
@@ -141,10 +150,11 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 
 /* ============ ROUTE STRIP ============ */
 .strip{position:sticky;top:0;z-index:20;background:var(--blue-night);border-bottom:1px solid rgba(255,255,255,.12)}
-.strip ol{list-style:none;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:8px max(12px,calc((100vw - 1240px)/2 + 20px));scroll-snap-type:x proximity}
+.strip ol{list-style:none;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;padding:8px max(12px,calc((100vw - 1240px)/2 + 20px));scroll-snap-type:x proximity}
 .strip ol::-webkit-scrollbar{display:none}
-.strip li{flex:none;scroll-snap-align:center;display:flex;align-items:center}
-.strip li+li::before{content:"";width:14px;border-top:2px dotted rgba(255,255,255,.35);margin:0 2px}
+.strip li{flex:1 0 auto;scroll-snap-align:center;display:flex;align-items:center}
+.strip li:first-child{flex:none}
+.strip li+li::before{content:"";flex:1 0 4px;border-top:2px dotted rgba(255,255,255,.35);margin:0 3px}
 .strip a{display:flex;flex-direction:column;align-items:center;min-width:46px;padding:6px 8px 5px;border-radius:8px;text-decoration:none;transition:background .35s var(--ease),color .35s var(--ease)}
 .strip a b{font:800 19px/1 var(--cond);letter-spacing:.02em}
 .strip a span{font:500 11px/1.2 var(--cond);letter-spacing:.06em;color:#9fb0e6;text-transform:uppercase}
@@ -169,8 +179,8 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 .map .ticks text.l{text-anchor:start}
 .map .seas text{font:500 17px/1 var(--cond);letter-spacing:.12em;fill:#a9bcf0;fill-opacity:.8;text-anchor:middle}
 .map .seas text.s{font-size:12.5px;letter-spacing:.12em}
-.map .isl{font:600 14.5px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;fill:#7388c2;text-anchor:middle}
-.map .isl.w{fill:#a9bcf0;fill-opacity:.9}
+.map .isl{font:600 14.5px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;fill:#5a6690;text-anchor:middle}
+.map .isl.w{fill:#dfe6ff}
 .map .scale path{fill:none;stroke:#cfdaf8;stroke-width:1.2}
 .map .scale rect{fill:#cfdaf8}
 .map .scale text{font:500 13px/1 var(--cond);letter-spacing:.04em;fill:#cfdaf8;text-anchor:middle}
@@ -191,6 +201,27 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 .mapcap{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font:600 13px/1.3 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:#b9c6ef}
 .mapcap b{color:var(--sun);font-weight:600}
 .passes{display:flex;flex-direction:column;gap:22px}
+
+/* phone / tablet mini-map */
+.minimap{display:none}
+@media (max-width:1023px){
+  .minimap{display:block;position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;width:min(30vw,140px);padding:0;border:0;border-radius:12px;background:var(--blue-night);color:inherit;
+    box-shadow:0 12px 26px rgba(0,12,50,.5),0 0 0 1.5px rgba(255,255,255,.28);overflow:hidden;cursor:pointer;
+    opacity:0;transform:translateY(18px) scale(.9);transform-origin:100% 100%;pointer-events:none;visibility:hidden;transition:opacity .3s var(--ease),transform .45s var(--ease),visibility 0s .45s}
+  .minimap.show{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .3s var(--ease),transform .45s var(--ease)}
+  .minimap .map{max-height:none}
+  .mm-tag{display:block;padding:5px 6px 6px;font:600 11.5px/1 var(--cond);letter-spacing:.07em;text-transform:uppercase;color:var(--sun);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .minimap.folded{width:auto;border-radius:999px}
+  .minimap.folded .map{display:none}
+  .minimap.folded .mm-tag{padding:11px 16px;font-size:13px}
+  .map.mini .stop rect,.map.mini .stop text{display:none}
+  .map.mini .stop{transform:scale(2.2)}
+  .map.mini .leg.todo{stroke-width:5;stroke-dasharray:6 14}
+  .map.mini .leg.done{stroke-width:7}
+  .map.mini .leg.live{stroke-width:10}
+  .map.mini .mark use,.map.mini .m-surf circle{transform:scale(2.6)}
+  .map.mini .frame{display:none}
+}
 .passes .pw{scroll-margin-top:96px}
 
 .log{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px 22px;margin-top:20px}
@@ -238,8 +269,19 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
   .stamp::before{width:28px;height:8px}
   .stamp:only-child{--x:0;--y:0}
   .barcode{width:84px;height:52px;margin:0}
-  .counts{gap:10px 12px}
+  .counts{gap:12px 10px}
+  .counts dt{letter-spacing:.04em}
+  .strip ol{padding-left:6px;padding-right:6px}
+  .strip li+li::before{flex-basis:2px;margin:0 1px}
+  .strip a{min-width:0;padding:6px 3px 5px}
+  .strip a b{font-size:17px}
+  .strip a span{font-size:10.5px;letter-spacing:.02em}
+  .strip a b.ico svg{width:17px;height:17px}
   .board{display:none}
+}
+@media (max-width:345px){
+  .strip a b{font-size:15.5px}
+  .strip a span{font-size:9.5px}
 }
 @media (min-width:640px){
   .hero{padding-left:36px;padding-right:36px}
@@ -277,7 +319,8 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
     <symbol id="i-dep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.639 10.258l4.83-1.294a2 2 0 1 1 1.035 3.863l-14.489 3.883l-4.45-5.02l2.897-.776l2.45 1.414l2.897-.776l-3.743-6.244l2.898-.777l5.675 5.727"/><path d="M3 21h18"/></symbol>
     <symbol id="i-van" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M16 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M4 17h-2v-11a1 1 0 0 1 1-1h14a5 7 0 0 1 5 7v5h-2m-4 0h-8"/><path d="M16 5l1.5 7l4.5 0"/><path d="M2 10l15 0"/><path d="M7 5l0 5"/><path d="M12 5l0 5"/></symbol>
     <symbol id="i-ferry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h15.293c1.02 0 1.972-.503 2.536-1.34l2.171-3.66h-18.479l-1.521 5"/><path d="M14 8l-1-2"/><path d="M6.107 12.675l1.384-4.675h8l2.675 4.598"/></symbol>
-    <symbol id="i-bangka" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17h14.4a3 3 0 0 0 2.5-1.34l3.1-4.66h-6.23a4 4 0 0 0-1.49 .29l-3.56 1.42a4 4 0 0 1-1.49 .29h-5.73l-1.5 4"/><path d="M6 13l1.5-5"/><path d="M6 8h8l2 3"/></symbol>
+    <symbol id="i-bangka" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h8l-1.5 5h-5z"/><path d="M12 12V5l3.5 2.5H12"/><path d="M2 16.5C4 10.5 20 10.5 22 16.5"/><path d="M1 17.5h3M20 17.5h3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13-8a1 1 0 0 0 0-1.704l-13-8a1 1 0 0 0-1.524 .852z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0"/><path d="M5 12l6 6"/><path d="M5 12l6-6"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l0 14"/><path d="M18 13l-6 6"/><path d="M6 13l6 6"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></symbol>
@@ -293,6 +336,7 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
   <a class="back" href="../"><svg class="i"><use href="#i-arrow"/></svg>Журнал</a>
   <h1><span class="c">Филиппины</span><span class="s">весна 2026</span></h1>
   <p class="motto"><b>Mabuhay!</b> Солнце&nbsp;· Море&nbsp;· Ром&nbsp;и&nbsp;кола&nbsp;· Свобода</p>
+  <a class="film" href="https://t.me/corpfromslums/146" target="_blank" rel="noopener"><span class="film-i"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span>Смотреть фильм<small>3,5 минуты · Telegram</small></span></a>
 
   <div class="kiosk">
     <div class="slot" aria-hidden="true"></div>
@@ -561,6 +605,7 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
             <div class="pt to"><b class="ico"><svg role="img" aria-label="самолёт"><use href="#i-dep"/></svg></b><span>Домой</span></div>
           </div>
           <p class="lede">Paalam, Pilipinas! 27 дней, 8 остановок, 5 островов.</p>
+          <a class="film film-end" href="https://t.me/corpfromslums/146" target="_blank" rel="noopener"><span class="film-i"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span>Фильм о поездке<small>3,5 минуты · Telegram</small></span></a>
         </div>
         <aside class="stub"><span class="sc"><span class="stub-code">CEB</span><span class="stub-date">20.05</span></span><div class="stamps"><span class="stamp">Paalam<small>20.05.26</small></span></div><svg class="barcode" data-code="CEB0520" aria-hidden="true"></svg></aside>
       </article></div>
@@ -597,50 +642,68 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
   var PILL={MNL:[10,-32],CEB:[11,-33],PPS:[11,-7],ENI:[-59,-13],TAG:[-24,11],MPH:[-59,-25],MBL:[-60,-13]};
   var ICON={van:'#i-van',ferry:'#i-ferry',boat:'#i-bangka'};
   function q(a,b,k){var p=P[a],r=P[b],dx=r[0]-p[0],dy=r[1]-p[1];return 'Q'+((p[0]+r[0])/2-dy*k).toFixed(1)+' '+((p[1]+r[1])/2+dx*k).toFixed(1)+' '+r[0]+' '+r[1]}
-  var gl=map.querySelector('.legs'),gs=map.querySelector('.stops'),mark=map.querySelector('.mark'),mPlane=map.querySelector('.m-plane'),mSurf=map.querySelector('.m-surf'),mIco=map.querySelector('.m-ico'),cap=document.querySelector('.mapcap .now');
+  // phone mini-map: a copy of the chart that floats in the corner once the big one has scrolled away
+  var mini=map.cloneNode(true),miniBtn=document.createElement('button');
+  mini.removeAttribute('role');mini.removeAttribute('aria-label');mini.setAttribute('aria-hidden','true');mini.setAttribute('class','map mini');
+  mini.querySelector('clipPath').id='mclip-m';mini.querySelector('[clip-path]').setAttribute('clip-path','url(#mclip-m)');
+  [].forEach.call(mini.querySelectorAll('.ticks,.seas,.isls,.scale'),function(n){n.parentNode.removeChild(n)});
+  miniBtn.type='button';miniBtn.className='minimap';miniBtn.setAttribute('aria-label','Свернуть мини-карту');miniBtn.appendChild(mini);
+  var miniTag=document.createElement('span');miniTag.className='mm-tag';miniTag.setAttribute('aria-hidden','true');miniBtn.appendChild(miniTag);
+  document.body.appendChild(miniBtn);
+  var maps=[map,mini],cap=document.querySelector('.mapcap .now');
+  var V=maps.map(function(m){return {gl:m.querySelector('.legs'),gs:m.querySelector('.stops'),mark:m.querySelector('.mark'),plane:m.querySelector('.m-plane'),surf:m.querySelector('.m-surf'),ico:m.querySelector('.m-ico'),stops:{}}});
+  var gl=V[0].gl;
   function mk(d,c){var p=document.createElementNS(NS,'path');p.setAttribute('d',d);if(c)p.setAttribute('class',c);return p}
   var legs=LEGS.map(function(L){
     var d='M'+P[L[0][0]].join(' '),cuts=[],acc=0;
     L.forEach(function(sg){var one=mk('M'+P[sg[0]].join(' ')+q(sg[0],sg[1],sg[3]));gl.appendChild(one);acc+=one.getTotalLength();gl.removeChild(one);cuts.push([acc,sg[2]]);d+=q(sg[0],sg[1],sg[3])});
-    var p=mk(d,'leg todo');gl.appendChild(p);
-    return {el:p,len:p.getTotalLength(),cuts:cuts,to:L[L.length-1][1]};
+    var els=V.map(function(v){var p=mk(d,'leg todo');v.gl.appendChild(p);return p});
+    return {el:els[0],els:els,len:els[0].getTotalLength(),cuts:cuts,to:L[L.length-1][1]};
   });
-  var stopEl={};
   ['MNL','CEB','PPS','ENI','TAG','MPH','MBL'].forEach(function(c){
-    var g=document.createElementNS(NS,'g'),x=P[c][0],y=P[c][1],lx=x+PILL[c][0],ly=y+PILL[c][1];
-    g.setAttribute('class','stop');g.style.transformOrigin=x+'px '+y+'px';
-    g.innerHTML='<rect x="'+lx+'" y="'+ly+'" width="48" height="25" rx="4"/><text x="'+(lx+24)+'" y="'+(ly+18.5)+'">'+c+'</text><circle cx="'+x+'" cy="'+y+'" r="6"/>';
-    gs.appendChild(g);stopEl[c]=g;
+    var x=P[c][0],y=P[c][1],lx=x+PILL[c][0],ly=y+PILL[c][1];
+    V.forEach(function(v){
+      var g=document.createElementNS(NS,'g');
+      g.setAttribute('class','stop');g.style.transformOrigin=x+'px '+y+'px';
+      g.innerHTML='<rect x="'+lx+'" y="'+ly+'" width="48" height="25" rx="4"/><text x="'+(lx+24)+'" y="'+(ly+18.5)+'">'+c+'</text><circle cx="'+x+'" cy="'+y+'" r="6"/>';
+      v.gs.appendChild(g);v.stops[c]=g;
+    });
   });
   var current=0,raf;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function setLeg(i){
     if(i===current)return;current=i;
     legs.forEach(function(l,j){
-      var n=j+1;l.el.style.transition='none';
-      if(n<i){l.el.setAttribute('class','leg done');l.el.style.strokeDasharray='';l.el.style.strokeDashoffset=''}
-      else if(n===i){l.el.setAttribute('class','leg live');l.el.style.strokeDasharray=l.len;l.el.style.strokeDashoffset=reduce?0:l.len;
-        if(!reduce){l.el.getBoundingClientRect();l.el.style.transition='stroke-dashoffset 1.4s cubic-bezier(.16,1,.3,1)';l.el.style.strokeDashoffset=0}}
-      else{l.el.setAttribute('class','leg todo');l.el.style.strokeDasharray='';l.el.style.strokeDashoffset=''}
+      var n=j+1;
+      l.els.forEach(function(el){
+        el.style.transition='none';
+        if(n<i){el.setAttribute('class','leg done');el.style.strokeDasharray='';el.style.strokeDashoffset=''}
+        else if(n===i){el.setAttribute('class','leg live');el.style.strokeDasharray=l.len;el.style.strokeDashoffset=reduce?0:l.len;
+          if(!reduce){el.getBoundingClientRect();el.style.transition='stroke-dashoffset 1.4s cubic-bezier(.16,1,.3,1)';el.style.strokeDashoffset=0}}
+        else{el.setAttribute('class','leg todo');el.style.strokeDasharray='';el.style.strokeDashoffset=''}
+      });
     });
     var to=legs[i-1].to;
-    Object.keys(stopEl).forEach(function(c){stopEl[c].classList.toggle('on',c===to)});
-    cap.textContent=NAMES[i];
+    V.forEach(function(v){Object.keys(v.stops).forEach(function(c){v.stops[c].classList.toggle('on',c===to)})});
+    cap.textContent=NAMES[i];miniTag.textContent=NAMES[i];
     fly(legs[i-1]);
     document.querySelectorAll('.strip a').forEach(function(a){var n=+a.dataset.i;a.classList.toggle('on',n===i);a.classList.toggle('done',n<i);if(n===i&&a.scrollIntoView&&a.parentNode.parentNode.scrollWidth>a.parentNode.parentNode.clientWidth){var ol=a.parentNode.parentNode;ol.scrollTo({left:a.parentNode.offsetLeft-ol.clientWidth/2+a.parentNode.clientWidth/2,behavior:reduce?'auto':'smooth'})}});
   }
   function place(l,t){
     var at=t*l.len,mode='air';for(var k=0;k<l.cuts.length;k++){if(at<=l.cuts[k][0]+.01){mode=l.cuts[k][1];break}}
-    var pt=l.el.getPointAtLength(at);
+    var pt=l.el.getPointAtLength(at),rot=null;
     if(mode==='air'){
       var a=l.el.getPointAtLength(Math.max(0,at-1)),b=l.el.getPointAtLength(Math.min(l.len,at+1));
-      mPlane.setAttribute('transform','rotate('+(Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI).toFixed(1)+')');
-      mPlane.style.display='';mSurf.style.display='none';
-    }else{mIco.setAttribute('href',ICON[mode]);mPlane.style.display='none';mSurf.style.display=''}
-    mark.setAttribute('transform','translate('+pt.x.toFixed(1)+' '+pt.y.toFixed(1)+')');
+      rot='rotate('+(Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI).toFixed(1)+')';
+    }
+    V.forEach(function(v){
+      if(rot){v.plane.setAttribute('transform',rot);v.plane.style.display='';v.surf.style.display='none'}
+      else{v.ico.setAttribute('href',ICON[mode]);v.plane.style.display='none';v.surf.style.display=''}
+      v.mark.setAttribute('transform','translate('+pt.x.toFixed(1)+' '+pt.y.toFixed(1)+')');
+    });
   }
   function fly(l){
-    cancelAnimationFrame(raf);mark.setAttribute('opacity',1);
+    cancelAnimationFrame(raf);V.forEach(function(v){v.mark.setAttribute('opacity',1)});
     var END=l.to==='OUT'?1:.9;
     if(reduce){place(l,END);return}
     var t0=performance.now(),D=1400;
@@ -657,9 +720,19 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
   }else{passes.forEach(function(p){p.classList.add('stamped')})}
   setLeg(1);
 
+  // mini-map shows on phones and tablets while the passes are on screen and the big map is not; a tap folds it to a label
+  var mapOn=true,passesOn=false;
+  function mm(){miniBtn.classList.toggle('show',!mapOn&&passesOn)}
+  miniBtn.addEventListener('click',function(){var f=miniBtn.classList.toggle('folded');miniBtn.setAttribute('aria-label',f?'Развернуть мини-карту':'Свернуть мини-карту')});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){mapOn=es[0].isIntersecting;mm()}).observe(map);
+    new IntersectionObserver(function(es){passesOn=es[0].isIntersecting;mm()},{rootMargin:'0px 0px -30% 0px'}).observe(document.querySelector('.passes'));
+  }
+
   // Telegram mini app: back button to the journal
   document.addEventListener('DOMContentLoaded',function(){
-    try{var t=window.Telegram&&Telegram.WebApp;if(t){t.ready();t.expand();if(t.BackButton){t.BackButton.show();t.BackButton.onClick(function(){location.href='../'})}}}catch(e){}
+    try{var t=window.Telegram&&Telegram.WebApp;if(t){t.ready();t.expand();if(t.BackButton){t.BackButton.show();t.BackButton.onClick(function(){location.href='../'})}
+      if(t.initData&&t.openTelegramLink)document.querySelectorAll('a.film').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();t.openTelegramLink(a.href)})})}}catch(e){}
   });
 })();
 </script>
