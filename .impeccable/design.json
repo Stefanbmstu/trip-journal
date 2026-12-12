@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T12:27:51+00:00",
+  "title": "Design System: Travel journal (ph-trip)",
+  "scope": "All tokens and components here belong to the spring 2026 Philippines page (ph-2026-spring/index.html) only. Each trip page owns its own world; these are not site-wide.",
+  "extensions": {
+    "colorMeta": {
+      "flag-blue": {
+        "role": "primary",
+        "displayName": "Flag Blue",
+        "tonalRamp": [
+          "#00133d",
+          "#001d5c",
+          "#00287c",
+          "#0038a8",
+          "#2a5bc4",
+          "#5a82d6",
+          "#9cb3e8",
+          "#dce5f8"
+        ]
+      },
+      "blue-deep": {
+        "role": "primary",
+        "displayName": "Blue Deep",
+        "tonalRamp": [
+          "#00112f",
+          "#001a4d",
+          "#002369",
+          "#002c86",
+          "#2650a0",
+          "#5878bc",
+          "#98aedb",
+          "#dae2f3"
+        ]
+      },
+      "blue-night": {
+        "role": "primary",
+        "displayName": "Blue Night",
+        "tonalRamp": [
+          "#020a20",
+          "#04123a",
+          "#061e5c",
+          "#1a3474",
+          "#3c5490",
+          "#6c80b0",
+          "#a5b2d2",
+          "#e0e5f1"
+        ]
+      },
+      "flag-red": {
+        "role": "secondary",
+        "displayName": "Flag Red",
+        "tonalRamp": [
+          "#3d0409",
+          "#640812",
+          "#8f0c1b",
+          "#ce1126",
+          "#de4252",
+          "#e97884",
+          "#f3b1b8",
+          "#fbe3e5"
+        ]
+      },
+      "stamp-red": {
+        "role": "secondary",
+        "displayName": "Stamp Red",
+        "tonalRamp": [
+          "#370308",
+          "#5c0610",
+          "#8a0a18",
+          "#b80e20",
+          "#cf4250",
+          "#df7a84",
+          "#efb3b9",
+          "#f9e4e6"
+        ]
+      },
+      "sun-yellow": {
+        "role": "tertiary",
+        "displayName": "Sun Yellow",
+        "tonalRamp": [
+          "#4a3c00",
+          "#7a6300",
+          "#ad8e04",
+          "#e0b90c",
+          "#fcd116",
+          "#fddd5a",
+          "#feeb9c",
+          "#fff8de"
+        ]
+      },
+      "ticket-paper": {
+        "role": "neutral",
+        "displayName": "Ticket Paper",
+        "tonalRamp": [
+          "#1b1e27",
+          "#3a3f50",
+          "#5d6478",
+          "#868ca0",
+          "#b0b5c6",
+          "#d6d9e4",
+          "#eceff8",
+          "#f7f8fc"
+        ]
+      },
+      "stub-paper": {
+        "role": "neutral",
+        "displayName": "Stub Paper",
+        "tonalRamp": [
+          "#1a1d26",
+          "#383d4e",
+          "#5a6176",
+          "#83899e",
+          "#acb2c4",
+          "#d0d5e3",
+          "#eceff8",
+          "#f6f7fb"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#0a1636",
+          "#1c2a50",
+          "#34426a",
+          "#4f5c84",
+          "#6e7aa0",
+          "#959fbe",
+          "#c0c7dc",
+          "#e8ebf3"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "tonalRamp": [
+          "#141a2c",
+          "#252e4e",
+          "#3c4a72",
+          "#56648c",
+          "#7480a6",
+          "#9aa4c2",
+          "#c4cadd",
+          "#eaedf4"
+        ]
+      },
+      "ink-label": {
+        "role": "neutral",
+        "displayName": "Ink Label",
+        "tonalRamp": [
+          "#1a1f33",
+          "#2f3756",
+          "#454f76",
+          "#5a6690",
+          "#7782a8",
+          "#9ca5c3",
+          "#c6cbdd",
+          "#ebedf4"
+        ]
+      },
+      "rule-line": {
+        "role": "neutral",
+        "displayName": "Rule Line",
+        "tonalRamp": [
+          "#22283a",
+          "#3e4660",
+          "#5f6884",
+          "#838ca8",
+          "#a8b0c8",
+          "#d5dbea",
+          "#e6eaf3",
+          "#f4f6fa"
+        ]
+      },
+      "chart-sea": {
+        "role": "primary",
+        "displayName": "Chart Sea",
+        "tonalRamp": [
+          "#022d8c",
+          "#06359a",
+          "#0a3ea6",
+          "#0f47b3",
+          "#1550c0",
+          "#4677d0",
+          "#88a6e2",
+          "#d4e0f6"
+        ]
+      },
+      "motto-tint": {
+        "role": "neutral",
+        "displayName": "Motto Tint",
+        "tonalRamp": [
+          "#1c2440",
+          "#38446e",
+          "#5a689c",
+          "#8091c4",
+          "#a8b6e2",
+          "#c8d3f4",
+          "#dfe6ff",
+          "#f3f6ff"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "tonalRamp": [
+          "#1f2433",
+          "#454b5e",
+          "#6e7488",
+          "#989db0",
+          "#c0c4d3",
+          "#e2e5ee",
+          "#f5f6fa",
+          "#ffffff"
+        ]
+      },
+      "chart-label-land": {
+        "role": "neutral",
+        "displayName": "Chart Label, Land (3.19:1 on #f2f5fd; map annotation only)",
+        "tonalRamp": [
+          "#1c2340",
+          "#323e6a",
+          "#4d5c94",
+          "#7388c2",
+          "#94a5d4",
+          "#b6c3e3",
+          "#d6def1",
+          "#f0f3fa"
+        ]
+      },
+      "chart-label-water": {
+        "role": "neutral",
+        "displayName": "Chart Label, Water (3.79:1 solid, 3.36:1 at .9, 2.97:1 at .8 on #1550c0; map annotation only)",
+        "tonalRamp": [
+          "#1a2440",
+          "#344470",
+          "#5468a4",
+          "#7d92d2",
+          "#a9bcf0",
+          "#c3d1f5",
+          "#dce5fa",
+          "#f2f6fe"
+        ]
+      },
+      "night-text": {
+        "role": "neutral",
+        "displayName": "Night Text",
+        "tonalRamp": [
+          "#1a2238",
+          "#343f62",
+          "#55628c",
+          "#7a88b4",
+          "#9eacd6",
+          "#b9c6ef",
+          "#d6def7",
+          "#f0f3fd"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display (Unbounded)",
+        "purpose": "Trip title in the hero; Unbounded 600 also for the red date tag and the farewell lede."
+      },
+      "headline": {
+        "displayName": "IATA Code",
+        "purpose": "Three-letter codes on leg passes; scaled versions on stub, master route chain, strip and map flags."
+      },
+      "title": {
+        "displayName": "Lede",
+        "purpose": "One-line lede on each pass, max 52ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Day-log items."
+      },
+      "label": {
+        "displayName": "Field Label",
+        "purpose": "Uppercase spaced pass field labels in Ink Label."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "Rubber-stamp words."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ticket-on-table",
+        "value": "filter: drop-shadow(0 14px 22px rgba(0,12,50,.38))",
+        "purpose": "Every pass wrapper; follows the punched notches."
+      },
+      {
+        "name": "printer-slot",
+        "value": "inset 0 3px 6px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.25)",
+        "purpose": "Kiosk printer slot well."
+      },
+      {
+        "name": "livery-hairline",
+        "value": "0 0 0 1px #d5dbea, 0 1px 2px rgba(10,22,54,.12)",
+        "purpose": "Flag livery block in pass header."
+      },
+      {
+        "name": "stamp-double-rule",
+        "value": "inset 0 0 0 1.5px #eceff8, inset 0 0 0 3px currentColor",
+        "purpose": "Inner second rule of a rubber stamp."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Default easing: master pass print, strip state, desktop pass lift."
+      },
+      {
+        "name": "print",
+        "value": "1.5s ease-out-expo, 0.35s delay, translateY(-104%) to 0",
+        "purpose": "Master pass slides out of the printer slot on load."
+      },
+      {
+        "name": "slam",
+        "value": "0.5s cubic-bezier(.2,1.6,.4,1); second stamp +160ms",
+        "purpose": "Stamp lands from scale 1.9 with blur when 45% of its pass is visible."
+      },
+      {
+        "name": "leg-fly",
+        "value": "1400ms, ease-out quart (1-(1-t)^4)",
+        "purpose": "Marker travels the live map arc."
+      },
+      {
+        "name": "sun-turn",
+        "value": "160s linear infinite rotation",
+        "purpose": "Hero sun rays."
+      },
+      {
+        "name": "strip-state",
+        "value": "0.35s ease-out-expo on background and color",
+        "purpose": "Route strip stop changes."
+      },
+      {
+        "name": "pass-lift",
+        "value": "0.5s; translateY(-4px) rotate(-.4deg); >=1024px hover only",
+        "purpose": "Desktop pass hover."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition off; stamps and map shown finished",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "max-width: 639px"
+      },
+      {
+        "name": "tablet",
+        "value": "640px"
+      },
+      {
+        "name": "desktop",
+        "value": "1024px"
+      },
+      {
+        "name": "column",
+        "value": "1240px max content"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Boarding Pass",
+      "kind": "card",
+      "refersTo": "pass",
+      "description": "Leg pass in flag livery: header with flag block and blue/red rule, codes, fields, perforated stub with stamp and barcode.",
+      "html": "<article class=\"ds-pass\"><div class=\"ds-main\"><div class=\"ds-head\"><span class=\"ds-livery\"></span><span class=\"ds-kind\">Талон <em>2 / 8</em></span><span class=\"ds-mode\">Перелёт</span></div><div class=\"ds-route\"><div><b>MNL</b><span>Манила</span></div><div class=\"ds-via\"></div><div class=\"ds-to\"><b>CEB</b><span>Себу</span></div></div><dl class=\"ds-fields\"><div><dt>Даты</dt><dd>24–27 апр</dd></div><div><dt>Ночей</dt><dd>3</dd></div></dl></div><aside class=\"ds-stub\"><b>CEB</b><span>24.04</span><span class=\"ds-stamp\">Тусовка<small>26.04.26</small></span></aside></article>",
+      "css": ".ds-pass{display:grid;grid-template-columns:minmax(0,1fr) 120px;max-width:560px;background:#f7f8fc;color:#0a1636;border-radius:16px;filter:drop-shadow(0 14px 22px rgba(0,12,50,.38));font-family:'Golos Text',system-ui,sans-serif;transition:transform .5s cubic-bezier(.16,1,.3,1);-webkit-mask:radial-gradient(circle 11px at calc(100% - 120px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - 120px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 11px at calc(100% - 120px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - 120px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}.ds-pass:hover{transform:translateY(-4px) rotate(-.4deg)}.ds-main{padding:0 22px 22px}.ds-head{position:relative;display:flex;align-items:center;gap:12px;height:46px;margin:0 -22px 18px}.ds-head::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#0038a8 50%,#ce1126 50%)}.ds-livery{width:68px;height:34px;margin-left:16px;border-radius:2px;background:linear-gradient(#0038a8 50%,#ce1126 50%);box-shadow:0 0 0 1px #d5dbea}.ds-kind,.ds-mode{font:600 13px/1.1 'Fira Sans Extra Condensed','Arial Narrow',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#3c4a72}.ds-kind em{font-style:normal;color:#5a6690}.ds-mode{margin-left:auto;margin-right:22px;color:#0038a8}.ds-route{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:10px}.ds-route b{display:block;font:800 64px/.86 'Fira Sans Extra Condensed','Arial Narrow',sans-serif}.ds-route span{display:block;margin-top:6px;font-size:14px;color:#3c4a72}.ds-to{text-align:right}.ds-to b{color:#0038a8}.ds-via{height:24px;margin-bottom:34px;border-top:2px dashed rgba(206,17,38,.55);transform:translateY(12px)}.ds-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:12px 18px;margin:20px 0 0;padding-top:16px;border-top:1px dashed #d5dbea}.ds-fields dt{font:600 12px/1 'Fira Sans Extra Condensed','Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5a6690}.ds-fields dd{margin:5px 0 0;font:600 16px/1.25 'Golos Text',system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-stub{display:flex;flex-direction:column;align-items:center;gap:10px;padding:58px 12px 18px;background:#eceff8 radial-gradient(circle 1.6px,#5a6690 98%,#0000) 0 0/2px 11px repeat-y}.ds-stub b{font:800 40px/.9 'Fira Sans Extra Condensed','Arial Narrow',sans-serif}.ds-stub>span{font:600 14px/1 'Fira Sans Extra Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;color:#3c4a72}.ds-stamp{display:inline-flex;flex-direction:column;align-items:center;gap:3px;margin-top:24px;padding:7px 13px;border:3px solid currentColor;border-radius:10px;color:#b80e20;font:800 16px/1 'Fira Sans Extra Condensed','Arial Narrow',sans-serif;letter-spacing:.07em;text-transform:uppercase;transform:rotate(-9deg);box-shadow:inset 0 0 0 1.5px #eceff8,inset 0 0 0 3px currentColor;mix-blend-mode:multiply}.ds-stamp small{font:700 11px/1 'Fira Sans Extra Condensed','Arial Narrow',sans-serif;letter-spacing:.1em}"
+    },
+    {
+      "name": "Rubber Stamp (red)",
+      "kind": "custom",
+      "refersTo": "stamp-red",
+      "description": "Double-ruled red rubber stamp with three stars and a date, multiply-blended onto stub paper.",
+      "html": "<div class=\"ds-stub-bg\"><span class=\"ds-stamp-r\"><i>★★★</i>Транзит<small>23.04.26</small></span></div>",
+      "css": ".ds-stub-bg{display:grid;place-items:center;padding:28px;background:#eceff8}.ds-stamp-r{display:inline-flex;flex-direction:column;align-items:center;gap:3px;padding:7px 13px;border:3px solid currentColor;border-radius:10px;color:#b80e20;font:800 18px/1 'Fira Sans Extra Condensed','Arial Narrow',sans-serif;letter-spacing:.07em;text-transform:uppercase;transform:rotate(-9deg);box-shadow:inset 0 0 0 1.5px #eceff8,inset 0 0 0 3px currentColor;mix-blend-mode:multiply;transition:transform .5s cubic-bezier(.2,1.6,.4,1)}.ds-stamp-r:hover{transform:rotate(-9deg) scale(1.06)}.ds-stamp-r i{font-style:normal;font-size:9px;letter-spacing:.2em}.ds-stamp-r small{font:700 12.5px/1 'Fira Sans Extra Condensed','Arial Narrow',sans-serif;letter-spacing:.1em}"
+    },
+    {
+      "name": "Rubber Stamp (blue)",
+      "kind": "custom",
+      "refersTo": "stamp-blue",
+      "description": "Second stamp on a stub, flag blue, tilted the other way.",
+      "html": "<div class=\"ds-stub-bg2\"><span class=\"ds-stamp-b\"><i>★★★</i>Экскурсии</span></div>",
+      "css": ".ds-stub-bg2{display:grid;place-items:center;padding:28px;background:#eceff8}.ds-stamp-b{display:inline-flex;flex-direction:column;align-items:center;gap:3px;padding:7px 13px;border:3px solid currentColor;border-radius:10px;color:#0038a8;font:800 18px/1 'Fira Sans Extra Condensed','Arial Narrow',sans-serif;letter-spacing:.07em;text-transform:uppercase;transform:rotate(7deg);box-shadow:inset 0 0 0 1.5px #eceff8,inset 0 0 0 3px currentColor;mix-blend-mode:multiply}.ds-stamp-b i{font-style:normal;font-size:9px;letter-spacing:.2em}"
+    },
+    {
+      "name": "Route Strip",
+      "kind": "nav",
+      "refersTo": "route-strip-stop",
+      "description": "Sticky blue-night strip of stop codes; visited codes turn sun, active stop is a sun chip.",
+      "html": "<nav class=\"ds-strip\"><ol><li><a href=\"#\" class=\"ds-done\"><b>MNL</b><span>23.04</span></a></li><li><a href=\"#\" class=\"ds-done\"><b>CEB</b><span>24.04</span></a></li><li><a href=\"#\" class=\"ds-on\"><b>PPS</b><span>27.04</span></a></li><li><a href=\"#\"><b>ENI</b><span>28.04</span></a></li></ol></nav>",
+      "css": ".ds-strip{background:#061e5c;border-bottom:1px solid rgba(255,255,255,.12);color:#fff}.ds-strip ol{list-style:none;display:flex;gap:2px;margin:0;padding:8px 12px}.ds-strip li{display:flex;align-items:center}.ds-strip li+li::before{content:'';width:14px;border-top:2px dotted rgba(255,255,255,.35);margin:0 2px}.ds-strip a{display:flex;flex-direction:column;align-items:center;min-width:46px;padding:6px 8px 5px;border-radius:8px;color:inherit;text-decoration:none;transition:background .35s cubic-bezier(.16,1,.3,1),color .35s cubic-bezier(.16,1,.3,1)}.ds-strip b{font:800 19px/1 'Fira Sans Extra Condensed','Arial Narrow',sans-serif;letter-spacing:.02em}.ds-strip span{font:500 11px/1.2 'Fira Sans Extra Condensed','Arial Narrow',sans-serif;letter-spacing:.06em;color:#9fb0e6}.ds-strip a:hover{background:rgba(255,255,255,.1)}.ds-strip a:focus-visible{outline:2px solid #fcd116;outline-offset:3px}.ds-strip a.ds-done b{color:#fcd116}.ds-strip a.ds-on{background:#fcd116;color:#0a1636}.ds-strip a.ds-on b{color:#0a1636}.ds-strip a.ds-on span{color:#3c4a72}"
+    },
+    {
+      "name": "Back Link",
+      "kind": "button",
+      "refersTo": "back-link",
+      "description": "Condensed uppercase link back to the journal, pill hit area.",
+      "html": "<div class=\"ds-blue\"><a class=\"ds-back\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12l14 0\"/><path d=\"M5 12l6 6\"/><path d=\"M5 12l6-6\"/></svg>Журнал</a></div>",
+      "css": ".ds-blue{background:#0038a8;padding:20px}.ds-back{display:inline-flex;align-items:center;gap:8px;color:#fff;font:600 15px/1 'Fira Sans Extra Condensed','Arial Narrow',sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:10px 14px 10px 10px;border-radius:999px;transition:background .2s}.ds-back:hover{background:rgba(255,255,255,.12)}.ds-back:focus-visible{outline:2px solid #fcd116;outline-offset:3px}"
+    },
+    {
+      "name": "Date Tag",
+      "kind": "chip",
+      "refersTo": "date-tag",
+      "description": "Red tilted Unbounded label under the hero title.",
+      "html": "<div class=\"ds-blue2\"><span class=\"ds-tag\">весна 2026</span></div>",
+      "css": ".ds-blue2{background:#0038a8;padding:24px}.ds-tag{display:inline-block;color:#fff;font:600 26px/.92 'Unbounded','Arial Black',sans-serif;letter-spacing:-.01em;background:#ce1126;padding:.28em .5em .32em;border-radius:6px;transform:rotate(-2deg)}"
+    },
+    {
+      "name": "Hero Title",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Unbounded 800 trip title on the flag-blue field with the sun behind.",
+      "html": "<div class=\"ds-hero\"><span class=\"ds-sun\"></span><h1>Филиппины</h1><p><b>Mabuhay!</b> Солнце · Море · Ром и кола · Свобода</p></div>",
+      "css": ".ds-hero{position:relative;overflow:hidden;isolation:isolate;background:#0038a8;color:#fff;padding:120px 24px 28px}.ds-sun{position:absolute;z-index:-1;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#fcd116 30%,transparent 31%),repeating-conic-gradient(#fcd116 0 6deg,transparent 6deg 45deg)}.ds-hero h1{margin:0;font:800 64px/.92 'Unbounded','Arial Black',sans-serif;letter-spacing:-.03em}.ds-hero p{margin:18px 0 0;font:500 17px/1.4 'Golos Text',system-ui,sans-serif;color:#dfe6ff}.ds-hero b{color:#fcd116;font-weight:600}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Boarding passes in Philippine flag livery",
+    "overview": "This project is a lifelong travel journal: one self-contained `index.html` per trip, plus a home page that lists trips by year on a map. The site has **no shared visual system for trip pages**. Product principle 1 is binding: each trip is its own world, and one trip's look is never copied onto another. What ties the trips together is the home page, which gives each trip an accent colour (spring 2026: `#17705f`, January 2027: `#bf4a2a`) and links to it; every trip page in turn carries a back link to the journal.\n\nThe trip is told as a stack of boarding passes, one per leg, printed on white ticket stock and laid on a drenched Philippine-blue ground. The flag supplies the entire palette and its devices: blue for the field, red for ink stamps, arrows and the livery stripe, sun yellow for the eight-ray sun and for whatever is live on the route. The page opens on a master pass that prints out of a kiosk slot under a slowly turning sun, then hands over to a sticky route strip and a hand-drawn SVG chart of the archipelago, where each leg's arc draws as its pass comes into view and the pass's rubber stamp slams onto its stub.\n\nDensity is ticket-like: big IATA codes, small spaced condensed caps for field labels, tabular numbers, dashed perforation rules. The prose is short (a one-line lede per pass, then a terse day log). There are no photographs; the map, the flag mark, the sun and the stamps carry all the imagery.",
+    "keyCharacteristics": [
+      "Drenched flag-blue ground in three depths (field, journey, night bars); white ticket stock on top.",
+      "Every pass carries a flag livery block and a blue/red split rule in its header.",
+      "Giant condensed IATA codes as the headline voice; Unbounded only for the trip title and the farewell line.",
+      "Perforated stub with punched notches, a real Code 128 barcode, and red or blue rubber stamps.",
+      "Sun yellow marks \"live\" state only: active strip stop, live map arc, travelling marker.",
+      "One slam per pass; finished state shown under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Flag-Only Palette Rule",
+        "body": "Every hue on the page comes from the Philippine flag (blue, red, white, sun yellow) or is a tonal step of one. No fourth hue, no gradients other than the hard 50/50 blue/red header rule.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sun Means Live Rule",
+        "body": "Sun yellow on the route marks the present: the active stop, the live arc, the moving marker. Do not use it for static decoration inside the journey band.",
+        "section": "colors"
+      },
+      {
+        "name": "The Code Is the Headline Rule",
+        "body": "On a leg pass the largest type is always the pair of three-letter codes, departure in Ink and arrival in Flag Blue. Place names sit beneath them in body type, never above.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Paper Layer Rule",
+        "body": "Passes are the only raised surface. Strip, map and footer are flat bands of the blue field.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep every hue on the page within the flag: #0038a8 family, #ce1126 / #b80e20, #fcd116, paper and ink.",
+      "Do give every pass the livery header: flag block plus the 50/50 blue/red 3px rule.",
+      "Do set codes in Fira Sans Extra Condensed 800 and labels in its 600 at 12px/0.1em uppercase in Ink Label.",
+      "Do reserve Sun Yellow on the route for live and completed state.",
+      "Do stamp each pass once on arrival and show the finished state under reduced motion.",
+      "Do generate barcodes as real Code 128 from the stub code, not as decorative stripes."
+    ],
+    "donts": [
+      "Don't fall back to a vertical timeline of rounded cards with coloured dots, or embed a Google map.",
+      "Don't add photographs, stand-in or otherwise.",
+      "Don't add a second raised surface or any shadow beyond the one ticket drop shadow and the slot well.",
+      "Don't lighten field labels below #5a6690 on stub paper.",
+      "Don't use the chart label colours (#7388c2, #a9bcf0) outside map annotation; both are under 4.5:1 on their grounds.",
+      "Don't carry these tokens, the livery, or the boarding-pass form onto another trip page or the home page."
+    ]
+  }
+}

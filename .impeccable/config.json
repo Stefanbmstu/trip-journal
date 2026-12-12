@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "ph-2026-spring/index.html"
+        ],
+        "createdAt": "2026-12-12T11:47:49.125Z",
+        "reason": "Claude decided: .head is a pass header where the flag livery block is meant to sit flush against the header rule; text itself has 12px+ inset"
+      }
+    ]
+  }
+}

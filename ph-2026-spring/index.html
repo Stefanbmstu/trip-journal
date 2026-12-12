@@ -1,577 +1,666 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>🇵🇭 Филиппины · Весна 2026</title>
+<meta name="description" content="Филиппины, 23 апреля — 20 мая 2026: восемь остановок, пять островов, шесть перелётов">
+<meta name="theme-color" content="#0038a8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Crect x='-20' y='-20' width='40' height='40' rx='9' fill='%230038a8'/%3E%3Cg fill='%23fcd116'%3E%3Ccircle r='7'/%3E%3Cpath d='M0-17 2.4-8H-2.4zM0 17 2.4 8H-2.4zM-17 0-8 2.4V-2.4zM17 0 8 2.4V-2.4zM-12-12-4.3-7.6-7.6-4.3zM12 12 4.3 7.6 7.6 4.3zM12-12 7.6-4.3 4.3-7.6zM-12 12-7.6 4.3-4.3 7.6z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/unbounded-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fira-sans-extra-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* Fonts: Fontsource 5.3.1 (OFL-1.1), latin + cyrillic only; licences in fonts/ */
+@font-face{font-family:"Unbounded";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/unbounded-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Unbounded";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/unbounded-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Unbounded";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/unbounded-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Fira Sans Extra Condensed";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/fira-sans-extra-condensed-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Fira Sans Extra Condensed";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/fira-sans-extra-condensed-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Fira Sans Extra Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fira-sans-extra-condensed-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Fira Sans Extra Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fira-sans-extra-condensed-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Fira Sans Extra Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/fira-sans-extra-condensed-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Fira Sans Extra Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/fira-sans-extra-condensed-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/golos-text-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/golos-text-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/golos-text-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/golos-text-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/golos-text-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/golos-text-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --blue:#0038a8; --blue-deep:#002c86; --blue-night:#061e5c;
+  --red:#ce1126; --sun:#fcd116;
+  --paper:#f7f8fc; --paper-2:#eceff8;
+  --ink:#0a1636; --ink-2:#3c4a72; --ink-3:#5a6690;
+  --line:#d5dbea;
+  --cond:"Fira Sans Extra Condensed","Arial Narrow",sans-serif;
+  --display:"Unbounded","Arial Black",sans-serif;
+  --text:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --stub:120px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:var(--sun) var(--blue-night);-webkit-text-size-adjust:100%}
+body{font-family:var(--text);color:#fff;background:var(--blue);line-height:1.5;overflow-x:hidden;caret-color:var(--red)}
+::selection{background:var(--sun);color:var(--ink)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:1em;height:1em;flex:none}
+svg:not(.map){stroke-width:2}
+svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 
-body {
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  background: #f5f5f0;
-  color: #1a1a1a;
-}
+/* ============ HERO ============ */
+.hero{position:relative;overflow:hidden;padding:max(18px,env(safe-area-inset-top)) 20px 24px;isolation:isolate}
+.sun{position:absolute;z-index:-1;width:min(96vw,780px);aspect-ratio:1;right:-32vw;top:-36vw;color:var(--sun);opacity:.95}
+.sun g.rays{transform-origin:0 0;animation:turn 160s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.back{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:10px 14px 10px 10px;margin-left:-10px;border-radius:999px;transition:background .2s}
+.back:hover{background:rgba(255,255,255,.12)}
+.hero h1{margin-top:clamp(150px,40vw,190px);font-family:var(--display);font-weight:800;line-height:.92;letter-spacing:-.03em}
+.hero h1 .c{display:block;font-size:clamp(40px,11.6vw,96px)}
+.hero h1 .s{display:inline-block;margin-top:12px;font-size:clamp(17px,4.4vw,30px);font-weight:600;letter-spacing:-.01em;background:var(--red);padding:.28em .5em .32em;border-radius:6px;transform:rotate(-2deg)}
+.motto{margin-top:22px;font:500 clamp(15px,3.9vw,19px)/1.4 var(--text);max-width:34ch;color:#dfe6ff;text-wrap:balance}
+.motto b{color:var(--sun);font-weight:600}
 
-/* HEADER */
-.header {
-  background: #1a1a2e;
-  color: #fff;
-  padding: 32px 48px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-.header-left h1 {
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-}
-.header-left h1 span { color: #f9a825; }
-.header-left p {
-  font-size: 14px;
-  color: #9099bb;
-  margin-top: 4px;
-}
-.header-stats {
-  display: flex;
-  gap: 32px;
-}
-.stat { text-align: center; }
-.stat-num { font-size: 26px; font-weight: 800; color: #f9a825; }
-.stat-label { font-size: 11px; color: #9099bb; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+/* printer slot + master pass */
+.kiosk{position:relative;margin:clamp(36px,7vh,64px) auto 0;max-width:880px}
+.slot{height:14px;border-radius:8px;background:var(--blue-night);box-shadow:inset 0 3px 6px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.25);margin:0 -6px;position:relative;z-index:2}
+.feed{overflow:hidden;margin:-7px -44px -26px;padding:0 44px 60px}
+.pass-master{animation:print 1.5s var(--ease) .35s both}
+@keyframes print{from{transform:translateY(-104%)}to{transform:none}}
 
-/* MAP */
-.map-section {
-  width: 100%;
-  height: 460px;
-  border-bottom: 3px solid #1a1a2e;
-}
-.map-section iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-  display: block;
-}
+/* ============ PASS (shared) ============ */
+.pw{filter:drop-shadow(0 14px 22px rgba(0,12,50,.38))}
+.pass{--px:calc(100% - var(--stub));position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--stub);background:var(--paper);color:var(--ink);border-radius:16px;
+  -webkit-mask:radial-gradient(circle 11px at var(--px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at var(--px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 11px at var(--px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at var(--px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.main{padding:0 22px 22px;min-width:0}
+.head{position:relative;display:flex;align-items:center;gap:12px;margin:0 -22px 18px;padding:0 22px 0 0;height:46px}
+.head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--blue) 50%,var(--red) 50%)}
+.livery{flex:none;width:68px;height:34px;margin-left:16px;border-radius:2px;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(10,22,54,.12)}
+.kind{font:600 13px/1.1 var(--cond);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
+.kind em{font-style:normal;color:var(--ink-3)}
+.mode{margin-left:auto;display:flex;align-items:center;gap:6px;font:600 13px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--blue);white-space:nowrap}
+.mode svg{width:20px;height:20px}
+.route{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;align-items:end;gap:10px}
+.pt b{display:block;font:800 clamp(50px,14vw,80px)/.86 var(--cond);letter-spacing:-.01em}
+.pt.to b{color:var(--blue)}
+.pt span{display:block;margin-top:6px;font:500 14px/1.2 var(--text);color:var(--ink-2)}
+.pt.to{text-align:right}
+.pt b.ico svg{width:.8em;height:.8em;color:var(--red);vertical-align:-.04em}
+.strip a b.ico svg{width:19px;height:19px;display:block}
+.via{position:relative;height:24px;margin-bottom:34px;color:var(--red)}
+.via::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed currentColor;opacity:.55}
+.via svg{position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%);background:var(--paper);padding:0 2px;box-sizing:content-box}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:12px 18px;margin-top:20px;padding-top:16px;border-top:1px dashed var(--line)}
+.fields dt{font:600 12px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.fields .w{grid-column:span 2}
+.fields dd{margin-top:5px;font:600 16px/1.25 var(--text);font-variant-numeric:tabular-nums}
+.stub{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:58px 12px 18px;background:var(--paper-2);
+  background-image:radial-gradient(circle 1.6px,var(--ink-3) 98%,#0000) ;background-size:2px 11px;background-repeat:repeat-y;background-position:0 0}
+.stub-code{font:800 40px/.9 var(--cond)}
+.stub-date{font:600 14px/1 var(--cond);letter-spacing:.08em;color:var(--ink-2)}
+.barcode{width:100%;height:46px;margin-top:auto;color:var(--ink)}
 
-/* TIMELINE */
-.timeline-section {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 48px 24px 64px;
-}
-.timeline-title {
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #9099bb;
-  margin-bottom: 32px;
-}
+/* stamps */
+.stamps{position:relative;width:100%;min-height:128px;display:grid;place-items:center;z-index:2}
+.stamp{grid-area:1/1;display:inline-flex;flex-direction:column;align-items:center;gap:3px;padding:7px 13px 7px;border:3px solid currentColor;border-radius:10px;color:#b80e20;white-space:nowrap;
+  font:800 18px/1 var(--cond);letter-spacing:.07em;text-transform:uppercase;transform:rotate(var(--r,-9deg)) translate(var(--x,0),var(--y,0));
+  box-shadow:inset 0 0 0 1.5px var(--paper-2),inset 0 0 0 3px currentColor;mix-blend-mode:multiply;
+  -webkit-mask:var(--grain);mask:var(--grain)}
+.stamp small{font:700 12.5px/1 var(--cond);letter-spacing:.1em}
+.stamp::before{content:"";width:34px;height:10px;margin-bottom:1px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 10'%3E%3Cg id='s'%3E%3Cpath d='M5 0l1.18 3.38 3.58.07-2.85 2.17 1.03 3.43L5 7.02 2.06 9.05l1.03-3.43L.24 3.45l3.58-.07z'/%3E%3C/g%3E%3Cuse href='%23s' x='12'/%3E%3Cuse href='%23s' x='24'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 10'%3E%3Cg id='s'%3E%3Cpath d='M5 0l1.18 3.38 3.58.07-2.85 2.17 1.03 3.43L5 7.02 2.06 9.05l1.03-3.43L.24 3.45l3.58-.07z'/%3E%3C/g%3E%3Cuse href='%23s' x='12'/%3E%3Cuse href='%23s' x='24'/%3E%3C/svg%3E") center/contain no-repeat}
+.stamp.b{color:var(--blue);--r:7deg;--x:6px;--y:36px}
+.stamp.a{--y:-28px;--x:-4px}
+.stamp:only-child{--y:0}
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.45'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.js .pass:not(.stamped) .stamp{opacity:0;transform:rotate(calc(var(--r,-9deg) - 10deg)) translate(var(--x,0),var(--y,0)) scale(1.9)}
+.pass.stamped .stamp{animation:slam .5s cubic-bezier(.2,1.6,.4,1) both}
+.pass.stamped .stamp.b{animation-delay:.16s}
+@keyframes slam{0%{opacity:0;transform:rotate(calc(var(--r,-9deg) - 10deg)) translate(var(--x,0),var(--y,0)) scale(1.9);filter:blur(3px)}60%{opacity:1;filter:none}100%{opacity:1;transform:rotate(var(--r,-9deg)) translate(var(--x,0),var(--y,0)) scale(1)}}
 
-.stop {
-  display: grid;
-  grid-template-columns: 60px 1fr;
-  gap: 0 20px;
-  margin-bottom: 0;
-  position: relative;
-}
+/* master pass specifics */
+.pass-master .route-chain{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font:800 clamp(30px,8.4vw,52px)/1 var(--cond);letter-spacing:-.005em}
+.route-chain i{display:inline-block;width:.42em;height:.42em;color:var(--red);font-style:normal}
+.route-chain i svg{width:100%;height:100%;display:block;stroke-width:3.2}
+.route-chain span:nth-child(4n+1){color:var(--blue)}
+.pass-master .who{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:16px}
+.pass-master .who dt{font:600 12px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.pass-master .who dd{margin-top:4px;font:600 17px/1.2 var(--text)}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px;margin-top:20px;border-top:1px dashed var(--line);padding-top:16px}
+.counts dt{font:600 12px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.counts dd{margin-top:4px;font:600 17px/1.2 var(--text);font-variant-numeric:tabular-nums}
+.board{margin-top:auto;font:600 12px/1.3 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);text-align:center}
+.board a{display:inline-flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--red)}
+.board svg{width:22px;height:22px;animation:nudge 2.4s var(--ease) infinite}
+@keyframes nudge{0%,60%,100%{transform:none}30%{transform:translateY(5px)}}
 
-/* Vertical line */
-.stop:not(:last-child) .stop-line {
-  position: absolute;
-  left: 29px;
-  top: 50px;
-  bottom: -1px;
-  width: 2px;
-  background: #e0e0d8;
-  z-index: 0;
-}
+/* ============ ROUTE STRIP ============ */
+.strip{position:sticky;top:0;z-index:20;background:var(--blue-night);border-bottom:1px solid rgba(255,255,255,.12)}
+.strip ol{list-style:none;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:8px max(12px,calc((100vw - 1240px)/2 + 20px));scroll-snap-type:x proximity}
+.strip ol::-webkit-scrollbar{display:none}
+.strip li{flex:none;scroll-snap-align:center;display:flex;align-items:center}
+.strip li+li::before{content:"";width:14px;border-top:2px dotted rgba(255,255,255,.35);margin:0 2px}
+.strip a{display:flex;flex-direction:column;align-items:center;min-width:46px;padding:6px 8px 5px;border-radius:8px;text-decoration:none;transition:background .35s var(--ease),color .35s var(--ease)}
+.strip a b{font:800 19px/1 var(--cond);letter-spacing:.02em}
+.strip a span{font:500 11px/1.2 var(--cond);letter-spacing:.06em;color:#9fb0e6;text-transform:uppercase}
+.strip a:hover{background:rgba(255,255,255,.1)}
+.strip a.on{background:var(--sun);color:var(--ink)}
+.strip a.on span{color:var(--ink-2)}
+.strip a.done b{color:var(--sun)}
 
-/* Number */
-.stop-num-col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 4px;
-  position: relative;
-  z-index: 1;
+/* ============ JOURNEY ============ */
+.journey{position:relative;padding:28px 14px 40px;background:var(--blue-deep);
 }
-.stop-badge {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  font-weight: 800;
-  color: #fff;
-  flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-}
+.journey-in{max-width:1240px;margin:0 auto}
+.mapbox{margin:0 0 28px}
+.map{display:block;width:100%;height:auto;max-height:78vh}
+.map .sea{fill:#1550c0}
+.map .depth path{stroke:none}
+.map .d1{fill:#0f47b3}.map .d2{fill:#0a3ea6}.map .d3{fill:#06359a}.map .d4{fill:#022d8c}
+.map .grat{fill:none;stroke:#fff;stroke-opacity:.12;stroke-width:.8}
+.map .land{fill:#f2f5fd;stroke:#9fb4ea;stroke-width:.6;stroke-linejoin:round}
+.map .frame{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.5}
+.map .ticks text{font:500 13px/1 var(--cond);letter-spacing:.04em;fill:#9fb4ea;text-anchor:middle}
+.map .ticks text.l{text-anchor:start}
+.map .seas text{font:500 17px/1 var(--cond);letter-spacing:.12em;fill:#a9bcf0;fill-opacity:.8;text-anchor:middle}
+.map .seas text.s{font-size:12.5px;letter-spacing:.12em}
+.map .isl{font:600 14.5px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;fill:#7388c2;text-anchor:middle}
+.map .isl.w{fill:#a9bcf0;fill-opacity:.9}
+.map .scale path{fill:none;stroke:#cfdaf8;stroke-width:1.2}
+.map .scale rect{fill:#cfdaf8}
+.map .scale text{font:500 13px/1 var(--cond);letter-spacing:.04em;fill:#cfdaf8;text-anchor:middle}
+.map .leg{fill:none;stroke-linecap:round}
+.map .leg.todo{stroke:#fff;stroke-opacity:.5;stroke-width:1.6;stroke-dasharray:2 6}
+.map .leg.done{stroke:var(--sun);stroke-width:2}
+.map .leg.live{stroke:var(--sun);stroke-width:3.4}
+.map .stop circle{fill:var(--paper);stroke:var(--red);stroke-width:3}
+.map .stop.on circle{fill:var(--sun);stroke:var(--ink)}
+.map .stop rect{fill:var(--red)}
+.map .stop text{font:800 18px/1 var(--cond);letter-spacing:.06em;fill:#fff;text-anchor:middle}
+.map .stop.on rect{fill:var(--ink)}
+.map .stop.on text{fill:var(--sun)}
+.map .mark{color:var(--sun);stroke-width:2.2}
+.map .m-plane use{color:var(--sun);stroke:var(--blue-night);stroke-width:1.2;paint-order:stroke}
+.map .m-surf circle{fill:var(--sun);stroke:var(--blue-night);stroke-width:1.5}
+.map .m-surf use{color:var(--ink)}
+.mapcap{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font:600 13px/1.3 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:#b9c6ef}
+.mapcap b{color:var(--sun);font-weight:600}
+.passes{display:flex;flex-direction:column;gap:22px}
+.passes .pw{scroll-margin-top:96px}
 
-/* Card */
-.stop-card {
-  background: #fff;
-  border-radius: 14px;
-  padding: 20px 24px;
-  margin-bottom: 20px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
-  border: 1px solid #ebebeb;
-}
+.log{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px 22px;margin-top:20px}
+.log h3{font:600 13px/1.2 var(--cond);letter-spacing:.09em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.log ul{list-style:none}
+.log li{position:relative;padding-left:16px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.log li+li{margin-top:3px}
+.log li::before{content:"";position:absolute;left:0;top:.72em;width:8px;border-top:2px solid var(--blue);opacity:.6}
+.lede{margin-top:18px;font:500 17px/1.45 var(--text);color:var(--ink);max-width:52ch}
 
-.stop-card-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 12px;
-  gap: 16px;
-  flex-wrap: wrap;
-}
+/* final pass */
+.fly .pt.to b{color:var(--red)}
+.fly .lede{font-family:var(--display);font-weight:600;font-size:clamp(18px,4.6vw,24px);letter-spacing:-.01em;line-height:1.32}
 
-.stop-name {
-  font-size: 18px;
-  font-weight: 700;
-  color: #1a1a2e;
-}
-.stop-subtitle {
-  font-size: 12px;
-  color: #9099bb;
-  margin-top: 2px;
-}
+/* ============ FOOT ============ */
+.foot{padding:48px 20px max(40px,env(safe-area-inset-bottom));text-align:center;background:var(--blue-night);color:#b9c6ef;font:500 14px/1.6 var(--text)}
+.foot .back{margin:0 0 14px;color:#fff}
+.foot svg.sunmini{width:44px;height:44px;color:var(--sun);display:block;margin:0 auto 14px}
 
-.stop-meta {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  align-items: flex-start;
+/* ============ RESPONSIVE ============ */
+@media (max-width:639px){
+  .pass{--stub:auto;grid-template-columns:minmax(0,1fr);
+    -webkit-mask:radial-gradient(circle 11px at 0 calc(100% - 128px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% calc(100% - 128px),#0000 98%,#000) right/51% 100% no-repeat;
+    mask:radial-gradient(circle 11px at 0 calc(100% - 128px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% calc(100% - 128px),#0000 98%,#000) right/51% 100% no-repeat}
+  .main{padding:0 18px 20px}
+  .head{margin:0 -18px 16px;padding-right:18px;height:42px;gap:10px}
+  .livery{width:60px;height:30px;margin-left:14px}
+  .kind{letter-spacing:.06em}
+  .map .isl{font-size:17px;letter-spacing:.05em}
+  .map .seas text{font-size:22px;letter-spacing:.08em}
+  .map .ticks text,.map .scale text{font-size:17px}
+  .map .stop{transform:scale(1.4)}
+  .map .mark use,.map .m-surf circle{transform:scale(1.35)}
+  .map .leg.todo{stroke-width:2.4;stroke-dasharray:3 8}
+  .map .leg.done{stroke-width:3}
+  .map .leg.live{stroke-width:4.6}
+  .stub{height:128px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;
+    background-size:11px 2px;background-repeat:repeat-x;background-position:0 0}
+  .stub .sc{display:flex;flex-direction:column;gap:6px}
+  .stub-code{font-size:36px}
+  .stamps{width:auto;flex:1;min-height:0}
+  .stamp.b{--x:16px;--y:31px}
+  .stamp.a{--y:-25px;--x:-12px}
+  .stamp{font-size:16px;padding:5px 10px 6px}
+  .stamp::before{width:28px;height:8px}
+  .stamp:only-child{--x:0;--y:0}
+  .barcode{width:84px;height:52px;margin:0}
+  .counts{gap:10px 12px}
+  .board{display:none}
 }
-.meta-tag {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 20px;
-  white-space: nowrap;
+@media (min-width:640px){
+  .hero{padding-left:36px;padding-right:36px}
+  .motto{max-width:none}
+  .journey{padding:36px 28px 56px}
+  .stub .sc{display:contents}
+  .stamps{width:calc(100% + 50px);margin:auto 0 auto -50px;min-height:150px}
+  .stub::after{content:"";position:absolute;left:0;right:0;top:43px;height:3px;background:var(--red)}
 }
-.tag-dates { background: #f0f4ff; color: #4a6cf7; }
-.tag-work  { background: #e8f4fd; color: #1976d2; }
-.tag-fun   { background: #f3e8ff; color: #7c3aed; }
-.tag-tour  { background: #e8f5e9; color: #2e7d32; }
-.tag-transit { background: #fff8e1; color: #f57f17; }
-
-.stop-sections {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-  margin-top: 12px;
+@media (min-width:1024px){
+  .hero{padding:24px max(40px,calc((100vw - 1240px)/2 + 20px)) 28px}
+  .kiosk{margin-left:0}
+  .sun{right:-170px;top:-250px}
+  .hero h1{margin-top:clamp(56px,9vh,96px)}
+  .journey-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:start}
+  .mapbox{position:sticky;top:84px;margin:0}
+  .map{max-height:calc(100vh - 140px);margin:0 auto}
+  .passes{gap:28px}
+  .pw{transition:transform .5s var(--ease)}
+  .pw:hover{transform:translateY(-4px) rotate(-.4deg)}
 }
-
-.section-block { }
-.section-label {
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  color: #bbb;
-  margin-bottom: 6px;
-}
-.section-items { }
-.section-item {
-  font-size: 13px;
-  color: #444;
-  line-height: 1.6;
-  padding-left: 14px;
-  position: relative;
-}
-.section-item::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 9px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #ddd;
-}
-
-/* Transport badge between stops */
-.transport {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 0 8px 72px;
-  color: #aaa;
-  font-size: 12px;
-  font-weight: 500;
-}
-.transport-icon { font-size: 16px; }
-.transport-line { flex: 1; height: 1px; background: #e0e0d8; max-width: 200px; }
-
-/* Footer */
-.footer {
-  background: #1a1a2e;
-  color: #9099bb;
-  text-align: center;
-  padding: 20px;
-  font-size: 12px;
-}
-
-@media(max-width:700px){
- .header{flex-direction:column;align-items:flex-start;padding:24px 18px;gap:16px}
- .header-left h1{font-size:22px}
- .header-stats{gap:20px;flex-wrap:wrap}
- .map-section{height:320px}
- .timeline-section{padding:28px 12px 48px}
- .stop{grid-template-columns:42px 1fr;gap:0 10px}
- .stop-badge{width:36px;height:36px;font-size:14px}
- .stop:not(:last-child) .stop-line{left:20px;top:44px}
- .stop-card{padding:16px}
- .transport{padding-left:52px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .pass:not(.stamped) .stamp{opacity:1;transform:rotate(var(--r,-9deg)) translate(var(--x,0),var(--y,0))}
 }
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
-<div class="header">
-  <div class="header-left">
-    <h1>🇵🇭 Филиппины <span>· Весна 2026</span></h1>
-    <p>Стефан · 23 апреля — 20 мая</p>
-  </div>
-  <div class="header-stats">
-    <div class="stat"><div class="stat-num">27</div><div class="stat-label">дней</div></div>
-    <div class="stat"><div class="stat-num">8</div><div class="stat-label">поселений</div></div>
-    <div class="stat"><div class="stat-num">5</div><div class="stat-label">островов</div></div>
-    <div class="stat"><div class="stat-num">6</div><div class="stat-label">перелётов</div></div>
-  </div>
-</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2-7h-4l-2 2h-3l2-4l-2-4h3l2 2h4l-2-7h3l4 7"/></symbol>
+    <symbol id="i-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15.157 11.81l4.83 1.295a2 2 0 1 1-1.036 3.863l-14.489-3.882l-1.345-6.572l2.898 .776l1.414 2.45l2.898 .776l-.12-7.279l2.898 .777l2.052 7.797"/><path d="M3 21h18"/></symbol>
+    <symbol id="i-dep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.639 10.258l4.83-1.294a2 2 0 1 1 1.035 3.863l-14.489 3.883l-4.45-5.02l2.897-.776l2.45 1.414l2.897-.776l-3.743-6.244l2.898-.777l5.675 5.727"/><path d="M3 21h18"/></symbol>
+    <symbol id="i-van" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M16 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M4 17h-2v-11a1 1 0 0 1 1-1h14a5 7 0 0 1 5 7v5h-2m-4 0h-8"/><path d="M16 5l1.5 7l4.5 0"/><path d="M2 10l15 0"/><path d="M7 5l0 5"/><path d="M12 5l0 5"/></symbol>
+    <symbol id="i-ferry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h15.293c1.02 0 1.972-.503 2.536-1.34l2.171-3.66h-18.479l-1.521 5"/><path d="M14 8l-1-2"/><path d="M6.107 12.675l1.384-4.675h8l2.675 4.598"/></symbol>
+    <symbol id="i-bangka" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17h14.4a3 3 0 0 0 2.5-1.34l3.1-4.66h-6.23a4 4 0 0 0-1.49 .29l-3.56 1.42a4 4 0 0 1-1.49 .29h-5.73l-1.5 4"/><path d="M6 13l1.5-5"/><path d="M6 8h8l2 3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0"/><path d="M5 12l6 6"/><path d="M5 12l6-6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l0 14"/><path d="M18 13l-6 6"/><path d="M6 13l6 6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0"/><path d="M15 16l4-4"/><path d="M15 8l4 4"/></symbol>
+    <symbol id="i-plane-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M12.868 2.504l3.712 6.496h3.42a3 3 0 0 1 0 6h-3.42l-3.712 6.496a1 1 0 0 1-.868 .504h-3a1 1 0 0 1-.962-1.275l1.636-5.725h-2.26l-1.707 1.707a1 1 0 0 1-.707 .293h-3a1 1 0 0 1-.894-1.447l1.776-3.553l-1.776-3.553a1 1 0 0 1 .894-1.447h3a1 1 0 0 1 .707 .293l1.707 1.707h2.26l-1.636-5.725a1 1 0 0 1 .962-1.275h3a1 1 0 0 1 .868 .504"/></symbol>
+    <symbol id="i-sun" viewBox="-19.5 -19.5 39 39"><g fill="currentColor"><circle r="9"/><g id="sr4"><g id="sr2"><path id="sr1" d="m0 0-3.164-15.909.945-.946zl-1.169-17.831L0-19l1.169 1.169zl2.219-16.855.945.946z"/><use href="#sr1" transform="scale(-1)"/></g><use href="#sr2" transform="rotate(90)"/></g><use href="#sr4" transform="rotate(45)"/></g></symbol>
+    <symbol id="flag" viewBox="-28 -45 180 90"><path fill="#0038a8" d="m-28-45h180V0L0 44z"/><path fill="#ce1126" d="m0 0h152v45H-28z"/><path fill="#fff" d="m49.942 0L-28 45v-90z"/><g fill="#fcd116" color="#fcd116"><use href="#i-sun" x="-19.5" y="-19.5" width="39" height="39"/><path id="fstar" d="m40.942 0-3.382 1.176L37.487 4.755l-2.163-2.853-3.427 1.037L33.942 0l-2.045-2.939 3.427 1.037 2.163-2.853L37.56-1.176z"/><use href="#fstar" transform="rotate(120,-2.019,0)"/><use href="#fstar" transform="rotate(240,-2.019,0)"/></g></symbol>
+  </defs>
+</svg>
 
-<!-- MAP -->
-<div class="map-section">
-  <iframe
-    src="https://www.google.com/maps/d/embed?mid=1U56wwIDAT8_d-II59xtEpE1jVyzZbfc&ehbc=2E312F&noprof=1"
-    allowfullscreen>
-  </iframe>
-</div>
+<header class="hero" data-i="1">
+  <svg class="sun" viewBox="-19.5 -19.5 39 39" aria-hidden="true"><g class="rays"><use href="#i-sun" x="-19.5" y="-19.5" width="39" height="39"/></g></svg>
+  <a class="back" href="../"><svg class="i"><use href="#i-arrow"/></svg>Журнал</a>
+  <h1><span class="c">Филиппины</span><span class="s">весна 2026</span></h1>
+  <p class="motto"><b>Mabuhay!</b> Солнце&nbsp;· Море&nbsp;· Ром&nbsp;и&nbsp;кола&nbsp;· Свобода</p>
 
-<!-- TIMELINE -->
-<div class="timeline-section">
-  <div class="timeline-title">Маршрут по дням</div>
-
-  <!-- 1. Манила -->
-  <div class="stop">
-    <div class="stop-line"></div>
-    <div class="stop-num-col">
-      <div class="stop-badge" style="background:#e53935">1</div>
-    </div>
-    <div class="stop-card">
-      <div class="stop-card-header">
-        <div>
-          <div class="stop-name">Манила</div>
-          <div class="stop-subtitle">Luzon · Район Pasay</div>
-        </div>
-        <div class="stop-meta">
-          <span class="meta-tag tag-dates">23 апр · 1 ночь</span>
-          <span class="meta-tag tag-transit">транзит</span>
-        </div>
-      </div>
-      <div class="stop-sections">
-        <div class="section-block">
-          <div class="section-label">Жильё</div>
-          <div class="section-item">Kabayan Hotel Pasay (рядом с NAIA T3)</div>
-        </div>
-        <div class="section-block">
-          <div class="section-label">Вечер</div>
-          <div class="section-item">Ermita / Malate — бары, живая музыка</div>
-          <div class="section-item">Intramuros — испанская крепость XVI в.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="transport"><span class="transport-icon">✈️</span> Перелёт Манила → Себу <div class="transport-line"></div></div>
-
-  <!-- 2. Себу -->
-  <div class="stop">
-    <div class="stop-line"></div>
-    <div class="stop-num-col">
-      <div class="stop-badge" style="background:#fb8c00">2</div>
-    </div>
-    <div class="stop-card">
-      <div class="stop-card-header">
-        <div>
-          <div class="stop-name">Себу</div>
-          <div class="stop-subtitle">Cebu Island · Район IT Park (Lahug)</div>
-        </div>
-        <div class="stop-meta">
-          <span class="meta-tag tag-dates">24–27 апр · 3 ночи</span>
-          <span class="meta-tag tag-fun">тусовка</span>
-          <span class="meta-tag tag-tour">экскурсии</span>
-        </div>
-      </div>
-      <div class="stop-sections">
-        <div class="section-block">
-          <div class="section-label">День 1 — вечер (24 апр)</div>
-          <div class="section-item">Заселение, ужин в IT Park, разведка баров</div>
-        </div>
-        <div class="section-block">
-          <div class="section-label">День 2 — город (25 апр)</div>
-          <div class="section-item">Basilica del Santo Niño</div>
-          <div class="section-item">Magellan's Cross (1521)</div>
-          <div class="section-item">Fort San Pedro</div>
-          <div class="section-item">Taoist Temple (Beverley Hills)</div>
-          <div class="section-item">Tops Lookout — закат над городом</div>
-        </div>
-        <div class="section-block">
-          <div class="section-label">День 3 — активности (26 апр)</div>
-          <div class="section-item">Osmena Peak — горный трек</div>
-          <div class="section-item">Heritage of Cebu Monument</div>
-          <div class="section-item">Клубы: Liv Super Club, The Social Bar</div>
-        </div>
+  <div class="kiosk">
+    <div class="slot" aria-hidden="true"></div>
+    <div class="feed">
+      <div class="pw pass-master">
+        <article class="pass" aria-label="Посадочный талон на весь маршрут">
+          <div class="main">
+            <div class="head"><svg class="livery" viewBox="-28 -45 180 90" aria-hidden="true"><use href="#flag" x="-28" y="-45" width="180" height="90"/></svg><span class="kind">Посадочный талон <em>· весь маршрут</em></span></div>
+            <dl class="who">
+              <div><dt>Пассажир</dt><dd>Стефан</dd></div>
+              <div><dt>Даты</dt><dd>23 апр — 20 мая 2026</dd></div>
+              <div><dt>Класс</dt><dd>Свобода</dd></div>
+            </dl>
+            <p class="route-chain" aria-label="Маршрут: Манила, Себу, Пуэрто-Принсеса, Эль-Нидо, Панглао, Боракай, Мауалбоал, Себу">
+              <span>MNL</span><i><svg><use href="#i-chev"/></svg></i><span>CEB</span><i><svg><use href="#i-chev"/></svg></i><span>PPS</span><i><svg><use href="#i-chev"/></svg></i><span>ENI</span><i><svg><use href="#i-chev"/></svg></i><span>TAG</span><i><svg><use href="#i-chev"/></svg></i><span>MPH</span><i><svg><use href="#i-chev"/></svg></i><span>MBL</span><i><svg><use href="#i-chev"/></svg></i><span>CEB</span>
+            </p>
+            <dl class="counts">
+              <div><dt>Дней</dt><dd>27</dd></div>
+              <div><dt>Остановок</dt><dd>8</dd></div>
+              <div><dt>Островов</dt><dd>5</dd></div>
+              <div><dt>Перелётов</dt><dd>6</dd></div>
+            </dl>
+          </div>
+          <aside class="stub">
+            <span class="sc"><span class="stub-code">PH</span><span class="stub-date">2026</span></span>
+            <div class="board"><a href="#leg-1">На посадку<svg aria-hidden="true"><use href="#i-down"/></svg></a></div>
+            <svg class="barcode" data-code="MNLCEBPPSENITAGMPHMBLCEB" aria-hidden="true"></svg>
+          </aside>
+        </article>
       </div>
     </div>
   </div>
+</header>
 
-  <div class="transport"><span class="transport-icon">✈️</span> Перелёт Себу → Пуэрто-Принсеса <div class="transport-line"></div></div>
+<nav class="strip" aria-label="Остановки">
+  <ol>
+    <li><a href="#leg-1" data-i="1"><b>MNL</b><span>23.04</span></a></li>
+    <li><a href="#leg-2" data-i="2"><b>CEB</b><span>24.04</span></a></li>
+    <li><a href="#leg-3" data-i="3"><b>PPS</b><span>27.04</span></a></li>
+    <li><a href="#leg-4" data-i="4"><b>ENI</b><span>28.04</span></a></li>
+    <li><a href="#leg-5" data-i="5"><b>TAG</b><span>03.05</span></a></li>
+    <li><a href="#leg-6" data-i="6"><b>MPH</b><span>11.05</span></a></li>
+    <li><a href="#leg-7" data-i="7"><b>MBL</b><span>16.05</span></a></li>
+    <li><a href="#leg-8" data-i="8"><b>CEB</b><span>17.05</span></a></li>
+    <li><a href="#leg-9" data-i="9"><b class="ico"><svg role="img" aria-label="вылет"><use href="#i-dep"/></svg></b><span>20.05</span></a></li>
+  </ol>
+</nav>
 
-  <!-- 3. Пуэрто-Принсеса -->
-  <div class="stop">
-    <div class="stop-line"></div>
-    <div class="stop-num-col">
-      <div class="stop-badge" style="background:#43a047">3</div>
-    </div>
-    <div class="stop-card">
-      <div class="stop-card-header">
-        <div>
-          <div class="stop-name">Пуэрто-Принсеса</div>
-          <div class="stop-subtitle">Palawan Island</div>
+<main class="journey">
+  <div class="journey-in">
+    <figure class="mapbox">
+      <svg class="map" viewBox="0 0 600 724" role="img" aria-label="Карта маршрута по Филиппинам: Манила, Себу, Палаван, Бохол, Боракай">
+<defs><clipPath id="mclip"><rect width="600" height="724" rx="14"/></clipPath></defs>
+<g clip-path="url(#mclip)">
+<rect class="sea" width="600" height="724"/>
+<g class="depth"><path class="d1" d="M196.9 623.8l-5.8 1.3.2 5 4-.7zM422.7 600.9l-6.4-1.5-9.9 3.8-1.7 4.2 5.4 6.1 8.9 1.2 6.5-4.3zM284.3 557.6l-4.2-.2-.1 10.4-6.6.9-4 3.4 1.9 4.7-3 7.1 9.4-1.9 3.8-11.1 8.8-8.9zM300.4 370.7l-3.1 1.8 3.8 5.1 2.7-3.2zM342.5 402.8l2.5 6.2 2.9.8 10.7 11.9 4.1.1 8.4-9.3-7.1-1.7-2.1-11.2-13.8-1.2zM250.7 431.7l-1.5-9-11.1-4-3.2 2.2 4.2 3.7 2.6 8.5zM236.6 388.9l-13.8-3.8-.4 8.4 15 5.1zM60.3 227.6l-5.7 3.3 4.1 5.1 4.8-3.5zM42.2 483.5l2.2-.7-.6-7-3.2-5.7-3.4 4.1zM33.8 507l-3.2 2.4-7.7-1.3-4.4 9 8.3 2 9.5-5.5 2.2-15.3-5.6 2.9zM57.5 513.2l9.1-9.7-5.9-1.1-4.2 4.9zM105.6 728l-.4-5.6-1.5-7.4-5.5 3.1-3.4-2.9 6.4-2.8.1-7.2 7.7-9.6.6-4.3-7-2.9-6.4 2.4-5.7-1-9.1 6.9-7.9-3.2-5.8-15.8-4.8-8.6 4.1-10.1-2.8-4.4 4.2-7.6 4.9 3.9.2 4.8 7.9-2.9 7.9 1.2-2.8-5.5-.8-8.2 2.2-8.9 13.2-13.1 11.4-5.8 5.1-4.1 1.5-4.3-1.2-18.5 2.4-6.4 8.4-4.3 8.1 1.6 5.5-3.2.8-4.8 9.7-11.6 3.8 5 7.9 3 2.1-1.3.9-8 13.4-4.1 13.9-15 13.3-4.7 10.7-9.9 2.9 0 3.8 6.4 4.4 2.4 17.9-6.1 9.3 4.3 4.7-.5 6-4.5 7.9-.8 5.5-4.9 4.7-7.1 1.3-5.5 8.4-4.4 4.3-12.3-9-8.2 1.8-1.8 11.5-2.9.1-4.4-4.4-2.1-19.8-.3-8.8-3-11.8 1.5-7.3-3-1.9-11.8-4-4.7-7.4 3-3.5 5.5-2.4-1.6 3-9.9 5.9-5.9-1.7-5.4-5.7-2.2-4.7-5.3-2.5-8.4-.1-13.4-8.7 1.2-7.1-16.1-10-3.7-.3 3.5 6.3 4.6 2.1 6-10.2-3-4-8.6-6.7 1.5-18.3 22-4 10.8-5.1 7.2-3.1.2-5.4 7.1-7.4.2 4 6.2-5.5 13-11.3 7.6-3.8 10.9-2.7 1.3-1.3 8.2-7.7 8.5-1.1 6.5 1 8.1-2.2 3.8-10.9 1.7-2.5 1.7-2 8.1-6.9 8.6-6 4.5 1.2 3.3-3 7.5-9.8 6.5-.5 8.4-13.3 21.4-7.2 6.9-8.8 4.5-23.5 26.8-4.5 8.9-5.8 6-4.4 8.9-5.9 5.9-2.9 16.4 1.4 4.4-3.4 11.4 0-150 .9-.3 1.8-5.8 6.7-4.3-4.3-5.8-5.1 1.5 0-11.7 4.9-.4 5.1-6.4 3.5-.9 5.1-9.1-1.8-10 2.8-9.5 9.3-5.3 3.9-5.2 8.9-2.1 1.2-3-7.2-13.5-5.9-2.6-5.8 4.7-5.9 1.4-5.4-1.5-.1-3.6 11.8.7 2.7-7.9-4.9-1.6-12.8 2.5-7.8 4.6-1.6 3.4 0-445.7 271.8 0 .3 3.7 4.2 1.8 7.4-1.3 6.3-4.2 20.7 0-.3 1.9 3.7 2.6 6.2-4.5 287.7 0 0 732-2.5 0 1.4-2.4-2.3-2.2 1.7-9.6-1.6-16.2-4.7-8.2 2.3-10.7-3.8-9.7-1.5-19.3-4.4-10.4 0-11.9-4.4-10.4-2.1-17.7-5.2-7.9 2.1-6.1-3-16.8-8.9-22.3-.8-11.9-6.4-7.6-.4-3.6 4-8.5-.6-6.9-5.1-5.5-12-20.9-4.2-4.6 1.1-5.9-4.4-3.7-4.9-20.1.3-6 5.5-7.8 1-4.5-4.5-11-16.5-20.9-5.3-4.8-10.3-4.4-14.5.9-4.8-3-3.4-7.2-6.6-2.2-6.9 2.4-9.2-1.9-2.2-5.9-.1-15.3-2.2-4.2-10.8-2.5-5.1-4.1-8.9-3.1-10.7-8.6.1-4.6 10.8-.4 3.8-3.3 7.8 3.3 5.3 11.6 3.8 2.5 6.6.1 13.1-2.9 5.8-8.2 1.5-8.9-2.6-7.2-1.5-11-7.8-10.4-11.4-2.9-4.4-3.8-5.4-8.3-2.4-12.7-3.3-3.6-11.8 3.2-7.3-1.3-8.9 1.5-10.4-2.4-11.4-5.4-10 .1-22.6-9.4-25.6-1.2-5.9-1.5-1.2-3.5-6.9-5.9-6.8.2-6-4.5-2.4 3.5 5 7.2-.9 6.4-7.2-6.4-5.6-11.4-1.7-14.5 8.8-18.3 4.6-5.1 1.4-10.2 7.3 1.5 11.5-9 12.1-14.7 1.5-13.4 4.5-5.1.8-6.1 7.7-6.8 5.6-16.9-8.9-16.4-.7-5.9-10.9-13.1-4-16.5 2.2-14.7 9.1-9.9 1-6.1-11.9-17.5-5.7-1.2-8.2 8.6-7-2.1-38.2-11.8-5-3.1-9.3 6.6-5.2 1-7.4-4.4-8.6 6.2-6.9-.3-1.8 3.3-1.6 14-5.9 9.3-1.5 12.4-2.9 7.7-2.4 20.9 6.1 9.6-1.5 5.9.8 22.9-6.6 10 .7 5.7-6.9 5.4-13.7 4.2-6.5 9.9-5.3 3.4-2.1 6.7-.6 17 2 14.4 7.6 13.5-.5 13.1 5 9.1-1.4 17.3 4.9 7.5 1.8 7.7 5.8 4.4 18.2 23.9-2.3 5.2-9.6 1.8-6.1 13.1-8.3 2.2 5.2 8.1 9.4 6.4 9.9 3.9 2.8-2.6-3.7-24.1 3.2-.1 6.2 6.4 3.2 8.5 4.8 2.2 6.3-6.8 6.8-.4.2 5-4.8 6.1 2.6 4.4 5.7-.1 2.5-4.3 2.8 5.6-17.1 6.3-2.5-1.5-19-2.3-6.3 3.1-1.3 3.6 2.6 5.5 7.5 2.9 3.3 6.9 8.2 7.6 8.6 23.3 7.6 6.9-.3 6.6 6.1 8.3-1.5 7.8 2.5 4.7 6.6 2.2 4.9-.9 2.3 5.8 7.9 5.9-.1 4.1-4.6 3.8 9.7 1.7 7.8-1.6 6.6-6.1.5-8-9-8.3-2.8-7.8.1-6.3 3.9-3.8 2-11-3.2-17.9 3.2-11-4.2-8.7-8.1-8.5-10.5-8.2-5.7-1.6 2.2-4 6.9 2.4 6.9-4.5 4.8.1 5.9-11.5 3.7-.6 14.1 7.6 1.3 4.3-5 7.7-.4 11 2.7 5 9 5.4 5.1-1.9 2.1-4.4 5.7-4.4 4.7-8.7 3.6-1.9 5.1 4.7 1.9 9.3 7.4 8.5 22.2 6.9 12.6 12.6 4.9 1.9 9.7 9.5 2.5-2.1-5.3-7.9 0-5.9 3.2-3.8 4.1.9 7.9 6.2 1.6 9.7-2.5 3.7 1.1 6.6-2.4 2.3-17.1-7.1-4.7 2.7-7.2 14.7-11.6 8.9-1.8 9.4-6.5 14.6-5.3 4.9-11.7 1.5-5.5-2.8-3.3-6.3-13.2-4.4 3.4-32 3.9-7.1 2.8 6.7 4.4-1.9.4-6.4-3.2-5.9-5.1-1.9-4-6.3-3.2-11.6-5.2 4.7.4 13-1.8 3-.6 10.5-3.7 4.3-1 8.2 3 9.6-3.8 5.6-3 18.8 11.5 3 1.1 2.8-3.7 7.2 1.5 8.9-1.5 7.6 3 6-.4 9.9-6.5 14.3 2.1 12.8-3.6 9.3 1.4 3.7 4.3.5 11.2-11.7 9.8-4.1 6.6.9 3 16.4 4.2 4.2 1.7 7.1-6.3 8.4-8.3 2.6-.7 9.7 2 9.8 5.8 5.9 10.1 13.3 14.7 5.9 1.7 10.7 5.8 5.1 5.3.8 8.8-2.5 5.3-3.7 3.7-11.7-.6-3.6 9.4-10.9 6.8-17.9 3.1-4.9.9-8.8 3.8-5.3 5.9-3.8 6.5 1.6-7.4 8.9-2.9 6-1.7 9.4 3.1 6.1-7.3 3.7.2 5.3 9.8 1.8 5.7-.6 6.3-4 17.7-.8 11.7-7.9 6.2-.5 7.9-21 4.8-3.3 7.4 4.2 6.8 10.1 3-.5 3.5-7.9 5.5 7.3 4.6-1.2-1-5.8-6.2-13.7 4.7.4 8.4 8.6.9 6.3-4.3 16.2.8 7.2 7.9 26-.4 8.2-5.9 1.5-6-1.5-5.6-3.9-2.9 1.6-2.3 11.3-18.6-10.4 1.2-5.1-9.5-8.2-4.8 4.1.1 5.4 8.8 5.6-.4 14.7-2.5 5.5.5 8.6-6.7 2.4-8.7-6.7-4.7 1.1-7.1 6.7-3.7 17.5-15.1 2-4.6-7.8-2.9-11.1 2.3-9.7-6.9 2.6-8-3.9-13.5-3.8-6.8.1-5.5 2.3 3.4 5.8-1.8 3.1-12.1.2-8.6 14.6 1.3 9-12.9 2.6-16.5-.6-4 3.8-7.3.8-9.9 15.4-2.2 6.2 1.1 8.8-4.1 7.8-1.7 9.8-4.8 4.1-.1.2-207.4 0zM385.6 728l4.5-2.8 4.8-8.6 7.3 7.1 7.3-.1-1.7-13.6 3.9-7.7 6.1-7.8 6 4.1 11.7 3 5 3.3.7 6.4-3.8 6.3 1.6 5 10.7-.5.3 5.9-64.4 0zM-4 479.3l2.4-1.2 3.2 4.7-1.2 3.8-4.4 6.8 0-14.1zM306.1 283.4l-3.2 0-3.7-5.3 3.5-6.2 2.9 3.2zM387.8 348.4l-6.2-.1-7.5-4-9.5-2-4.1-7.9-.4-5.5 2.9-1.9 13.6 10.6 12.4 5.6zM463.8 484.4l-1.7 10.4 1.6 5.1 6.5 4.2.1 5-9.5 1.9-4.3 4.9 3.1 6.1 13.8-3.9 4.4-14.1 6.2-.6 2.7 2.9.5 8.5-5.7 9.3-2.5 11.8-5.2 1-8.5-3.4-17.7 3.7-3.7-2.8 2.2-10.1-2.2-13.8 2.8-9.2 10-12.4-8.9-.9-1.3-3.7 5.7-11.2-4.9-43.6 9.7 3.8.3 17.5-1.5 5.3.8 10.9zM416.9 531.9l-5.5-4.7.7-8.4 2.9-7.1 5.9-6 7.1-.6-1.2 7.9zM395.3 586l-2.3-.5-2-20.2 7.9-13.2 3.4-12.7 8 1.9-.4 5.5-9.3 12.1-3 24.8zM311.2 18l-16 3.7-10.1-3.7-12.1-11.8z"/><path class="d2" d="M113.9 108.9l6.3-1 5.2-4.8-.3-4.8-8.6.1-5 5.5zM53.2 235.3l7 4.9 7-1.8 1.2-7.7-6.5-5.4-6.9-.6-2.7 3.2zM67.6 459.2l4.9-1.6-2.4-7.5-3.3-2-4.2 5zM56.3 514.6l7.3-.9 7.4-8.1-.4-15.2-3.7-1.5-12.1 14.7-1.8 6.1zM604 657.9l-5.5-7.7-1.5-8.9-2.9-6 0-11.9-10.6-32.3-2.6-27.3-8.5-15.6-1.8-5.3-3.1-31.7-6.8-18.9-9.2-12.2 0-7.5-7-10.7-.2-7.7 4-11.1-.2-5.3-5.5-15.5-9.3-14.1-9.1-10.3-3.2-6.2-11-9.6-16.5-1-5.1-2.8-1.6-4.9-22.9-11.1-2.1-6.1 2.4-4.4-1.7-6.1 7.4-.2 6.9-2.6 5.5-4.8 3.1-6.9-1.5-13.7-9.9-26.5-2.4-2.4-14.5-5.6-4.1-3.3-2.3-8.1.9-10.2-3.8-5-11.5-6.5-5.3-5.2-5.9-9.1-8.9-1.4-7.2 2.9 1.1 12.6-3.7 1-12-6.7-22.2.7-11.3-5.5-7.8-.6-6.1 2.7-16.4-5.9-9.8-5.9-15.2-4-4.1-3.6-.7-7.9 9.7-20.9 29.4-29.2 2.9-15.3 14.6-25 1.1-12.9-6.4-14.1-1.9-8-9.7-14.6-1.9-15.7 3.5-14.7 8.1-7.6 1.5-10.7-3-4.6 5-13.7-4.6-5.6-19.5-2.4-17.6 4.6 12.9-7.1.3-.5 278.8 0zM259.8-4l-5.1 6.1-11-2.2-4.3 4.8-11.2.5-6.5 8.7-.8 6.8 2.9 3.1-10.5 5.3-6.1 10.4-2.3 12.2 5.7 12.3 0 20-7.7-1.1-6.7 5.7-1.7 4.9 2.7 11 5.5 4.8 6.1-.5 4.6-7.7 1-9.6 2.1 11-4.4 7.7-1.9 11.8-2.7 2.7-19.6 1.3-4.7 4-5.2 13-2.9 26.1.6 13.9 5.8 21.2 2.7 5.5-1.6 7.9 5.9 15-1.5 14.1 1 5.3 5.5 5 4.4 11.6 3.9 5 0 10.6 8.7 2-1.2 5.4-8 3.9-2.5 9.9-5.8 6.2.8 5 9.7 10 7.7 4.7-.3 9.7 2.7 6.9 12.3 13.1 5.5 12.9 6.1 5-1.8 3.8-10.4-4.7-8.8 1.5-15.7-2.9-13.5 3.7-4.9 3.4-22.1 40.9-4.9 5.4-5.1.6-2.9-10.5-9.2-4.9-5 1.6-3.8 6.8 1.8 13.7-2.9 14.3-10.3 7.5-8.8 18-1.9 7.5-6.9 4.5.7 11-8.4.9-3.1 3.5 0 9.9-11.3 15.1-.8 11.7-12.2 12 .5 11.6-13.6 18-20.9 19.8-10.6 3.6-7 12.7-7.7 8.5-1.1 7.9-8.9 10.8 0-28.8.3-.2-.3-2.3 0-75.8 5.2-1 12.2-14-2.9-11 7.3 9.4 3.7 1.4 17.5-2.7 5.5-12.5 1.1-13.7 3.8-6 6.6-6-.8-5.9-7.7-10.4-2.2-13.2-13.5-20.1-11.8-6.4-15.2 1.5-7.5 3.4-1.3 1.7 0-292.5 3.8.6.5-4.1-4.3-2.8 0-138.7zM371.9 373.9l3.2 2.2-8.9 16.9-20.6-6.3-7.6-15 .5-12.3-4.8-9 6.2-1.1 2 6.4 5.3 1.1 5.4 8 10.1 1.6zM353.1 382.5l8-.9 3-4.7-2.4-2.8-8.7 3.6zM356.6 439.5l-5.3-.4-15.5-8.1-3.6-5.1-1.5-17.3 2.8-3.2 9.5 6 11.2 10.3 6.7 10.7zM179.7 642.7l7.2-1.1 7.5-9.3 7.8-7 .8-7.7-6.9-4.8 10.5-15.5-1.3-5.7-21.2 6.5-7 7.4-3.3 10.5 8.5 5.3-5.3 15.8zM235.2 600.5l-1.7 6.6-6.1-1.1.8 7.4 4 1.1 3.4-6 7.9 1.2 5-5.9 2.7-8.5-2.2-1.2-11.1 3.1zM111.3 728l3.3-11.9.5-14 5.2-9.7.4-5.5-9.5-18.7-12.4-15.6-1.4-4.1-.2-19.8 6.1-6.8 11.1-3.1 11.8-7 2.6-6.3.6-12.1 13.6-10.2 11.8-11.2 4.2-1.3 15.7 0 11.4-6 4.8-10.7 3.3-2.4 7.6 3.3 8.8-1.5 1.1-3.6-2.7-10.2 2.5-3 13.8-1.1 10.4-2.4 2.5 1.4-.9 10.7 1.2 6.7 3.3 1.2 7.7-2.9 5.8-4.9 4.4-7.6 8.2-5.8 12.2-3 6.9.6-2.9 19.4-8 3.8-2.9 8.8-7.1 6.9.3 8.9-7.8-4.4-6.4 5 1.5 5.4 4.8 4.6 6.4 1.6 12.7-2.7 6.7-5.4 9.5-22.1-1.5-7.8 3-5.3-.8-6.6 2.6-2.4.5-6.6 5.6-5.6 2.8-12.6 3.2-.7-3 15.6.7 6.1 4.1 6.6 3.9 1.5 5.3-1.4 11.6-15.5 4-.6 4.8 7.5-.7 4.8-6.2 7.3 1.4 7.4-5.5 5.4.4 4.8 5.5 16.1 18.2 24.5 12.3 4.9 7.7 12.2 12.6 8.6 2.6 4.9-1.7 3.4-6.2-.1-5.1 2.8-4.5 6.9-.8 13.2-4.1 5.1-20.9-1.9-9.9 4.1-9.2 8.9-1.7 10.5-3.7 5.6-.3 9.7-4.4 8.9-2 11.9-5.5 4.8.4-6.5-5.1-3.4-2.7 7.9-9.5 3.6-.1.2-180.6 0zM504.2 580.1l6.1.1 4.4-7.4-.4-6.1 6.6-.8 2.7 15.8 4.4 11.9.2 10.6-3.3 2.5-8.7-1.1-8.2 7-6.2-1.6-1.1-8.4-5.5-6.6-15.5-4.5-7.7 4.1.3 12.1 5.2 7.5 4.9 3.7-2.8 10.7-4 3-11.6-.5-13 3.9-11.2-6.6-13.8-.5-3.7-5.5 1.2-5.9 6.2-8.7-1-9.1 1.8-4.2 8.7-2.3 5-4 11.8-1.5 31.1-13.9 7.2-11.8 7.8 5.6zM418.4 728l.2-.6-.6-13.3 2.1-7.4 6-1.3 3.5 3.8 5.8 15.1 2.7 3.7-19.7 0z"/><path class="d3" d="M117 728l.4-3 10-3.8 2.4-2.8-1.3-5.5-4.2-3.3-1.9-5.1 3.5-13.4 4.3-6.8 8.4 3 10.2-5 6-4.7 2.9-5.2-.6-5.1-6.5-2.2-8.7 7.4-4.4-2.4-1.5-12.1-7.3-7.3-.4-6.5-11.8 0-5.6-4 1.1-2.4 11.9-7 11.7-8.9 11.8 0 2.1-9.2-5-11.6 5.1-15.3 6.6-4.1 10.3 1.5 4.9 6.8-.3 7.7-7.8 6.3-4.9 11.1-6.1 1.9-1.9 10-5.2 2.7-3.9 5-.2 8.1 4.9 4.5 10.1 4.1 6.5-6 1.9 6.6-5.6 2.3 3.9 7.9 12.5-3.1 5.3-9.6 8.3-2.9 4.8-10.3 8.1-4 17.6-14.8 6.3 2.2 6.6 6.2 4.7-.5 3.3-4.2 2-7.2 7.7-8.2 12.3-2.5 3.3-10.2 16.2-5 4.2-4 13.8-36.7 1.9.6 5.2 10.3 3.9.9 3.3-7.5 6.6-5.6 5.4 4 2.2 18.4 4.8 11.1 7.7 9.2 5 12.3-4.5 11.6 6.1 2.9 10.1-5.6 6.2 2.1 5 8.9 9 6.9-5.5 8.9-7.2 8.8-.8 12.2-15.8 1.2-7-1.4-8.7 5.4-7.1 8.6-4 8.3-4.5 17.1-18.1 23.5-5.7 4.5-5.7 3-170.6 0zM16.1 581.6l5.8 4.5 4.5-3.9.3-7.5-3.8-4.4-3.3 1zM12.8 582l-7.8 1.2-4.9 3.9-.8 5.3 5.5 5.5 8.7-1 4.7-6.8-1.6-5.4zM-4 621.8l4.1-4-.1-8.2-4-3.2 0-19.5 3.6-1.3 1.5-3.5-4.2-11.9 0-5.5 4.8-3.3 3.7 5 7.5 1.9 8.1-2.6 6.7-5.1 4.3-.5 4.1 6.9-.4 10.3-5.2 5.9-2.8 9.9-3.9 6.3-12.1 11.3-15.7 22.9 0-11.8zM425.6 728l-2.6-6.6 2.4-4.3 8.3 10.9-8.1 0zM465.7 192.8l-.3-6.3-7.1-2.3-6.7 5.7 1.5 6.7 5.3 1.3zM193.3 21.1l6.4-2.1-2-8.8-3.8-.6-3.8 4zM119.5 94.8l-7.9 5.1-2.6 4.1 2.4 7 7.1-.5 7.3-4.2 4.4-8.2-2.7-3.7zM104.6 211.5l4.2 5.8 5.8-1.3 6.3-6.6-2.8-6.4-6.9 1.2zM92.1 217.1l-3.1-.3-4.8 4.8 2.1 4.4 5.3 1.9 4-2.5zM65.1 222.7l-4.8-1.4-8.6 2.3-2.5 8 2.7 5.9 7 4.4 7.3-.4 5.5-3.6.6-7zM21.9 235.8l4.4-.2.7-6.1-4.6-2.6-5.4 2.1zM161.5 270.1l-3.8 2-.1 7.1 5.3.7 3.1-7.6zM604 641.1l-7.3-11.6.5-9.1-3.1-8.5-5.1-18.9-2.2-5.3 0-17.9-14.7-35.8-.8-18.6-21.7-58.1 1-20.9-3.5-13.2-20.6-27.2-5-12.1-3-3.3-10.4-1.5-4.3-3.8-9.6-.4-10.4-4.9-12.8-8.8 8.8-1.3 7.7 1.7 6.4-2.8 3.5-4.4-.5-9.6 5.3-7-1.3-4.5-8.2-1.4-.8-9.9-15.4-33.2 2.4-13.3-1.9-4.3-10.2 1.5-6.4 3.9-1.1-5.6 4.3-8.8-1.7-6-5.3-4.3-9-3.4-9.2-9.5-8.9-6.4-5.6-11.4-6.1-3.1-7.1 0-14.1 2.9-5.9 3-11.1 10.1-7.1 1.4-9.9-5.7-6.6-.8-4.3 2-10.3-4.5-18.5-.4-6.5-1.2-6.7-3.8-5.1-6.8 1.8-4.8 3.9-.4 18.7 8.5 4.6-.2 2.9-4.8-5.4-6.8 1.5-6.2-2.6-4.6-6.6-2.9-7.9 1.7-.6-2.2 27.5-27 1.9-14.5 7.4-13.8 8.2-9.7 2-9.4-.3-8.9-7-12-2.4-11.2-7.9-10.3-1.5-18.5 7.2-13.3 9.2-25-.2-8.2 4.6-13.8 240.4 0zM253.3-4l-.5 1.1-1.2-1.1 1.7 0zM243.1-4l-1.3 2.4-14.2 3.6-9.4 11.1-1.7 9.1-13.3 16.5-2.7 10.8 2.6 13.8-7.2 5.3-.8 10.4-6.9 6.7-1.4 4 2 16.1-1.9 7-7.2 8.1-2.5 10.3-5.7-6.3-10.6-4.6-3 2.6 1.5 9.2 4.1 12.2-4.5 8.6.4 6.9-4.5 15.2 0 4.7 4.3 16.3-.2 7.2 6.7.2 5.1-18.8 4.1 3.2 4.8 23.4-2 6.6 1 7.2 5.4 10.6.8 11.5 1.9 6.3 8.9 15.4-1.3 6.6 3 7.3-1.5 19.7-10.5 1.8-2.6 12.6 3.5 5.6 10.1.7 11 8.1 2.7 14 12.2 25.2-9.2.5-4.6 2.6-11.9-.6-9.5-2-5.4.7-6.4 6.6-10.8-5.2-9.5 4.3-2 10.6 1.1 9.5 4.6 3.1 9.5-2.2-.6 5.8-12.5 22.7-2.3 1.9-1-10.1-5.9-12-1.8-10-4.8-10.7-8.2-6.9-3.6-.9-5.9 8.1-6.5 3.8-5.3 14.9-.7 8.1 4.8 12-2.2 3.1-9.8 4-13.6 12.4-1.1 10.1 2.1 5.7-3.7 1.1-1.4-8.3-14.4-7.4-4.7-.1-4.1 4.9 0 9.4-1.8 4.4-6.7-.7-6.2-19.1-4.7-1.9-6.4-11-9.7-5.5-17.4-1-7.9 2.1-4.2 2.7 0-270.7 4.5-1.2 1.3-4.8-4.9-3.7-.9.8 0-5.8 4.8.6 4.3-7.7-6.1-5.1-3 .1 0-136.4 207.5 0 1.2 9.2 9.5-3.9 3.9-5.3 25 0z"/><path class="d4" d="M585.1 23.5l-6.3 1.3-4.9 9.8-.4 7.5 3.3 2.6 8.9-3.2 3.2-4.4.8-7.6zM406.5 26.3l-2-5.6-5.5-2.2-6.2 2.2-4.1 5.6 1.9 10.9 4.4 2.9 5.3-.7 4-4.1zM574.8 53.5l-11.6 5.8-8.1-.1-3.4 2-17.2 17.1-6.5 2.6-5.7-3.1-4.5-8.2-7.1-2.9-8.1 6.4-5.9-2.8-7.9 1.4-11-7.8-9.3-1.3-7.2 2.5-10.7 10.2-9.7 1.6-3.5 9.6-8.2 4.4-9.1 11.7-.6 9.6-10.3 13.7-6.7 1.2-5 9.7.5 11.6 8.9 3.9 6.5 8.7 10.2 7.5 1.5 9.1-8.7-2.8-2.8 4.6 1.6 11.8 6.3 9.6 9.9 1.6 5.3 5.6 23.9 1.1 4.5 2 7.4 10.2 7.4 2.1 6.2-6.2 7 1.7 6.2-5.2 13.7-8.6 10.3.5 6.5-4.1 7.8-1.5 6.5 1.6 3.7-2.2 1.6-9.3 5-4.8 3 4.6 6.9.6 2.9-4.3 1.9-13.2 4.7-10.9-8.5-6.9-4.6-9.2-4.1-.6-9.5 4.4-3.8-14.9 3.8-7.8 2.5-10 12.3-7.1 3.5-9.9-6.1-7.3 0-3.7 20-25.4 1.9-5.2-2-4.4zM604 619.1l-8.4-29.9 0-10.5-7.4-23.8-5.4-13.5-4.7-8.3-2.1-21.9-5.4-14.6 0-7.5-5.9-13.5 0-18-2.9-7.5-1.5-16.5-10.3-21-8.7-8-3.3-4.8.4-6-9.2-14.4.8-11.9-3.2-4.1-7.7-3.4-2.9-3.7 2.8-6.5-2.8-6.6-.1-6.4-2.8-9.7-8.6-10.5-3.2-14.2-5.9-10.6-8.8-12.1-5.1-14.5-8.7-9.4-2.3-8-17.6-18.3-2.3-.9-28.5-20.1-8.9-.8-10.9 3.4-11.8-2-13.8 4.2-4.8 4.9-4.6.5-15.1-7.4-6.6-7.7-3-13.7 6.3-12.5 4-1.3 3.9-12.7 10.7-10.8 2.9-5.2-4.4-15.2 6-14.3 7.6-8.7 11.3-2.7 4.7-3.8 10.2-17.2 5.7-15.4-3.3-12.1-.9-11.8-3.7-3-8.9 6.7-3.8-.2.2-7.4-5.9-9.2-1.1-13.2-7.3-2.1-9.2 1.3-2.9 3.1-.9-6.2 10.6-15.4.5-3.2-.7-1.4 229.6 0 0 10-2.5.7-3.9 4.9-.6 7.5 7 3.6 0 100.5-6.2 1.5-10.7 9.4-.4 8.3 8.9 0 7.4-5 1-1.8 0 483.5zM179.9-4l-4.3 5.7-4.1 8.8-12.4 11.7-4.4 10.9-5.8 7.7-1.5 18.5 2.9 10.8-2 7.4-4 5.5-5.8 3.6-29.3 3.6-4-4.1 8.7-1.5 4-16.3-2.8-18.2 7.9-4.4 3.3-4.9.5-12.4 8.8-14.4 17.2-18 27.1 0zM114 155.8l-6.3 6.5-6.4 3-11.2-4.5 12.2-4.8 4.4-6.5 10.6.2zM7.1 271.8l1.9 5.8 6.3-.8.1-6.1-3-2.3zM66.6 263l.3 5.5 4.1 6.5 5.2.5 2.1-5.7-1.4-5.3-6.4-6.6zM97.6 273.8l5.2-.7 2-5.6-2.1-3.9-5.3-.3-3.6 7.4zM110.9 242.5l-6.1 2.2-2.6 3.9 2.3 4.2 6.6-.2 3.8-4.3zM-4 108.6l2.5-4.1 7.7-6.8 3.2 4.2 5.5 1.6 5.3-4 0 8.3 4.3 4 6.3 0-2.1 9.1 4.6 11.4 8.9 1.5 4.1-2.4 4.7-10.3 5.2 1.5 6.3-5.2 2.4 4.6-8.6 3.5-8.9 15.3-10.5 1.8-4.3 3.7.2 6.8-8.8 3.1-3.5 3.4.1 6.8 9.3 2.1-4.2 11.6 1.2 6.7 4.4 1.5 8.8 7.7 10.5-.1 5.7-6 1-4.9 3.8-1.6 5.5 6.5 18.1-6.4 2.1 2.3-9.2 8.8-1.1 4.1 1.8 11.3-3.3.5-7.7-7.9-5.1-.2-7.2 10-10.5 6.4-4.4 6.1-11.2-8.4-9.2 2.9-9 7.1.6 5.8 8.7 10.8 5.4 1 11.3-2.6 12.2 1.5 6.1 4.5 4.8.8 13.5-2.5 4.3 1.5 2.2 6.5 7.7-1.1.7-11-5-6.5 3.2-4.1 6.6 4.5 4.3 7.5 6.3-1.1 1.4-3.2-2.9-5.3 1.2-10.1 3.7 5.2 8.1 4 3.7 5.3 5.9-4.3-.1-13.9 1.5-3.5 6.6-1.9 10.3-10.7 2.9-8.8 4.5-5.9-1.5 12.6 1.4 5.6-1.4 10.6 1.3 8.2-2.9 7.8 1.5 9.1-1.6 17.9 2.9 8.8.4 24.8 3 8-.2 7.7 8.8 13.6 1.9 4.8 8.2 5.6 2.4 5.2 10.4 11.5.4 4.6-18.9-1.5-11.3-8.2-7.6-12.7-.6-9.2-2-4.4-10.8-7.8-4.4-9.1-10.4-8.6-9.6 1.1-8-7.6 5.4-7.5-5.4-4.9-4.2.5-14.4 12.1-.3 6.2 5.6 13.7-2.8 5.6-1.1 8.2-5.2 1.3-2.5 10.2-4.1-7.4-4.3-1.2-7.8 4-2.5-11.9-4.8-.2-3.3 7 4.4 5.4-3 3-12.8 5.7-3.3 3.1.3 4.6 4.3 1.5-5.7 9 1.3 10.9-2 13-4.1-.1-2.6-4.2-6.2-.8-4.9 2.3-1.1 4.7 3.1 3.5 8 2.4 1.2 6.5-18.2 4.9-5.4-5.4-4.4-9-.5-10-2.5-2.3 0-103.8 4.4.5 3-3.9 8.3-1.9-1-9.6-9.4-1.7-4.6 4.6 2.3 5.5-3 3.4 0-18.9 3.8-6 7.6-5 .4-8.4-4.4-3.9-7.4 1.9 0-32.5.3.5 7.3 4.1 4.2-.6 1.7-10.4-3.2-14.1-4.3-7.6 4.2-6.9.7-6.6 8.3-8 1.3-17.8-4.2-1.1-7.4 5.1-8.9-1 0-4.8 1.1 1.6 3.4-.4.8-7.1-2.6-2.4-2.7 2.5 0-8.4zM272.1 613.5l-2.5.9-2.8-6.5 4.5-5.9 2.5 4.7zM278.3 659l-5.3 5.9.1 6.2 9.8.1 2.3 3.8 7.7 1.9.3-3.6-7-16.4zM202.7 728l.1-2.1 9.3-13.1 1.9-5.8-3.4-6.4-1.3-9.5-6.3-4.9-6.6 1.6.2-5.6 6.6-.9 4.4-5.9 13.3 1.5 2.9 3 14 1.5 3.4-6.9-2.9-7.4 3-3.6 3.8 6 3.9.1 2.9-5.7-7.5-1.9 3.3-5.6 10.6-5.6 1.7-5.7-1.7-6 8.1-3.6 13-.9 4.2-5.1 2.6-8.1.9-8.9-.5-14.5 4.2-13.5 6.1-1.6 5.3 6.6 5 0 5.5-8.9.7 7.1-.5 7.9-6.5 2.9.2 7.8 2.5 3.6 24.5 10.3 4.3 3.9 15.6.4 5.7 2.2-5.1 2.5 1.3 5.6 8 .5-4 7.9-3.3 2.5-8.9 1.5-9.4-4.3.7-6.4-3.9-4.6-4.8 3.7-3.1 8.6-12.6 9.5-1.1 14-7.1 10-.3 12.4-5 6.6-.8 15-12.2 10.7-6.5.5-6.1 5.1-72.3 0zM95.2 211.4l-3-.7.8-5.9-3.1-10 3.5-4.5 11.3-2.4.2 3.1-6.7 2.8.8 10zM147.3 153.2l2.4 10.8-.6 18.5-2.6-5-1.6-13.1-3.4-3.6-5.6.1.2-4.1 8.2-21.1 1.8-1.1zM147.4 124l-1.6-.1-12.6-10.7-1.1-4.3 6-11.4 2.9 12.6 7 11.7zM54.8 96.3l-2.2-.2-1.6-8.9-6-6.8-1.8-5.1 4.6-2.4 8.5 12.7z"/></g>
+<path class="grat" d="M73.5,728L73.5,-4M195.9,728L195.9,-4M318.4,728L318.4,-4M440.8,728L440.8,-4M563.3,728L563.3,-4M-4,680.9L91.8,680.9L244.9,680.9L398,680.9L551,680.9L604,680.9M-4,556.9L91.8,556.9L244.9,556.9L398,556.9L551,556.9L604,556.9M-4,432.1L91.8,432.1L244.9,432.1L398,432.1L551,432.1L604,432.1M-4,306.4L91.8,306.4L244.9,306.4L398,306.4L551,306.4L604,306.4M-4,179.7L91.8,179.7L244.9,179.7L398,179.7L551,179.7L604,179.7M-4,51.6L91.8,51.6L244.9,51.6L398,51.6L551,51.6L604,51.6"/>
+<path class="land" d="M377.9 719l-1.8-.4.7 1.6-.7.9-1.1 0-1.8 1.3-2.8 1.1-.5 1-1.5-.1-1.1-1.6-.2-3.9.4-2 1.6-.8.8.4 1.6 1.6 1.3-.6.2-1.6.7-.3 2.4 1.3zM272.5 579.8l.5.4-2.9 3 .6-1.8 1.1-.5zM562.6 576.4l.9.6-1.4 3.7.3 1.6-.9 1.3-1.6.2.5-.9-1.8-.6.9-.8-1.3-.8.4-2.1.9-.9 0-2.2-.7-.9.5-2.8 1.1-.6.4 1.4.9-.5 0 3.7zM554.6 728l-.4-1.1-.2-2.4.2-2.6-.4-.9-2.2 0-3.8 2.6-3.7 2-1.8 2.3 0 .1-89.9 0 .4-1 1.5-1.7 0-4 .3-1.3 1.3-2.3-.9-.7-2.6.3-.9-.3-.7-1.6-1.3-1.2-2.9-6.3-1.7-2.5-3.3-2-3.3-2.4-2.9-1.5-.4.4-2.5-.7-4.4-.5-.9-.8-3.3-4.4-1.3-.9-2.6-.4-2.7-1.1-1.7-.3-5.1.4-3.8 1.9.3 2.2 1.7 1.7 1.3 1.8-.6 2.9-2.7 2-2.2.5-.6.7-.2 2.2-2-.9-.5 1.1 2.7 3.4.4 1.5 2.9 2.5.4 2.7-1.1 2.2-1.3 0-1.8-1.4-2.8-1.5-3.6-3.9 0-1.9-1.3-.8-2.2.6-.9 1.7-1.7.5-.9-.3-2.7-2.8 0-2.5 3.1-1.1.7-1 0-1.2-.7-1.1-1.5-.4-1.1-2.3-.2-2.8-.7-.5-4.2 5.3.2 2-1.3 1 .5 1.5-1.8 3.3 0 2.8-.9 1-1.3-.9-1.6-.3-1.3-3.2-.6-.5-1.6.9-1.1 1.5.2 1.9-1.5 1-2 .1-.9-.4.5-.8-1.1-1.3 0-2.2.8-.2 1.2.6.2-1.4-1.6-2.6-.6-4.9.8-1.9.3-2.4-.7-1-4 .2-1.9-2.1-2.9 0-2.4.9-1.4.8-5.2 4.1-1.6 1.8-2.6 3.5-.7 1.9 1.3.3 2-.3 0 1.5-1.1 1.9-1.5 1.5.4-2.5-1.3.4-1.3 2.1-2.9 1.6-.7 1.3.3 1.4 1.5 2.3-.2 1.2-2.4 3-2.2.2-1.2 1.6-.8 2.8-.2.8-18.8 0 3.1-2.7 2.4-1.2.5-1.1-1.4-1.3.9-4.4 0-2.6 1.3-2.3 0-1.5 1.4-1.5 1.1-.5 2.4-2.7-2-.8-.2-1.1.7-2.2-.3-4.1-1.3-1.3.4-1.7 1.6-2.7 5.3-6.6 2.2-3.7 2.4-1.7 2-.6 2.2-1.3 4.8-1.7 1.6-.2.9.5 1.1-.8 1.5-.1 4.9-.9 3.1-1.5 1.7-3 .7 2 1.3.8 2.9.2 5.9-1.1 1.3-.7 2.9-.3 1.3-.7 3.6-3 .6-1.4-.9-1.2-2.2-1.4-.4-2.1 2.4-2.1-.2-3.5 1.8-2.9 1.1-2.8 2.6-1.8 7.9-1.3.7 1 1.1.3 3.5-.3 2-1.4 1.1-1.8.9-3 1.3-.8 1.6.4 1.5-1.1-.2-.8-2-2.3-.7-1.2 2.2-.5 3.3 1.9 2-.2.2 3.2.5 1.5 1.1-.1 1.8.9.6 1.6.7-.5.2-2 1.3-1.6-.9-.8.9-.5 1.1.2-.2 1.1 5.7 1.4.9 1.6 1.3-.3.3 1.1 1.3 3.2 2.6 3.1 1.8 4.8.4 2.8.2 7.6 1.2 3.5-.9 2-6.4 5.8-1.3.7-2.7.1-1.1.6-.9 4.2.5.3 3.9-2.3 8.2-6.5 2-.4 2.2-2.3 1.5-1.1 2-.9 2.2-.5 7.3 0 2.6-.4 2-1 2.7-4.2-.9-1.9.9-2.4-.3-.9 1.8-3.1 0-2.3 1.3-3.9 1.3-2.1 1.8-2 2-1.6 2.4-1.1 1.6 0 .6 2.5 2.9.8 2.6 2.7 1.8.7 3.5.1-1.3 3.8.4 1.4.5-1.7.9-1.1 1.1-.4 1.7.6 1.3-1.3 1.4-.4-.5-1.1.2-2.1 1.4-2.8 0-1.1-1.4-2.2 0-2.7 2.3-2.5-.5-1.1.5-4.1 0-5.3-.5-2.7.7-2.7 2-1.4 1.3.6 2-.2 2.4.8 2 2 4.8 2.7 1.8 2.2 1.1.7 1.1 1.9 1.5.7 2.7-1.3 1.5-1.5.7-5.3-.2-1.2-.9-1.1 0-1.3.9-2 0-1.3 1.5-1 3.1 4.5 2.6 1.3 4 .2 4 .7 1.3-.4 3.3-1.8.7-.7.8-3.5 0-6.6-1.3-3.1 0-2.2-1.1-3.4-1.1-2-.4-1.8-.7-.8-.2-3.5-1.6-4.1-.2-1.2-2.2-8.4.5-3.3 3.1-4.9.2-.6 2.8 2.7 3.8 1.4 1.3.1-.2 1.5 1.5 5.2 2 2.2 1.8.7 1.3-.2 1.1 1.7 2.6 0 1.6 1.8 4.2.6 3.3 2.5 2 .3 1.1 2.4.8-1.6.5 1-.5 1.1-2.8 1.2-.7 1.4 1.8 1.2 1.7 0 1.6-.8.2 4.5.9 1.9 2.9 3 1.9.3 3.3-1.2 2.3-2.3 1.3-.7 1.1.2.4.9-1.5 3.1-.9 4.3 0 2-.4 2.8.2.8 2 .5 1.5 2.8 4.4 4.4.7 1.4.6 3.1-.2 1.5.9.4-.7 1.1-1.1 3-1.1 1.2-1.3.5-2.2 1.5-.4 1.1 1.7 1.2-.4.9-2.9-.6-2.2 1.5-2 1-1.3 1.4-.4 1.5 1.1 1.2 1.1 2.9.6.8 2.7 0 1.1.4 1.3-.4-1.3-.7 0-1 2.4.5.7-.5 1.3.7 4 .6.8-.4.7 1.4 1.3 1-.2 1.4.7.9-2.2.1-.5 2 1.1 0-.2 2.1-1.5 2-1.4 1.1.7.5.7 1.7 1.9 1.1-.6 1.6-2 2.3-.4 1 .4 1.2 1.1.5 3.7-1.5 2.2-1.8.3.6-.5 5.3-.2 1 .9 2-1.6.9-.6 2.3.2 2.4 1.1 1.5-1.1 1.2-2.4 1.8-.7 1.3.5 3.4 1.9 2.6 2 1.1 2 3.1 1.3.9 3.1.3 1.3.5-.6 2.7-.2 3.1.2 1.3 1.3 3.1.9 5.5-.7 1.2-2 1.3 0 .9 1.6 1.3-.5 1.3-.2 2.9-.6 1.3 2.6 1.4 0 1.2-.9 1.3-45.2 0zM520 558.7l.7 2-1.1 1.3-.9-.1-.7-1.7-1.5-1.8-2.2-3.8-3.3-2.2-1.3-3.6 0-1.4 1.5-.8 1.6 1.2 2.6 1 1.3 1.6.9 4.2 2.2 2.8zM464 513.9l.5.7.2 2.3-.7.9-4.8 2.4-.9-.9 1.3-2.8.7-2.7 1.3-1.2.9 0zM469.3 512.5l2.5 1.3.8 1.6-.6 1.5-2.9.7-3.3-1.1 0-2.2 1.8-1.8zM552.4 511.1l.5 1-1.1 1.1-2.7 0-1.1-1-4.2-2.2-.2-1.6.5-1.7 1.3-.7 1.5.6.7 3.1 1.1 1 2.9.1zM173.3 490.3l.9 1.6.2 1.8-.9-.4-1.3.8-.2-1.1-1.8-1.2 0-3.3 2.5 1.1zM172.2 482.1l.9.6 0 1.1-2.6 2.2-1.1-1.2.4-1.4zM477.5 459.4l1.3.6.2 1.3-.8 2.9-1.1.4-3.8-.1-2.6-.4-.5.9-.9-.2-.4-1.1-2.9-3.2-2.2-6.3-1.5-2.1 1.1.1 3.7-1 4 .1 1.8.5 1.9 1.6.7 2.2zM490.7 455.2l.9 1.1 1.5.6-.4 3.4-.9.8-1.5-1.7-.5-1.2-.8.8-.9-2.1.9.4 0-1.1-1.4-1.7-1.5-.5-1.1-3.3.6-1.1 3.4 2 .8 1.7.9.4zM336.7 25.6l1.1 1.7.4 2.6-.2 2.8-.9 2.8-1.1 2-2.4 3.1-2.2 1.4-2.5 2.3-.2 1.6.5 1.1 0 2.7.4 3-2.6 11.9.2 2.6-.5.9 1.1 1.8.3 6.2.2 1.6 2 4.8.6 2.8 2.2 3.2-.2 1.6.4 1.7 1.1 1.3 1.6-.4 1.1 1.1 1.3.2 2.4-.9.9.5.5 1.9.8.7-.2-1.4 2.2 2.3.5 1.7-1.8-1.1-.2 1.4.9 2.6-.9 2.9.4 1.8 1.6 1.2.4.9.9-.9 1.1.4 1.1-1.1 1.1.7.7 1.2-.5 2.4-.9 1.1-.6 2-.9.7-.7 1.5-.6 5 .2 1.1-2.7 6.3-2.8 5.2-1.8 4.5-1.3 1.8-2.2 4.4-3.1 2.7-.4 2.8-1.1.7-.5 1.7.7 1.8.9-1.3-.3 2.2-2.2 4 .5 1.7 2-1.8 0 .9-1.6 2.7 0 1.7-1.7.4-1.6 2.2-2.2 1.7-2.6 2.7 0 1.7-.7 1.4-2.6 1.6-1.4 1.3-.2-.4 1.8-2.9.6-2 3.1-2.1 1.1-3.8 2-1.1.2-2.3-1.7-.1-1.4.5-.4.9-.7 3.2-3.5 1.4-3.5 1.9-5.3 1.2-2.2 1.9-3.3 1.2-1.6-.4-4.1 3.6-.3.7-2.2 2.6-3.1 1.6-.8.8-1.1 2.3-.5 4.2 2 4.1 2.9.6.6 1.2-.4.9-2.7 3.1 2.3.9-2.5 1.3-.9.8-1.5 3.2-3.3 2.8-.4.8-.9 5.2-2.9 4.1-1.8-.6-1.1 1.9 0 2.9.7 2.6 1.3 2.2 4.2 3.1.5 1.2 1.1 6.4 1.3 1.4 2 3.2 1.3 4.5 2 2.9-1.4.9 3.6 4.3 3.7 2.9.9 1.7-3.3.3-2.6.7-1.4 1.8.3 4 2.2 7.6.2 2.2 1.1 3.5 3.5 3.5.7 2-.3 2.1 1.4 1.6.2 1.6-1.6 2.7 2.9 3.9 4.2 3 4.2 4.4 1.1.8 9.2 3.7 8.9 2 .2-1.7-.7-1.2-2.4-2.3 1.1-.4 5.7 1.5 0-2 1.1-.8-1.3-.5-2.4-2.9-2.7-1.2-1.3-1.4-1.1-1.8-.4-1.8 1.3 1.2 0-1.3.7-1 2.2-1.1.8.3.5-3.4.6.2.3 1.3-.5 2.5.5.5.4 2.5.7.9.6-.9.3 3.1 1.3-.6 1.5-1.9.2-1.5-1.3-2.1.7-1.3 1.1.9-.5-1.8 1.8-.4-.7-2.1 1.4-2.7.4.9 1.1-1.2.2-1 .9.5 2.4-1.8.7 0 2.2 1.3-.9-1.3 1.6-.2 2.8 1.2 1.6.3-.3.9 1.1.7.5-.7.6 1.6 1.2-.8 2.4.5-1.1-1.6.4-2.2 1.1.8.5-.5 1.1 1.9.6.2 1.1-1.2 2 1.4 1.1 1.4 3.1.5 1.3.9 1.8 2.3 0 1.1 1.7.6 1.4 2.2 3.1 3.1 2.4 1.2 0 1.8-.9 1.7.2 1.3 1.3 1.3 1.6.9.2.9-.2 2.9.4 1.7-.2 1.1-1.8 1.3-.4 2.6.2 2.9.9 1.3 2.6 2.1 1.8-.7 1.5-.1 3.1.4 3.3-1.3 2.2-2.6.7-1.6-2-5.7 2-1.5 1.1-1.5.2-1.8-.6.6-.7 1.9-2 .4-2.8-1.7-1.1-1.9 2.2-1.3-.9-.6 1.3-.5.2-.8-.6-1.6.4-.3 3.3 1.4-.9-1.3 2.2 0-.4-1.6 1.1.3.9 3.1-1.1 1 .6 1 2.2-1.6-.8 1.7 1.3 0-.2 1.1 1.1 1.7-.5 1.1.9 2.7 1.5-2.3 0-1.2 2.2.7.9 1.8 2.7-.2 4.6 1.7 4.2.9 2-3.2 1.3 2.3 1.8 2.1 2.4 1.6 4.4 2 .4.6 3.1.4 1.1 2.3 1.1.9-.2 1.6-1.8-1.7-.6.9-2-.8-2-.1-2.6 2.9-1.4.5-1.1-.2-2.2-1.2-4.6-.5-1.1 1-3.7-1.6-1.8 1.1-1.8 5.2-.2 1.4.7 2.7 1.5-.6 2.7 3.6 3.7 1.9.9.9 1.5 2.8 1.1.7.5 3.3.6 1.4 1.1 1.1 2.2.9 1.6 4.2.2-1.2 2 2-4.2-.2-1.3.5-1.1 4.4 1.3 2.8-.2.7-1.3.4 0 1.8 2.6.8 1.8-1.3 2.4-3 .4-1 1.1-.7 1.4 1.1 1.3.2.6 1.1 2.7.6 2.6 2 .2.8 3.4 2.8.6-.6 1.6-3.5 1.9.1 2.2 1.1.3 1-.7 1.9-.9-.4-1.1 1.7-.4 1.7-1.3 2.9 1.1 2.4.4 5.1-.7 7.5-.4 1-1.8 1.1-.4.9.4 2.2-.8.6.8 1.7-2.4 1.3-2.9 0-1.5-.6-1.5-1.4-1.8-3.5-.9.3-.9-1-1.3-.6-.9-2.2-1.3-2.2.4-3.8-.4-1.6-3.1-1.9 2.9-.5 1.5-2.1 2.7 1.9 2-.4.4-1.7 2.4.2 2-1.4.9-2.2-.5-1.6-1.3-.4-2.8.5-4-1.4-.7.6-1.1 3.4-1.5 1.6-3.3 1.4-1.3-.9-1.1 1.4-1.4.7-.6-1.7 1.1-.6-.7-.7-1.8.3.5 1.5-1.3-1.2 1.5-2.7-2 .1-1.3 2.5-3.1-.7-2.4-2.6-2.9-1.2-1.5-1.8-1.1-.6-1.1-2.2-.7-.4-3.3-.5-4.6 2-.7-.4-.9-3.3.5-.9-.9-2.2 1.8-4.9-.5-2.3-.9-1.2-2.2-1.6-1.1-1.1-.4-1.5-2-2.4.5-1.7-.7-2.1-1.1-1.8-3.1-1.3-3.3-2.1-2.9-.5-2.8-1.1-1.6-1.4-3.7-2.7-1.6-.8-2.8-3.1 3.1-2.5-3.1-3.4-3.3-2.3.4-.9-1.8-1.2-2.4-.5-1.1.3-1.7-.3-.5-1.1.5-1.2-1.8-1.9-2.4-.8-.7-1.8-.7.4-1.5-2.1-1.3 1.7-3.3-.2-1.6-.6-1.1-.9.2 1.8 1.8 1.7 3.1 4.2.7 1.2-.5 3 .5 2.3-1.4-.3-.2 1.2.7 4.3 3.3 3.7 4.4 2.6.9 1-.3 1-1.5-.6-2.4-2 .2.9 1.5 2.6 2.9 3.2.7 1 1.1 3.9.2 4.9.9 2 0 2.5-1.6.7-.8 1.1-2.9 1.4-1.1.2-5.1-4 .9-3.5 0-1-1.1-3.6-6-8.1-.4-1.7-1.5-1.7-1.8-.7-1.3-1.9-3.8 0 0-.9-3.1-.5-.8-.5-.5-1.6-.9-1.2-3.3-5.4-1.5-1.8-2-1.5-.4 1.2-2.9-1.7-1.3 0-2.9-2.5-2.2-.5-2-1.6-2.6-.9-2.4-3.1-.7 0-3.1-1.3-1.5 1.5-.7 1.2-2.9.7-1.3 1.3-2-.2-3.5 2-2.9.9-3 3.5.4 4.4-.4 1.6 1.7.4-2 2.3-3.5-.6-4.6 3.3-1.1 1.3-1.1-.4-2.7-1.4-2.4-.4-2.2-.7-3.7 1.4-2.3-.6-.6-.9.6-1.4.5-3.6-.9-2.4-1.3-1-2.2-.3-4.9 5.5-.9 0-.4-1.5.9-.6.7-1.8.8-.2.7-1.7-1.3-1.2.4-2.8-.2-2.1-1.1-1.5-1.1-.4-5.5-.7-3.8-.7-1.3.4-.2 2 1.3 2.6-1.1.2-2.6-.4-.5.8 1.1 3.7-.4.7-.9-.6-1.3-1.7-.5-2.2-.2-5.3-.9-2.4.9-.2 1.1-1.3-1.1-1.6.2-5.4-.8-1.4-1.6-.4.9-1.6-1.3-1.1 1.7-.4-.8-1.2 1.5-2.3.9-2 .9-.6 2.4-.4 2-.9.9-1.4 2.4-1.3 1.3-2.2 5.3-5.2 2.6-.2 3.1-2.6.9-2-.2-1.5-2-3.5-.7-3.4-2.6-3.7-2.9-1.1-1.1-1.3-5.9-.2-3.8-.7-1.7-.6-.9-1.3 0-3.2-.5-1 0 2.7-1.7.8.9-4.2-.3-1-1.1-.1-.4 1.2-.2 2.9-1.3-.8-.5.9 0 3.1-.4 5.3 2.4 2.8-.2 2.3 1.1 4.5.4 2.9-.6 2.5-1.6 1.6-2.2.4-2.2-.4-.7 1-.8.3-.7-1.2-2.9-.8-1.5-1.8-.4-1.8.2-3.7-.7-3.3-2.6-1.8-1.4.5-1.1-.9-1.9-2.8-.7-2 1.8-1.1-1.8-1.2.7-1.3 1.5-1 .9-1.5-1.6-.2-.2-1.1-1.5-.3-1.8-1.8-.9.8.3 1.5-.7 4.3-.9 1.2-2-.2-1.3-.9-.2-.7-2.2-1.2 0-.9-1.6-4.8-.4-2.3.4-5.8-.2-2.6-2-9.1-1.1-.8.2-3.1-1.5-2.5-1.5-3.1-3.6-3.4-.6-1.2 1.1-1.1.2-1.4 2-.5 1.1-1 0-2.3-.9-.9-.9-1.9-.4.8-1.3-3.2 1.3-3.2-.2-2-2.2-1.7-.9-1.6 1.3-.3.2-1-.4-2.7.6-2-.2-2.3-.9-2.6-1.5-2.2-1.6-.4-1.7 1.8-.9-.1-.9.9-.9-1.9 0-7.3 1.4-5-1.4-2.2 0-2.8 2-8.1 1.3-1.6 1.1.1 1.6-.9 2.2-.5 1.5.5.7 1 0 1.3-1.5 5.9.8.6 3.3 1.1 2.9 2.8 2 .1 2 1.6.6.1.5 4.1.4 1.3 2 1.5 2.9.7 2.6-.2 1.8-1 2.2-.2.9.7-.5 1.8 2-2.7 1.1.4 1.1-.8-.4-.4-2.2.4.2-.9 2.2-1.8 2.2-3.7-.2-4.1-.7-1.4-2-2.5 0 1.3-1.1-1.3-1.5-10.5-.7-2.5.5-3.2-2-4.2 2-.2-.5-1.2.5-2.8 1.1-2.3-.9-4.2.2-1.9.7-1.4 1.5-1.3 4.6-7.2.7-2.9-1.3-11-.9-1.8.7-3.6-.3-3.7 1.4-1.6.8-2-.6-2.9-2-4.8 0-1.4-3.8-1.2-.4-1.2 1.3-7.8.5-.5 2.4-.7.7-1 .2-2-1.6-2.4 2-2.7.5-2.4-.3-3.6 1.6-2.1 1.5-3.5 0-2.6-.6-2.1.2-.9 3.5-7.3-.7-.5 3.1-5.3 1.1-4.5 0-2.8-1.5-5.2.7-1 2.4-2.3 1.1-.2 2.6.6 1.1-.1 5.1-1.8.4-3.9 2-1.4 2.4.3 2.5 3.8 1.1.9 2.4-.3 1.8-1.8 3.3-1.5 2.6 0 2-1.3 1.8.7 2.2.4 1.1 1.5 3 1.5 1.6 1.6 5.9 3.1 1.8 1.2 2 .7 4.6 3 1.3.4 1.6 1.6 2.8 1 1.4 1.6.9 1.7.4-.2.4-2.2 1.8.9 11 4.4 2.7.5 4.8-.4 4-2.2 2.4-3.8 2-.9.7-2.8 1.5-4.6.4-.8 4-.2 1.5 1.4.3 2.7.6 1.7zM17.5 677.2l-.4 1.8.8 1.2-1.3 1.1 0 1 .9 3.7-.4 2.1.4.6-1.8 2.3-2 .9.7 1-.7.4-1.7-.5.4-1.1-1.7-2.9-1.1-3.1.4-8.7.7.4 0 1.3 1.3.4 1.1-2.1 3.7-.5zM14.2 676.6l-1.3-1.8-.9-.3 2-1.6 1.1-.5.6.8.7 2.4zM22.6 669.8l1.3.1.9 1.4-1.1.3-1.6-.4-.6-.9zM32.3 660.8l1.7 1.3 0 1.8-.4 1.9.6 1.5-1.1 1.4-1.3-.1-1.7.8-.7-1.4-.7-3.7.5-.8.4-2.7 1.1.4zM27.2 661.4l1.1-.5 0 1.3-1.1 1.1-1.8 1.2-1.5.1-.5-1.6.5-.7 3.3-2.7-.4 1.2zM488.7 606.6l1.4 1.4.2 1.3-.5 1.6 0 2-.8.9-1.4.3-.4-1-1.6-.2-3.7-1.7-1.5-1.5-.7-2.1.7-2.2 1.7-1.5 2-.5 2.4.7 1.6 2.2zM422.4 608.8l1.3.9-1.3 1.6-2.4 0-1.1 1.5-2.9-.3-2-.6-5.1-3.6-.2-1.5 1.6-1.5 1.1.6 1.3-.2 1.5-.8 2.7-2.2.2-1.7 1.8-.3.8.3 1.4 2.7 1.5.8-1.1 2.1zM573.4 567.5l.6.7.3 1.9-1.6.5-2 1.3-1.7-.1-3.1-1 .4 1.3-2-1.7-1.5-2.1-.2-1.5-1.4-.6 1.6 0 1.3-1-1.5-.7-.2-1.6 3.7-5.9 0-2.4 1.5-1.4.7.2 2.6 6.2.7 3.3-.2 1.4-1.3 1.5 1.9.4zM475.5 564.9l-1.1.6 1.3 1.3 3.3 2.4-1.5 3.2-.9 1.1-1.5 0-2.5-.5-.4-1.7-.9-.1-2.2 2.4-2 1-.4 2.2-.7 1.2-1.7 1.4-2.7 1.2-2.8.7-4.5.1-9.4.6-8-1.3-2.6-1-1.3-.8-.5-1.1.7-3.6-.7-.8-3.5-.4-.4-1 .6-2.9 1.1-2.5 2.9-2.7.7-1.7 1.3.1 1.5-1.7 4.6-1.3 2.7-1.2 1.1-2 .2-2.2.9-.7 1.8-.3 0-1.6 1.3-1 1.7-2 3.3-.9 2.7 0 4.2-.5 1.1.6.2 2.5.9-.5.9-1.6.8-.5.7 2 1.3.6 2.9 2.5.9.5 2.4.1 3.5 2.3-.4 3.2-.7-.9-.2 2.1-.7 1.7 1.8 2 0 1zM546 562.3l.3 1.2-1.4 1.2-1.3-.2-.9-.7-.4-3.2-2.2-.9-.7-.7.5-1.7-1.6 0-.6-1.1.8-2.8 1.1.6.3-.8-1.8-1.9-.2.7-1.6-.3-1.5 1.4-1.3-.8-.2-1.5-.9-.4 0-2.5.9-.4.6-2.5-.4-1 1.7.5-.6-1.8.6-1.6-.8-.9.2-1-.7-2.1 2.7-.8-.5-2.5 1.6-.5.2.8 1.1 0 .6-.9.3-2.4.6-2.2 1.4-.4 1.3 1.8.9 2-.3 2.2-1.5 6.4-1.1 0 0 .8 1.8 2.1-.9 1.8.9 1.1 1.1-.3-.7 2.9 2 3.5-1.1 2.7-.5.3.7 2.9-.7 1.1.5 1zM192.9 519.3l3.1 1.4.7 1-1.3.6.2.9-1.6.8-1.1-.5-.4 1.3-2.2-2.5.7 2.4-.3 2.2-1.7.1-.7 1-4.2 1.1-1.1-.6-.6-2.3 0-2.7-.7.4-.9-.8 2.7-1.9 2.4-4 1.5-.4 1.8 1.2zM362 511.1l1.5 2.6 0 3.3-1.1 3.5-1.9 4.9-1.4 2.1-2 1.7-2.4.8.7-1.8-.7.1-2.8 2.3-1.1 0-.7-1.9.2-1.1-1.7-.8-.7-1.3 2.2-.3.7-1.5 1.5-1-1.1-.2-.4-2.4 2.2-3.8 1.5-1.4 2-.6.6-2.4 2.3-2.4zM414.7 505.1l.2.4-.4 2.9-.5 1.2-1.7 2.4-1.2 2.5-1.7 8.2-.9 1.4-5.1 5.5-1.5 2.9-1.1 2.7-.7 6.7-2 3.8-.2 3-.6 2.4-2.7 4.2-.6 1.4-1.1 1.2-.7 2.7-2.7 3.1-.4 1.4.9 10.6-.7 3.1-1.3.2-.2 1.6 2.6 1.7-.4 1.7-.5-1.2-1.1.6-.6 1.3 1.1.7 1.8.2.6.6.5 2.5 3.3 2.7.8 2.8 2.5 2.3.8 1.1.5 2.6-.7 2.8-1.1 2.6-3.5 4.9-.7 1.8-4.2 2.6-3 .2-4.9 1.6-2.6-.7-2-2.1-1.6-2.5-2.4-6.1-.6-5.3-2.2-2.6-2.3-1-5.2-.4-2.7-1.5-1.3-.4-1.3-1.6-2.2-.4-.7-1.2-2.4-2.4-1.3-2.9-2-1.5-1.8-3.9-.7-.8.5-.6-1.3-1.6-1.1.8.4-3.3-1.8.8 0-2.4.5-2.3 0-2-.9-1.8 2.9-5.2 1.1-2.8.9-.6 3.7-.7 1.5 0 4 .7 1.1.6.9-.6 3.1-.7 1.1-.6 3.3-3.5 1.5-1.1 1.4.8 1.1-.6 1.5-2 .4-1.2-1.3-6.8.9-7.6-.7-2.7-2.4-5-.4-2.6.6-1 2.2-.9 3.1-3.2 1.6-3.8 2.2-3.9.2-1.3-.2-4-1.4-1.4.3-1.7.6-1.3 2.5-2.2 3.9-.4 1.1-.5 5.1-3.2 2.6-1.2 2.9.1 1.1 1.3 1.3 0 1.8 1.5 1.5.2 1.6-.8 1.5.5-.4 1.6 1.1.1 2-1.1 4.6 1.4.7.9.4 2.5zM443.8 504.9l-.3 1.6-1.5 3.8.2 2.5 1.8 5.1.2 2.3-1.3.8.4.4 0 5.3-.2 1.2-1.8 3.8.7 1.5-1.5 1.5-.5-1.2-.9.2 0 2.9-5 2.7-1.4 2.1-.6.4-3.1.3-.9.7-1.1 1.7-3.3 2.6-.9 3.2-1.3 1.4-1.8.8-.6 1.4 0 5.5-.9 3.2 0 1.3-1.8 1.2-5.7 13.3-.2 2.4-1.6 4.2-2.2 1.6-1.3 2.1-3.1 3.8-1.7 1.2-.9 0-.5-1.4-.4-4.8 3.1-17.3 2.4-5.8.5-2.7-1.8-1.3.2-1.9.9-.7.7.6.4-.9.2-3 3.1-2.8 2.2-2.4.9-1.5.7-2.8 2.8-3.9 1.1-4 6.6-8.9 1.1-2-.4-2.8.7-2 1.5-1.9.7-2.5 1.7-2.6 2.4-2.6 1.1-1.8 4-11.6 1.1-2-.9-3.6 1.6-2.8 0-1.5 1.7 1.3-.6-3.3-.7-1.7 1.1-2.3 3.1-4 1.5-1.2 1.8.6-.2 2.2-.9 1.8-.4 3.4-.5 1.2-2.6 3.3 1.1 1.3 2.4-.5-.2 1.3.7 3.7-.7 3.3 1.1 3.3zM428.6 483.4l1.1 1.5-.3.4-3.9.5-.9-.8-1.5-4 0-2.2 1.3-1.9.9-.5.8.8 1.8 5zM175.8 522.5l2.6 1.3.7.8-.9 1.5-2.7.8-1.1 2-3.3 2.7-1.1 1.6-.9.4-4.4.1-1.7-.4-2.7 1.5-2.4.6-1.3 1-4.4 4.2-1.8 2.5-1.1 2.6-1.1 5.9-1.5 1.8-2.2.9-2.9.8-1.8 1-1.3.3-2.2-.1-2.6 1.4-4.9.5-1.8.4-3.3 2-1.5-.3-1.3.6-1.1 1.4-.5 1.6.5 1.9 1.7 4.3-.4 3.3-.9.3-1.8-.9-.2-2.3-1.7.3 0 3.1 1.1.8-.3 1.2 1.6-.2 1.1.9-.2.9-1.6.1 0 1-.9 2.4-1.3 2.1-1.3.2-5.1 8-2.4 2.8-.9 2.3-2.6 3.4-3.8 2.2-3.1 3.3-1.7 2.3-3.5.2-2.9 1.4-3.8.1-3.3 1.8-.4 1.8-.9 1.7 0 1.3-1.1.2-.2 1.7-2 4.1-2.6 4-.9.6-5.5 3-4.2 3.4-4.2 4.4-1.1.9-2.7.4-2.6 1.1-1.3.1-3.5-.5-1.6.6-.4 1.5 0 2.5-.5 1.4-1.7 2.2-.5 1.9-1.3.6-1.3-1-5.8 1.8-1.9.9-1.6 1.2-.9 1.7-2.2.6-.4 1-2.4 2.1-1.6 1.8-.6-1.9 1.1-3.2 1.1-1.3 0-3.8.6-.7.9-2.7 1.3-2.1-.4-1.3 1.1.3.7-2.2 2.2-1.7 1.5-1.9-.9 0 1.3-2 1.1-1 2.5-.7 2-2 4.4-6.7 1.3-1.6 4.8-4.2 1.1-1.8.9-2.3 3.5-1.4.5.9 2-.2 1.1-1 .6-2.1.7-.9-.4-1 .6-.7 4.4-2.6 1.3-2.9.9-.6 2.7.3 2.6-.7 0 1.3.9.8 1.3-1.3 1.8-2.3 4.8-3.3-.2-1.8 1.1-1.5 2.9-1.5 1.3-3.5 3.8-2.6 1.3-2.2 1.7-1.5 1.1-1.5 0-2 .9-1.5 1.3.2 2.5-1.5.2-1.1 6.4-4.7 1.1-2.4 2.8-2.7.7-1.1.9-2.7 2.9-3.6-.7-1.3 1.1-1 3.1-1.5 2.4-5.2.4-.6.5 2.9-.9.8 2.2 1.3 2.4-2.8-1.3-2.7-.4-2.2.6-1.3 1.4.1 2.8-1.3 1.8.3 2-.7.6-2-.6-1.9 1.1 0 1.5-1.1 2-.6-.2-.9.6-1.6-.8-.4-2.2.7-.3-1.4 2-2.4 2 .1 1.8.8.6-1.9 1.3-.2-1.3-1.7.5-1.3 1.3-.4.4 1.6.5 3.7.4.4 2.9-2.3 1.3-2 1.1-.3.7-1.4 1.9-.5.9-1-2-2.1.3-.8 1.3.4 2.4-1.6.5-.9 1.7-8.3-.2-.9-1.5-2.2-1.6.7-1.1-.7-.4-3.3-2.7-1.6 2-2.6-1.8-1.4.7-1.1-.9-.6 1.3-.4.3 1.4.8-.8.9.7.9-.3-.9 1.3.9 1.7-1.3 0 1.1.8 1.5-.4-.4 1.4 1.5 2.1.9-.6.2 1.3 2.2 1.1.7 1.5 1.3-.1 1.6 2.7 1.5-.4-1.3-3.4-.2-1.4.8-1.3-1.3-1.3-2-.8-1.9-.2-1.1-.6-.5-1.3.9-2.1-2.2-.1-.4-.5.4-5.1.9 1.3 1.3.1-.4-1.4-1.6-2.5-.2-1.7.7-.7 1.5 2.2 1.1.7 1.8.5.6-1.2 0-1.8.9-1.6-2.2-2.3-.7-1.8 1.8-.6.9-1.9-.5-4.3 1.1-2.6.7.5 1.5-2.4.5-2.6 1.1-.8.9 2.4.4 2.8.9 1 .9-.9.9 2.2.2 2.6-.5 2.6-1.1 2.5-1.5 2.6-.2 1.2.9 1.5 1.9 2.2.7 2.8-.9.8-1.3-.7-1.3.1-.7 1.8.5 3.5-.5 2.6.9 2.9 1.3 1.4 3.3-1.4.5 1.7-.5.8.2 5-.4 2.8.9.4 2.8-.6.9 1.5-2 0 .5 1.7.9.8zM187.9 462.5l.4 2.2-.4 2.4-.9 2.2-1.3 1.7-.7-.5.7-2.5-2.2-.4-1.6 1.6-.4-.8-1.8-1.1-.2-1.2-.9-.3.7-1 1.5 1.7 1.1.6.7-.4.2-3 1.5 2.1.7-.7.7.7.6-1.9-1.1-1 2-.9zM518.7 536.8l0 2.8-.7 1.1-1.9.4-4.2-1.8-1.1.2-.5 1.3 0 1.9.9 2.6-2-.7-1.7-1.9-1.1-2.4-.5-2-1.3-1.8 0-2.3-2-1.2-1.1.1-.6 1.1.6 1.9.5 8.4 1.5 4 1.1 5.3 0 1.3-1.5.2-3.3-2.6-.5-1.2-2.2-.6-2.2-2.4-4.2-.3-2.2-.8-.9-2.1.5-2.4.9-2.5.4-2.3-.4-3.2-.9-1.4-2-1.2-.2-3.3.4-2.8 1.6-2.4.2-4.1 1.5-3.8.2-4.1-1.3-6-2.9-3-.2-1.1-2.2-3.3-3.1-2.4-.2-1.1-1.1-.4-2.4 0-2 1.2 0 .9.9 2.3-1.6 2.7-1.3.9-2.8-1.8-1.4-.1-.6-2-2.2.4 0-2.3.9-1.1 0-2.3-1.2-.9-.6-1.9 2-3.9-.5-1.3-.4-3.9 0-5.7-1.1.1-2-1.7-.2-1.7 1.1-1.2-2-1 .7-.5-2.2-4.2-.9-3.8.2-1 1.8-.9 2.2 2.6 3.7 3 1.1 1.3 2.2 3.9.2-2.7.5-1.2 2.6 1.6.7.8 1.5 3.9 1.6 1.7 2.2.9 2.8.1 2.2-.6 1.8-1 3.1-2.7 2.4-3.2.9-.6 1.8.7 1.1-.7.6.8 1.6-.1 1.1.5 2.2 2-.5 2.9-.6 1 0 1.6.9 1.6 2.4.9.2 1.6 1.1-1.3 0 2.5-.9 2.1.9 2.5-.2 2 1.1 5.8-.2 2.6-2.5 7.7-.4 2.9.4 2.7.9.7 3.8 1.8 2 .7.6 2.3 2.4 2.9 1.4 1 .2 1.3-.7 3.9.9 2.2-.2 2.4 1.3 3 .9.7.9-.7 1.5 3zM390 464.6l.2.8-1.1 2.8.4 1.7-.8 2.7-1.6.9 0 2.2-.6 2.3.4 2.8 1.1 1.6-1.5 1.7-.3 1-2.8-1-1.3.3-.7 3.4-.9 1.1-2.6 1.4 0 1.3-1.4.8-.2-1.7-.9.2-.4 1.9-2.4-.3-1.3 1.2 0-.9-1.6.6-3.1 2.7-.4 1.1.2 2 .9 3.2-.7 1.9-1.5 2.1-2.2 1.4-2.4-.8-3.6 1.7-1.7 2-.7 2.6-2.9.7-5.7.2-5.7.9-1.1.8-2-.1-1.6.4-.6.7-2.7 0-3.9 3.1-2 .2-1.8 1.2-3.7 6.5-1.6 1.2-1.9 1-2-.1-1.1-2.1 0-2.7 2.4-4.6.9-2.6-.5-5.3-1.9-2.7-.5-2.5.9-1.8.4-2 1.1-3.2 4.2-6.9.5-3 0-10.5-.7-2.9 0-1.4 1.1-2.4.2-1.2.5-7.4.8-1.1 1.4-10.2-.5-2.2-.9-1.9-1.5-.7-2 0-2.2-.4-3.1-1.1-4.8-.3-.5-1 2-2.4 0-3.3.5-1.4 1.9-.6.7-1.2 1.3-.7 1.6 1.2 2.2.7 2 2.3 2.4 2 1.5.6 6.9 1.5 2.2 1 4.2 3 3.3.6 2.4 3.7 2.2 1.4 2.9 3 3.7 1.4 1.3 1.3.7 2.4 1.1.5 2-1.2-.2-1 .4-1.6 2 1.7.9-.1-.7-1.1 1.1-.6 1.3-1.9-.6-.7 4.4-.1 2.2.6 1.5.8 1.1 2.6 4.2 1.7-3.1 2.1-1.1 1.4 0 1.2 1.6.6 1.7-.8 1.6-1.3 3.3-1.1 2.2-1.7 2.8-.9 1.8-1.2 2.6-3 0 3.7-.4 1-1.8.5-.2 1 1.6.2-.5 1zM197.4 438.8l1.7 1.4 2 .6-2.2.4.2 1.5-.9 1.3 1.6.2 1.1 1.2-1.8 1.6.9 1.3-1.1 2-2.2 1.7-1.8.1-1.1 1.1-.6-1.1 0-3.4 1.7 1.3-.4-1.7 1.5-1.7-.2-1.7-1.3 0-.2 1.3-1.8.5-.9-.5-1.1-2.6-.6-.5 1.3-.8-2.2-2.5-1.1-1.8-.9-3 2 .8 1.1-2.3.9-.2.6 1.3 2 1.2-.2.7 4 .2.2.7-1.6.3zM217.2 430.2l.4.9-1.7 1.4-3.1-.6-2.2 1-2.2-1.3-.9.3-.2-.9-2.7-.8-.4.6.4 1.3-.4 1.6-.7-.3-1.1.8-1.5-2.2-2.7.5-1.1-.4-2.2-1.5-.9-1.9-1.7-2-.7-3.6-1.1-1.4-.2-1.8-.9-.8-1.3 1.3-.7 1.7-.8-.4 1.3-1.7.2-3.6 3.1-1.6-2.7.4 0-2.4.5-.8 2.4.3.7 2.5 4.1.9 2.7 2 2 1.9 1.5.2-.9 1.2.3.7 1.3 0 3.3 2.5 1.5.9.5-1 1.3.1 0-5.8 1.1 1.2.7 1.9-.3 1.7.5.7 1.7-.2.9.5 2.7 2.9 0 1.7-1.6 1-.2.9zM360.5 406.9l0 .8-1.1 4.6-1.6 1.6-2 .9-1.7-1.8-1.8-.7-1.5-2.7-1.1-1.1-2.9-.7-2-1.4-.4-1 0-2.2 1.3-1.4 2.2-.5 6.8 0 3.1.8 1.6 3.3zM545.6 485.3l1.1 1.9 2 2.1 1.1 2-1.1 1.8-2.7-1.5-.6-2.4 0-1.9-1.3-.5-2.2-1.6-2.5 1.8-1.3 0-.4-1.3-1.1-.9-1.6.7-.6 3.4-2.9-2.3-.7 0-1.1 1.4-1.7.9 0-.9-1.1-.7-.5.8-2.2-1.7-2.2-.3-.6-.9-2.5 1-1.5 2.5-1.1-.2-1.1-2.1-.9-6-1.8-2.3-2.4-1.1-2.6-.2-2.9.2-2.4-.5-.7-1.7.5-5.1.4-1.7-1.5-1.3-2.7-1-1.3-1.5-.2-.9-.9 2-1.8.1-1.5-.8-.9-1.7.9-.4 1.5-1.8 2-.4-.7-1.3 3.6 0 .9-.4 2.2-3-.5-2.9.2-.8 2.5-2.7 1.3.8-.7-2.7-1.1-.9-1.5-.2-3.5 1.8-1.2.3-2.2-1.3-3.5-5.2-2.4-.8.9-2.5 1.3.8-1.1-1.9-1.1-.1-.9 1.1-1.8-.7 1.2-.6-.7-.8-1.1.4-.2-2.5-3.6-4-4.8-1.5-1.8.3-1.7-1-2.9-2-2.9-3.5-2.4-2.5-1.1-1.8-2.9-10.3-4.1-9.2 0-1.6 1.7-1.6 3.3 2.5.9.1 2.2-.9 2.9 1.2 3.9.1 1.1.9.9-.5 2.7.5 5 .4 11.7-.9 1.6-1.5-1.1-2.3 1.1.3 1.9 1.8 2.9-1.2.9.9 4.6 2 1.8-1 .4-1.8 2.5.3 1.7-.5 2 1.8 4.4 3.1 0 1.1 2.7 2.2.6 1.6 1.3 1.4-1.1.6-1.1 1.5-.2 1.5 1.3 1.1-.8 1.7 2.4-1.2.4 2 1.8-1.2-.5 1.2.7.3 2.2-.2 1.3.6 2 1.6.9 0 1.8 2.3.6 2.5-1.1-.6-2.4.9 1.5 1.3-2.4.7-.6 1.7 2.6.2-.2.8 1.3 1.3.4 1.5-2.6 2.4-2.2 3.8 0 2.6.9 2.2 0 2.5 2 1.9-.5 1.5-1.7-.5-.5 2.2 2-.5.7 1.2.4 3.9-1.3.5-.7.9.7 1-.7 1.6 1.8 1.5.4 3.1 1.8 2.9-.7 1.9 1.8 0 .6 2.2 2 1.5.9.2 2 1.9 0 1.6-.7 1.8-3.7 2.9-.7 1.2 0 2.3.9 1.2 1.8.2 2-.7-1.2-2.1.9-.1 4.9 3.6zM444.2 444.6l1.1 3.5-.2 1.1-.9.1-.9-1.1-2-3.4-2.2-1.8-1.5-.6-1.3-1.5-2.2-.7-2-2.7-2 .2-2.2-1-1.5.7-1.4-.7-1.7-1.7.4-1.4 1.6-.3-.9-1.7-.7.9-1.3-1.7-2.4-1.4-.7-2.1-2-.1-.6-2.6-4-4.6-3.3-1.5-2.9.5-1.7 1.3-1.8 2.8-1.1 2.4-2.2 1.3-.5.9-3.3 3.9-5.2 4.9-1.4.7-.6-.7.4-2.8 1.1-1.8 1.1-.5 0-2.2 1.3-1.9-.2-2.3.5-1.2.8.4.9-1.5 2-.9-1.1-1.8 2.2-1.5-.2-1.2-4.4.2-.2-2 1.9-2.6.5-2.7 1.1-4.6-.5-1.5-1.5-1-.7-7.3.3-.8 1.1 0 1.5.9 2.6.5 2.3 1.7-1.2-.2 0 .9 1.2 2.2-1.8 1.8-.2 1.8.8-.4 1.2-1.5 1.1-.4.6-2.3 1.8-.5 2 .5 2.8 2.7 1.1.6 2.2 0 1.6 1.8.4 1.1 1.8 2.2-1.1.4-.2 1.4 3-1.3 1.1 1.6 1.4.1 1.5 1.5 4 6.6 1.5 1.7-.2-2.7.4-1 1.4.9 1.9 2 1.4-.7 1.1.2 3.7 6.5 1.8.8 1.1 3.2 2.6 3.3.9 2.1-1.1-.6-1.1-2-1.3-.8 1.3 2.1-.7.6 1.6 2.4 1.5 3.3.3 2.3zM335.5 394.2l1.2 2 .8 2.3-.2 2.2-1.8 1.7-1.1-1.1-1.1-4.6.9-1.2.7-1.8zM325.4 390.3l2 .6.2 1.9-.9-.2-.4.9.4 3.5-.4 2-1.3 4.3-.5 4.6-1.1 4.5-2.8 6.3 1.5 1.6 0 1-.9-.9-1.7 1.9 0 3.3-.5 0-1.5-2.4.4-1.1-1.7-.1-.3-1.1.3-3 .6 1.5 1.6-.5.2-2.1-2-.7-3.1-3 .2-2.2.7-2.5.7-1.3 1.9-.8.9-1.9.2-2.3-.2-5.8.2-1.3 1.4-1.3 3.5-.9 1.7-.9zM427.9 408.6l.4 2-.8.2-1.1-2.3-2-1.8-9.1-13.7-.2-1.4 1.1.3.7-2.8 1.3.5.9 1.4 3.1 1.8 2.2 2.3-.2 1.1 1.5 3.4 1.1 3 .7 3.3.4.5zM396.8 377.9l.2 3.1 4.7 5 .9 2.7-2-1.6-4.2-5.8-2.2-2-2.2-.4-1.1-.6-4.7-4.1-2.4-2.6-.4-1.5-1.6-1-3.7-.9-1.6-1.5-.4-4.2.9-.7 2-.5.2-1.5 1.5.5 2 1.6 2.7 4.8 1.5 1.2 1.3 2.5 1.1 3 2.7 1.9 1.5.5 1.1-.5 1.1.5zM289.3 388l.6 2.8.7.9 0 2.1-.9.4-2.4 3.5-2.2 1.7-1.3.6.4 1.9-1.1.7.4 1.1-1.1.6 0 1.8.7 1.9 1.1 1.6-3.5-.6-.3 1.2.5 1.4-.5.7.9.6 0 1.1-1.7-1.2-.7-1-2.4 1.7-1.6.7-1.1 1-1.7 3.5-.9 0-1.3-1.4-.9-.3-3.8 0-1.1-.6-.8-1.5-.5-1.8.5-1.7.8 1.6 0-1.6-1.5-.8 0 1.2-1.1-.5-2.4-2.2-.7-1.4-2.4-2.1-2.7-4.4-1.3-1.2.9-4-.4-2.6-2.3-2.9-1.1-2.3-.8-.9-3.6-.9-.8-4.7-1.1-1.7.8-1.7-.2-3.6-1.1-5.5-1.1-1.9-2.6-3.7-2-4-1.3-1.7-2.9-1-1.1-1.5-1.1-.4-2.2.2.2-1.5-1.8-1.4-1.9-3.9-.5-4.4-1.1-1.4-1.5.2-2.9 2.6-.9.1-1.5-1-1.3-2 .2-2.5 1.5-2.4 2.7-1.3 1.3-.1 4.4 1.1 3.5.1 1.6-.3 3.5 1.1 2.4-.1 2.2 1 1.1-.5 1.8 1.3 1.1.1 2.9-.9 5.2-1.3 1.8-.8.7.7 1.1-.5.2-1.2 1.8 0 .4.5-1.8 1.3 1.8 1.9 1.1.8 1.5 2.4.9.5 4-.2 1.1.8-.2 2 .4 0 .7-2.2 2.6-1.3.9-.9 1.3 2.4 7.1 5.9 2.6 4.1.9.6 2.4.7.7 1 0 1.9-.4 2 1.5.5 1.3-.5 2.9.3 1.1.7.4 1.3-.2 1.2-2.9 2.3-.8 1.1-.5 2.9.7 4.9-.9 3.4.4 1.8 0 3.9zM324.5 343.2l1.8 1.9-.7 1.9-3.5 3.7-1.3 1.8.6 1.2-.6 1.2-2 1.6-.9.2-5.1-4.2-2.2-.5-1.5-2.1-2-2-.2-6.8 2.4-4.5.2-2.3 1.1-.6 2.2 2.8 1.4-1.3.9.9 1.3.3 1.3-.4.4-1.3 1.6 1.2-.2 1.5.8-.3 1.1.9-.6.7 1.3.8.9-.6 1.3.3 1.6 2-1.4.4zM211.9 324.6l1.5 1.3-1.3 1.2-1.3-1.9-1.5-.6-.9-1.5-1.4-.7-1.7-.3-.7-1-2-.6-1.1-1.1-.6-3.7 1.3-.8 3.7 1.9.3.7 2.2 0 2.2 1.3 2 3.3-1.1 1.8zM466.5 314.5l-1.8 1.7.9.4.9 2.6-1.8.4.4.8 0 2.3-.4 1.9 1.1 1.8 0 1-1.3.5-2 0-.2 1.7-1.1 3.8.2.9-1.1-.6-1.5-2.3-2.7.3-1.8 1.1-1.3 3.2-.6.5-1.1-.4-3.3-3.1-2-1.4-2.2-.3 0-1.8-1.4-2.2 3.8-3 1.1-1.8 1.5-4.6-.6-3.6.9-2 0-1.1-.9-2.4-.2-1.6 1.1-2-.7-1.9.9-1.8.6 1 .9-.2 1.8-1.5 1.5.2 2.2 2.5 1.4 3.1.2 2.7 1.1.6.2 1.5.9 1 .9-1.7 1.7.7zM324.7 300l2.9 1.8 1.3 1.3.7 1.4-.4 1.5-1.1 0-1.4-.8-2.2-1.9-4.2-2.6-2.4-2.3-1.7-.9-1.1-1.5-1.4-2.7.7-1.4 1.8.2.6 1.1zM332.7 256l.9.7.4 2.6-.9.3-4.8-3.6-2.4-.6-1.2-2.3 1.2.4.8-.9.7 1.2 3.5-.3-.9 1.5.9 1.1zM318.8 242.6l2.4.6.7 1.1-.2 1.2-2-1.9-1.6.9.7.6.4 2.4-2.6 1.7 0 2.8.4 1.5 1.1-.2 1.1 2.6.7 4.8-1.3 3.1-1.1 1.1-2.9 1.1-1.3-.6-.5-1.4.5-3.2 1.1-.2 0-2.5-.9-2.9-2.6-2.4.2-2.2-2-3.3-1.8-.7.5-4.2 1.1-2.1 1.7 1.2 1.4.2.8-1.7 3.8.2.9.6 1.1-.1zM284.2-4l-2.2.8-5.3.4-1.5-.2-.9-1 9.9 0zM311.8-4l-1.6 2.6-2-.9.4-1.7 3.2 0zM263 501.1l0 1.4-.8 2 .2 1.2-3.1.2-1.1-1 .4-1.9 4.2-2.8zM213.4 436.5l-1.1.4.3 1.6-.5 2.3.9 2.3-.7.6-.8-1.3-1.1-3.1-2-3.9 3.3-1.2 1.5.6zM282 428.2l.6 2-.8 1.7-1.1.1-1.4-1.5.3-3.4-.7-.9.7-1zM301.4 374.8l0 .7-1.6-.1-.8-1 .4-1.7 1.8 0 .8 1.2zM262.6 336l-1.1-.3-1.8-1.6 2.2-.7.9.7zM431.2 579.1l1.5 1.4-1.5 2-2.4 1.7-2.4.7-.9-.4-1.3-2.3 3.3-2zM477.9 548.1l-.6 1.1.2 1.8-.7.5-1.7 0-1.1 1.6-.7-.4-.4-1.9.2-1.2.9.1 3.1-1.9zM286.2 440.5l2.2.6.9.7-1.8 1.1-1.3 0-2.4-.7-1.2.1 0-.7 1.6-1.2zM453.5 427.1l1.3.4-3.1 2.1-1.8-.2.3-1.4 1.7-.9zM264.1 419.8l1.1 2-.8.4-1.8-.9-1.1-2.4-1.1-.6-.9-1.9 1.3-1.7 1.8.7zM451 407.2l-1.1-1.1-.6-1.3-.2-2.2 1.5 1 1.1 1.5.2 1.6zM449.9 357.8l-2.2-.2-2.6-1-.2-.4 4.4-1.5 3.7 1.3.7 2.2-.9.3zM446.2 353l-1.3.6-1.4 1.5-1.1.3-5.2-1.3-1.1-1-.5-1.9 2.9.1 1.5.7 2-.2.9.9.9-.9zM434.1 352.2l.9 1.8-2 1-1.8-3.4.4-1-.2-1.9-.6-1 1.3-.5 4 1.5 0 .6-1.6 1.7zM428.6 346.4l-1.6-1.6.9-.5 3.5 2-1.5 1zM343.5 260.5l.6 1.4-1.3 1.2-2.8.4-2-.2-.2-1.1 1.5-.8 3.3-1.2zM196.2 162.6l.5 1.7-1.1.7-2.4-2.1-2-2.6 1.3-1.6 1.1-.3.7-1.1 1.1.4.8 2.1zM18.4 665.5l1.5 1.2-.9.8-1.4-.1-.5-1.7zM100.6 604.2l.5 1.3-1.7.5.5-2.4zM542.4 574.3l-.1 3.4-1-.6-.1-1.6-1.5-.4.9-1.5 1.9.3zM545.5 568.4l.7.4-.3 1.1 1.5.4-1.1 1.2.1.6-1.6-.7-.2-1.9 1-.2zM533.3 564l-.3-1.6 2.9 2.8-1.1.2zM506.6 560.5l-.1 2.6-.6-.6.2-1.1-.7-2.2.6 0zM455.9 545.2l-1.9.9-1.2-1.1 2.6-1 1.4 0zM444.2 541.7l-1.1-.7.7-1.6 1.4-.2zM531.3 528.4l1.2.8-.1 1.3-1.1 0-1-2.2zM361.4 528.9l-1.1.5-.2-1.4.7-.6 1.5.8zM146.3 521.2l-2.2.2-1 .9-1.2-1.8 1.6 0 1-.7zM474.3 509.3l-1.7 1.5-1.3-.1 0-1.2 2.2-2.6 1.3-.6.5.8zM540.3 495.8l-.8-1.5 1-.2 1.6.6-.2 1.1zM151.1 496.2l0-2.8 1.8 0 .2 1.4-.7.7.7 1.6-.6.6zM176.9 490.3l0 1.1-1.1 1.3-.1-1.5zM175.9 488.1l-.5-1.2 1.2-.2.7 1.5-.2 1-1.1.6.3-1.4zM253.9 486.1l-.5-1.3 2.2-1 .6 1.1-1.1 1.2zM157.6 481.6l.3.8-2.5-1.4.7-1.8.8 1.7.6-.5zM389.5 478.3l-.8.7.5-2.2-.3-1.2.7-.5 1.8 1zM237.4 476.2l-.5-.7.7-.9.8.1.1 1.5zM176.1 477.1l-.1 1.1-.8-.6-.3-2.2 1-.2 1.2-1 0 1.1zM433.8 472.9l.7-.3.2 2-.4 1.8-.9.5-.2-1.4zM394 464l-.5 1.4-1.1.4-1.6-.9 1.5-2 1.1.2zM399.7 458.2l-.1-1 1.9.2-1.7 1.5zM494.9 452l.5.8-1.2 1.1.1 1.7-.9.3-1.6-.8 0-2.2-.7-1.1.1-1.5.5.9 2.2.9zM207.2 447.7l-.9.4-1.7-.5-.5-1.1 2.7.4-.5-1.2 1.2.4.4 1.4zM462.1 444.6l-.1 1.2-1.3 1.2-.9-.3-1.1-1.4.1-.7 1.2-1 1.5.1zM420.6 438.1l.1 2.1-.8-.6 0-1.4zM469 437.6l.1 1.4-1 .5-1.8-.7.3-1.7.8-.6 1.3.3zM459.4 438.4l-1.2-.1-.6-.9 2.1-2.4 1.4-.3.1 1.1zM291.6 434.8l.6.7.5 3-1.9.6-.8-.9.5-1.9-.3-1.6zM185.3 435.6l-.1-.6 1.5-1.7 1.2.2-1.2.4zM466.7 434.7l-1.1-.4.1-1.4 1.2-.1.5 1.1zM314.8 435.6l-.7-.2-1.7-2.7 1.3-.1.1 1.4 1.3 1zM312.9 427l1.9-.8 1 1.9-.2 1.8-2.3-.9zM258.4 420.2l-1.2-1.5.5-1.4.6.2 1 2.1zM457.9 408.6l-1 .1-.8-1.8-.6-2.5.3-1.1 1.2 1.2.9 2.2zM306.3 288l1.3-1 1.3 1-1.5 2.4zM320.8 278.8l.3.9-.8 1.5-.4-2.1zM377 275.1l-1.4 3-1-.5-1.3.3.6-.8 1.3-.5 1.2-1.5zM322.9 252.8l-2.1.3-1.1-.5-.6-1.4.5-.4 2.4 1zM191.7 155.4l-1.3-.7-.2-1.3.7-.9 1 0 1.4 1.8-.1 1.6zM327.5 14.3l.3 1.8-.8 1.9-1.7.9.3-2.3-.6-.8.4-1 1.4-.7zM467 397.6l-1.1-.7 1-1.1.5 1 1.1.4 0 .9zM472.3 397.5l-.9.7-1.4-2.1.8-.5zM464.3 393.8l.8 1.2-.5.8-1.7-1.3.2-1.1zM506 396.2l-1.1 1-1.1 0-1.5-1.2-.9-2.5-.1-1.5 1.2.9.2 1.3 1.5 1.1 1.4.2zM506.5 392.3l.9 1.4-.6.6-1.4-.2-1.1-.9.9-.7-1.5-1.4.5-1.7 1.6-.1zM463.2 391l-.8-2.5 1.8.6.7 2.2-.7.8zM322.1 380.3l1-.5-.5 1.9-.7.9-1.3.2-1.1-1 1.1-1zM322.4 371.6l1.6.3-.1 2-1 1.2-.9 0-.4-1.4-1-.7-.1-.9zM218.2 328.5l-2.8-1.3-.4-.6 3.6.8 1 .7 1.2-.1.5 1.9-1.8-.5zM251.6 328l1.6.4 0 .9-1.6.6-2.1-.4-2.1-1.3-.8-2.2 1.1 1.1 2.2.8zM215.1 320.3l-.9.1-1.6-1-.5-1.2 1-.4.3-1.1 2 .7.8 1.5zM197.5 312.8l1.2.4.7 1-.8.6-1.6-1.1zM305.4 311.9l.3 1.6-.5.5-.6-1.4-1.6.9-.6-2 .4-1.3 2.2.4zM429 309.7l.5-.2.2-1.7 1 .1-.2 2.4.5 2.3-.6.7-1.1-1.3zM420.2 308.7l.7.8-.4.8-2.9 1.9-1.1-.5-.5-1.9.7-.9.8.9 1.3-1-.1-1.2zM459.9 309.1l-.2-.6 1.1-.9 1.5 1.7-.9.8zM398.4 299.5l-1.1-1 .8-.3 1.4 1-.6 1.4z"/>
+<g class="ticks"><text x="73.5" y="17">118°</text><text x="195.9" y="17">120°</text><text x="318.4" y="17">122°</text><text x="440.8" y="17">124°</text><text x="563.3" y="17">126°</text><text x="8" y="551.9" class="l">10°</text><text x="8" y="427.1" class="l">12°</text><text x="8" y="301.4" class="l">14°</text><text x="8" y="174.7" class="l">16°</text><text x="8" y="46.6" class="l">18°</text></g>
+<g class="seas"><text class="sea" x="67.3" y="186"><tspan x="67.3" dy="0">Южно-</tspan><tspan x="67.3" dy="1.08em">Китайское</tspan><tspan x="67.3" dy="1.08em">море</tspan></text><text class="sea" x="502" y="205.1"><tspan x="502" dy="0">Филиппинское</tspan><tspan x="502" dy="1.08em">море</tspan></text><text class="sea" x="220.4" y="646.8"><tspan x="220.4" dy="0">Море Сулу</tspan></text></g>
+<g class="isls"><text class="isl" x="272.4" y="144.6">Лусон</text><text class="isl w" x="186" y="358">Миндоро</text><text class="isl w" x="292" y="498">Панай</text><text class="isl" x="496" y="422">Самар</text><text class="isl w" x="492" y="589">Бохол</text><text class="isl" x="523.5" y="683.9">Минданао</text><text class="isl" x="74.7" y="607.8" transform="rotate(-50 74.7 607.8)">Палаван</text></g>
+<g class="scale" transform="translate(150 696)"><path d="M0 0v6h56.5v-6M56.5 6h56.5v-6"/><rect x="56.5" y="3" width="56.5" height="3"/><text x="0" y="-5">0</text><text x="56.5" y="-5">100</text><text x="112.9" y="-5">200 км</text></g>
+<g class="legs"></g>
+<g class="stops"></g>
+<g class="mark" opacity="0"><g class="m-plane"><use href="#i-plane-fill" x="-15" y="-15" width="30" height="30"/></g><g class="m-surf"><circle r="13"/><use class="m-ico" href="#i-van" x="-9" y="-9" width="18" height="18"/></g></g>
+</g>
+<rect class="frame" x=".75" y=".75" width="598.5" height="722.5" rx="13.5"/>
+</svg>
+      <figcaption class="mapcap"><span>23 апреля — 20 мая</span><b class="now">Манила</b></figcaption>
+    </figure>
+
+    <div class="passes">
+      <h2 class="sr">Маршрут по остановкам</h2>
+
+      <div class="pw" id="leg-1"><article class="pass" data-i="1">
+        <div class="main">
+          <div class="head"><svg class="livery" viewBox="-28 -45 180 90" aria-hidden="true"><use href="#flag" x="-28" y="-45" width="180" height="90"/></svg><span class="kind">Талон <em>1 / 8</em></span><span class="mode"><svg><use href="#i-arr"/></svg>Прилёт</span></div>
+          <div class="route">
+            <div class="pt"><b class="ico"><svg role="img" aria-label="самолёт"><use href="#i-arr"/></svg></b><span>Прилёт</span></div>
+            <div class="via"><svg><use href="#i-plane"/></svg></div>
+            <div class="pt to"><b>MNL</b><span>Манила</span></div>
+          </div>
+          <dl class="fields">
+            <div><dt>Дата</dt><dd>23 апр</dd></div>
+            <div><dt>Ночей</dt><dd>1</dd></div>
+            <div><dt>Остров</dt><dd>Лусон</dd></div>
+            <div><dt>Район</dt><dd>Pasay</dd></div>
+          </dl>
+          <p class="lede">Одна ночь у аэропорта и вечер в старой Маниле.</p>
+          <div class="log">
+            <section><h3>Жильё</h3><ul><li>Kabayan Hotel Pasay, рядом с терминалом NAIA T3</li></ul></section>
+            <section><h3>Вечер</h3><ul><li>Ermita и Malate: бары и живая музыка</li><li>Intramuros, испанская крепость XVI века</li></ul></section>
+          </div>
         </div>
-        <div class="stop-meta">
-          <span class="meta-tag tag-dates">27–28 апр · 1 ночь</span>
-          <span class="meta-tag tag-tour">туры ✅</span>
+        <aside class="stub"><span class="sc"><span class="stub-code">MNL</span><span class="stub-date">23.04</span></span><div class="stamps"><span class="stamp">Транзит<small>23.04.26</small></span></div><svg class="barcode" data-code="MNL0423" aria-hidden="true"></svg></aside>
+      </article></div>
+
+      <div class="pw" id="leg-2"><article class="pass" data-i="2">
+        <div class="main">
+          <div class="head"><svg class="livery" viewBox="-28 -45 180 90" aria-hidden="true"><use href="#flag" x="-28" y="-45" width="180" height="90"/></svg><span class="kind">Талон <em>2 / 8</em></span><span class="mode"><svg><use href="#i-plane"/></svg>Перелёт</span></div>
+          <div class="route">
+            <div class="pt"><b>MNL</b><span>Манила</span></div>
+            <div class="via"><svg><use href="#i-plane"/></svg></div>
+            <div class="pt to"><b>CEB</b><span>Себу</span></div>
+          </div>
+          <dl class="fields">
+            <div><dt>Даты</dt><dd>24–27 апр</dd></div>
+            <div><dt>Ночей</dt><dd>3</dd></div>
+            <div><dt>Остров</dt><dd>Себу</dd></div>
+            <div><dt>Район</dt><dd>IT Park, Lahug</dd></div>
+          </dl>
+          <p class="lede">Три ночи в Себу: соборы и форт, горный трек и клубы.</p>
+          <div class="log">
+            <section><h3>24 апр · вечер</h3><ul><li>Заселение, ужин в IT Park, разведка баров</li></ul></section>
+            <section><h3>25 апр · город</h3><ul><li>Basilica del Santo Niño</li><li>Крест Магеллана (1521)</li><li>Fort San Pedro</li><li>Taoist Temple в Beverly Hills</li><li>Закат над городом с Tops Lookout</li></ul></section>
+            <section><h3>26 апр · активности</h3><ul><li>Трек на Osmeña Peak</li><li>Heritage of Cebu Monument</li><li>Клубы: Liv Super Club, The Social Bar</li></ul></section>
+          </div>
         </div>
-      </div>
-      <div class="stop-sections">
-        <div class="section-block">
-          <div class="section-label">Вечер (27 апр)</div>
-          <div class="section-item">Тур: Светлячки Iwahig — лодка по реке</div>
+        <aside class="stub"><span class="sc"><span class="stub-code">CEB</span><span class="stub-date">24.04</span></span><div class="stamps"><span class="stamp a">Тусовка<small>26.04.26</small></span><span class="stamp b">Экскурсии</span></div><svg class="barcode" data-code="CEB0424" aria-hidden="true"></svg></aside>
+      </article></div>
+
+      <div class="pw" id="leg-3"><article class="pass" data-i="3">
+        <div class="main">
+          <div class="head"><svg class="livery" viewBox="-28 -45 180 90" aria-hidden="true"><use href="#flag" x="-28" y="-45" width="180" height="90"/></svg><span class="kind">Талон <em>3 / 8</em></span><span class="mode"><svg><use href="#i-plane"/></svg>Перелёт</span></div>
+          <div class="route">
+            <div class="pt"><b>CEB</b><span>Себу</span></div>
+            <div class="via"><svg><use href="#i-plane"/></svg></div>
+            <div class="pt to"><b>PPS</b><span>Пуэрто-Принсеса</span></div>
+          </div>
+          <dl class="fields">
+            <div><dt>Даты</dt><dd>27–28 апр</dd></div>
+            <div><dt>Ночей</dt><dd>1</dd></div>
+            <div><dt>Остров</dt><dd>Палаван</dd></div>
+          </dl>
+          <p class="lede">Светлячки ночью, подземная река днём.</p>
+          <div class="log">
+            <section><h3>27 апр · вечер</h3><ul><li>Светлячки Iwahig: на лодке по ночной реке</li></ul></section>
+            <section><h3>28 апр · день</h3><ul><li>Подземная река, объект ЮНЕСКО: около 8 км по пещере</li><li>Оттуда сразу вэном в Эль-Нидо</li></ul></section>
+          </div>
         </div>
-        <div class="section-block">
-          <div class="section-label">День (28 апр)</div>
-          <div class="section-item">Тур: Подземная река UNESCO (~8 км по пещере)</div>
-          <div class="section-item">Трансфер в Эль-Нидо включён в тур (~5–6 ч на вэне)</div>
+        <aside class="stub"><span class="sc"><span class="stub-code">PPS</span><span class="stub-date">27.04</span></span><div class="stamps"><span class="stamp">Туры<small>28.04.26</small></span></div><svg class="barcode" data-code="PPS0427" aria-hidden="true"></svg></aside>
+      </article></div>
+
+      <div class="pw" id="leg-4"><article class="pass" data-i="4">
+        <div class="main">
+          <div class="head"><svg class="livery" viewBox="-28 -45 180 90" aria-hidden="true"><use href="#flag" x="-28" y="-45" width="180" height="90"/></svg><span class="kind">Талон <em>4 / 8</em></span><span class="mode"><svg><use href="#i-van"/></svg>Вэн · 3–4 ч</span></div>
+          <div class="route">
+            <div class="pt"><b>PPS</b><span>Сабанг</span></div>
+            <div class="via"><svg><use href="#i-van"/></svg></div>
+            <div class="pt to"><b>ENI</b><span>Эль-Нидо</span></div>
+          </div>
+          <dl class="fields">
+            <div><dt>Даты</dt><dd>28 апр – 3 мая</dd></div>
+            <div><dt>Дней</dt><dd>5</dd></div>
+            <div><dt>Остров</dt><dd>Палаван</dd></div>
+            <div><dt>Район</dt><dd>Corong-Corong</dd></div>
+          </dl>
+          <p class="lede">Пять дней лагун, островных туров и закатов на Centro Beach.</p>
+          <div class="log">
+            <section><h3>Тур C</h3><ul><li>Secret Beach</li><li>Hidden Beach</li><li>Matinloc Shrine</li><li>Tapiutan Island</li></ul></section>
+            <section><h3>Тур D</h3><ul><li>Cadlao Lagoon</li><li>Bukal Beach</li><li>Paradise Beach</li></ul></section>
+            <section><h3>Вечера</h3><ul><li>Бары на Centro Beach на закате</li><li>Altrove, Art Cafe</li><li>Ром Tanduay с кокосом в местных барах</li></ul></section>
+          </div>
         </div>
-      </div>
+        <aside class="stub"><span class="sc"><span class="stub-code">ENI</span><span class="stub-date">28.04</span></span><div class="stamps"><span class="stamp a">Природа<small>30.04.26</small></span><span class="stamp b">Тусовка</span></div><svg class="barcode" data-code="ENI0428" aria-hidden="true"></svg></aside>
+      </article></div>
+
+      <div class="pw" id="leg-5"><article class="pass" data-i="5">
+        <div class="main">
+          <div class="head"><svg class="livery" viewBox="-28 -45 180 90" aria-hidden="true"><use href="#flag" x="-28" y="-45" width="180" height="90"/></svg><span class="kind">Талон <em>5 / 8</em></span><span class="mode"><svg><use href="#i-plane"/></svg>Перелёт</span></div>
+          <div class="route">
+            <div class="pt"><b>ENI</b><span>Эль-Нидо</span></div>
+            <div class="via"><svg><use href="#i-plane"/></svg></div>
+            <div class="pt to"><b>TAG</b><span>Алона-Бич, Панглао</span></div>
+          </div>
+          <dl class="fields">
+            <div><dt>Даты</dt><dd>3–10 мая</dd></div>
+            <div><dt>Ночей</dt><dd>7</dd></div>
+            <div><dt>Остров</dt><dd>Панглао, Бохол</dd></div>
+          </dl>
+          <p class="lede">Рабочая неделя у моря и два выходных на Бохоле.</p>
+          <div class="log">
+            <section><h3>4–8 мая · будни</h3><ul><li>Работал удалённо, пн–пт</li></ul></section>
+            <section><h3>9 мая · суббота</h3><ul><li>Круиз по реке Лобок с обедом</li></ul></section>
+            <section><h3>10 мая · воскресенье</h3><ul><li>Лодочный тур: острова и дельфины</li><li>Тагбиларан: рынок, памятник Blood Compact, церковь Бакалайон</li></ul></section>
+          </div>
+        </div>
+        <aside class="stub"><span class="sc"><span class="stub-code">TAG</span><span class="stub-date">03.05</span></span><div class="stamps"><span class="stamp a">Работа<small>04–08.05</small></span><span class="stamp b">Экскурсии</span></div><svg class="barcode" data-code="TAG0503" aria-hidden="true"></svg></aside>
+      </article></div>
+
+      <div class="pw" id="leg-6"><article class="pass" data-i="6">
+        <div class="main">
+          <div class="head"><svg class="livery" viewBox="-28 -45 180 90" aria-hidden="true"><use href="#flag" x="-28" y="-45" width="180" height="90"/></svg><span class="kind">Талон <em>6 / 8</em></span><span class="mode"><svg><use href="#i-ferry"/></svg><svg><use href="#i-plane"/></svg><svg><use href="#i-bangka"/></svg></span></div>
+          <div class="route">
+            <div class="pt"><b>TAG</b><span>Тагбиларан</span></div>
+            <div class="via"><svg><use href="#i-ferry"/></svg></div>
+            <div class="pt to"><b>MPH</b><span>Боракай</span></div>
+          </div>
+          <dl class="fields">
+            <div><dt>Даты</dt><dd>11–15 мая</dd></div>
+            <div><dt>Ночей</dt><dd>5</dd></div>
+            <div><dt>Остров</dt><dd>Боракай</dd></div>
+            <div class="w"><dt>Путь</dt><dd>паром <svg class="i nx" role="img" aria-label="затем"><use href="#i-next"/></svg> Себу <svg class="i nx" role="img" aria-label="затем"><use href="#i-next"/></svg> Катиклан <svg class="i nx" role="img" aria-label="затем"><use href="#i-next"/></svg> лодка</dd></div>
+          </dl>
+          <p class="lede">Четыре километра белого песка, работа днём, White Beach вечером.</p>
+          <div class="log">
+            <section><h3>11 мая · дорога</h3><ul><li>Паром, перелёт и лодка за один день</li><li>Первый вечер на White Beach</li></ul></section>
+            <section><h3>12–15 мая · будни</h3><ul><li>Работа</li></ul></section>
+            <section><h3>Досуг</h3><ul><li>White Beach, 4 км белого песка</li><li>Парасейлинг, кайтсёрфинг</li><li>Ночная жизнь, D'Mall</li></ul></section>
+          </div>
+        </div>
+        <aside class="stub"><span class="sc"><span class="stub-code">MPH</span><span class="stub-date">11.05</span></span><div class="stamps"><span class="stamp a">Тусовка<small>11.05.26</small></span><span class="stamp b">Работа</span></div><svg class="barcode" data-code="MPH0511" aria-hidden="true"></svg></aside>
+      </article></div>
+
+      <div class="pw" id="leg-7"><article class="pass" data-i="7">
+        <div class="main">
+          <div class="head"><svg class="livery" viewBox="-28 -45 180 90" aria-hidden="true"><use href="#flag" x="-28" y="-45" width="180" height="90"/></svg><span class="kind">Талон <em>7 / 8</em></span><span class="mode"><svg><use href="#i-bangka"/></svg><svg><use href="#i-plane"/></svg><svg><use href="#i-van"/></svg></span></div>
+          <div class="route">
+            <div class="pt"><b>MPH</b><span>Боракай</span></div>
+            <div class="via"><svg><use href="#i-plane"/></svg></div>
+            <div class="pt to"><b>MBL</b><span>Мауалбоал</span></div>
+          </div>
+          <dl class="fields">
+            <div><dt>Даты</dt><dd>16–17 мая</dd></div>
+            <div><dt>Ночей</dt><dd>1</dd></div>
+            <div><dt>Остров</dt><dd>Себу</dd></div>
+            <div class="w"><dt>Путь</dt><dd>лодка <svg class="i nx" role="img" aria-label="затем"><use href="#i-next"/></svg> Катиклан <svg class="i nx" role="img" aria-label="затем"><use href="#i-next"/></svg> Себу <svg class="i nx" role="img" aria-label="затем"><use href="#i-next"/></svg> вэн</dd></div>
+          </dl>
+          <p class="lede">Ночь у водопадов Кавасан и каньонинг наутро.</p>
+          <div class="log">
+            <section><h3>16 мая · суббота</h3><ul><li>Боракай <svg class="i nx" role="img" aria-label="затем"><use href="#i-next"/></svg> Катиклан <svg class="i nx" role="img" aria-label="затем"><use href="#i-next"/></svg> Себу <svg class="i nx" role="img" aria-label="затем"><use href="#i-next"/></svg> Мауалбоал</li><li>Ночёвка рядом с водопадами Кавасан</li></ul></section>
+            <section><h3>17 мая · воскресенье</h3><ul><li>Каньонинг на водопадах Кавасан, полдня</li><li>Вечером обратно в Себу</li></ul></section>
+          </div>
+        </div>
+        <aside class="stub"><span class="sc"><span class="stub-code">MBL</span><span class="stub-date">16.05</span></span><div class="stamps"><span class="stamp">Каньонинг<small>17.05.26</small></span></div><svg class="barcode" data-code="MBL0516" aria-hidden="true"></svg></aside>
+      </article></div>
+
+      <div class="pw" id="leg-8"><article class="pass" data-i="8">
+        <div class="main">
+          <div class="head"><svg class="livery" viewBox="-28 -45 180 90" aria-hidden="true"><use href="#flag" x="-28" y="-45" width="180" height="90"/></svg><span class="kind">Талон <em>8 / 8</em></span><span class="mode"><svg><use href="#i-van"/></svg>Вэн · ~2 ч</span></div>
+          <div class="route">
+            <div class="pt"><b>MBL</b><span>Мауалбоал</span></div>
+            <div class="via"><svg><use href="#i-van"/></svg></div>
+            <div class="pt to"><b>CEB</b><span>Себу</span></div>
+          </div>
+          <dl class="fields">
+            <div><dt>Даты</dt><dd>17–20 мая</dd></div>
+            <div><dt>Ночей</dt><dd>3</dd></div>
+            <div><dt>Остров</dt><dd>Себу</dd></div>
+          </dl>
+          <p class="lede">Финал там же, где всё закрутилось: Себу.</p>
+          <div class="log">
+            <section><h3>18–19 мая · будни</h3><ul><li>Работа</li></ul></section>
+            <section><h3>Отдых</h3><ul><li>Рестораны в IT Park</li><li>Прогулки по городу</li></ul></section>
+          </div>
+        </div>
+        <aside class="stub"><span class="sc"><span class="stub-code">CEB</span><span class="stub-date">17.05</span></span><div class="stamps"><span class="stamp">Работа<small>18–19.05</small></span></div><svg class="barcode" data-code="CEB0517" aria-hidden="true"></svg></aside>
+      </article></div>
+
+      <div class="pw fly" id="leg-9"><article class="pass" data-i="9">
+        <div class="main">
+          <div class="head"><svg class="livery" viewBox="-28 -45 180 90" aria-hidden="true"><use href="#flag" x="-28" y="-45" width="180" height="90"/></svg><span class="kind">Вылет</span><span class="mode"><svg><use href="#i-dep"/></svg>20 мая · 02:40</span></div>
+          <div class="route">
+            <div class="pt"><b>CEB</b><span>Mactan-Cebu International</span></div>
+            <div class="via"><svg><use href="#i-plane"/></svg></div>
+            <div class="pt to"><b class="ico"><svg role="img" aria-label="самолёт"><use href="#i-dep"/></svg></b><span>Домой</span></div>
+          </div>
+          <p class="lede">Paalam, Pilipinas! 27 дней, 8 остановок, 5 островов.</p>
+        </div>
+        <aside class="stub"><span class="sc"><span class="stub-code">CEB</span><span class="stub-date">20.05</span></span><div class="stamps"><span class="stamp">Paalam<small>20.05.26</small></span></div><svg class="barcode" data-code="CEB0520" aria-hidden="true"></svg></aside>
+      </article></div>
     </div>
   </div>
+</main>
 
-  <div class="transport"><span class="transport-icon">🚐</span> Вэн от Подземной реки (Сабанг) → Эль-Нидо (~3–4 ч) <div class="transport-line"></div></div>
-
-  <!-- 4. Эль-Нидо -->
-  <div class="stop">
-    <div class="stop-line"></div>
-    <div class="stop-num-col">
-      <div class="stop-badge" style="background:#00897b">4</div>
-    </div>
-    <div class="stop-card">
-      <div class="stop-card-header">
-        <div>
-          <div class="stop-name">Эль-Нидо</div>
-          <div class="stop-subtitle">Palawan · Район Corong-Corong / центр</div>
-        </div>
-        <div class="stop-meta">
-          <span class="meta-tag tag-dates">28 апр – 3 мая · 5 дней</span>
-          <span class="meta-tag tag-tour">природа</span>
-          <span class="meta-tag tag-fun">тусовка</span>
-        </div>
-      </div>
-      <div class="stop-sections">
-        <div class="section-block">
-          <div class="section-label">Тур C</div>
-          <div class="section-item">Secret Beach</div>
-          <div class="section-item">Hidden Beach</div>
-          <div class="section-item">Matinloc Shrine</div>
-          <div class="section-item">Tapiutan Island</div>
-        </div>
-        <div class="section-block">
-          <div class="section-label">Тур D</div>
-          <div class="section-item">Cadlao Lagoon</div>
-          <div class="section-item">Bukal Beach</div>
-          <div class="section-item">Paradise Beach</div>
-        </div>
-        <div class="section-block">
-          <div class="section-label">Вечерняя жизнь</div>
-          <div class="section-item">Centro Beach — бары с закатом</div>
-          <div class="section-item">Altrove Bar, Art Cafe</div>
-          <div class="section-item">Ром Tanduay с кокосом в baryo-барах</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="transport"><span class="transport-icon">✈️</span> Перелёт Эль-Нидо → Тагбиларан (Бохол) <div class="transport-line"></div></div>
-
-  <!-- 5. Алона Бич -->
-  <div class="stop">
-    <div class="stop-line"></div>
-    <div class="stop-num-col">
-      <div class="stop-badge" style="background:#8e24aa">5</div>
-    </div>
-    <div class="stop-card">
-      <div class="stop-card-header">
-        <div>
-          <div class="stop-name">Алона Бич, Панглао</div>
-          <div class="stop-subtitle">Panglao Island · Bohol</div>
-        </div>
-        <div class="stop-meta">
-          <span class="meta-tag tag-dates">3–10 мая · 7 ночей</span>
-          <span class="meta-tag tag-work">работа</span>
-          <span class="meta-tag tag-tour">экскурсии</span>
-        </div>
-      </div>
-      <div class="stop-sections">
-        <div class="section-block">
-          <div class="section-label">Работа</div>
-          <div class="section-item">4–8 мая — пн–пт</div>
-          <div class="section-item">Стендап 16:00 PH time</div>
-          <div class="section-item">Нужен стабильный WiFi</div>
-        </div>
-        <div class="section-block">
-          <div class="section-label">9 мая (сб) — выходной</div>
-          <div class="section-item">Круиз по реке Лобок с обедом</div>
-        </div>
-        <div class="section-block">
-          <div class="section-label">10 мая (вс) — выходной</div>
-          <div class="section-item">Лодочный тур (острова, дельфины)</div>
-          <div class="section-item">Тагбиларан — местный колорит, рынок, Blood Compact, церковь Бакалайон</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="transport"><span class="transport-icon">⛴️</span> Паром Тагбиларан → Себу → ✈️ Себу → Катиклан → ⛵ лодка → Боракай <div class="transport-line"></div></div>
-
-  <!-- 6. Боракай -->
-  <div class="stop">
-    <div class="stop-line"></div>
-    <div class="stop-num-col">
-      <div class="stop-badge" style="background:#f4511e">6</div>
-    </div>
-    <div class="stop-card">
-      <div class="stop-card-header">
-        <div>
-          <div class="stop-name">Боракай</div>
-          <div class="stop-subtitle">Boracay Island · White Beach</div>
-        </div>
-        <div class="stop-meta">
-          <span class="meta-tag tag-dates">11–15 мая · 5 ночей</span>
-          <span class="meta-tag tag-fun">тусовка</span>
-          <span class="meta-tag tag-work">работа</span>
-        </div>
-      </div>
-      <div class="stop-sections">
-        <div class="section-block">
-          <div class="section-label">11 мая (пн) — выходной</div>
-          <div class="section-item">Дорога + заселение, первый вечер на White Beach</div>
-        </div>
-        <div class="section-block">
-          <div class="section-label">Работа</div>
-          <div class="section-item">12–15 мая — пн–пт</div>
-          <div class="section-item">WiFi в гостинице / кафе IT Park</div>
-        </div>
-        <div class="section-block">
-          <div class="section-label">Досуг</div>
-          <div class="section-item">White Beach — 4 км белого песка</div>
-          <div class="section-item">Водный спорт: парасейлинг, кайтсёрфинг</div>
-          <div class="section-item">Ночная жизнь, знакомства, D'Mall</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="transport"><span class="transport-icon">⛵</span> Лодка → Катиклан → ✈️ Себу → 🚐 Мауалбоал <div class="transport-line"></div></div>
-
-  <!-- 7. Мауалбоал -->
-  <div class="stop">
-    <div class="stop-line"></div>
-    <div class="stop-num-col">
-      <div class="stop-badge" style="background:#00acc1">7</div>
-    </div>
-    <div class="stop-card">
-      <div class="stop-card-header">
-        <div>
-          <div class="stop-name">Мауалбоал</div>
-          <div class="stop-subtitle">Cebu Island · Kawasan Falls area</div>
-        </div>
-        <div class="stop-meta">
-          <span class="meta-tag tag-dates">16–17 мая · 1 ночь</span>
-          <span class="meta-tag tag-tour">каньонинг</span>
-        </div>
-      </div>
-      <div class="stop-sections">
-        <div class="section-block">
-          <div class="section-label">16 мая (сб) — приезд</div>
-          <div class="section-item">Боракай → Катиклан → Себу → Мауалбоал</div>
-          <div class="section-item">Ночёвка рядом с водопадами Кавасан</div>
-        </div>
-        <div class="section-block">
-          <div class="section-label">17 мая (вс) — каньонинг</div>
-          <div class="section-item">Каньонинг на водопадах Кавасан (полдня)</div>
-          <div class="section-item">Возвращение в Себу вечером</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="transport"><span class="transport-icon">🚐</span> Вэн Мауалбоал → Себу (~2 ч) <div class="transport-line"></div></div>
-
-  <!-- 8. Себу финал -->
-  <div class="stop">
-    <div class="stop-num-col">
-      <div class="stop-badge" style="background:#e53935">8</div>
-    </div>
-    <div class="stop-card">
-      <div class="stop-card-header">
-        <div>
-          <div class="stop-name">Себу — финал</div>
-          <div class="stop-subtitle">Cebu City · Mactan Airport</div>
-        </div>
-        <div class="stop-meta">
-          <span class="meta-tag tag-dates">17–20 мая · 3 ночи</span>
-          <span class="meta-tag tag-work">работа</span>
-          <span class="meta-tag tag-transit">вылет</span>
-        </div>
-      </div>
-      <div class="stop-sections">
-        <div class="section-block">
-          <div class="section-label">Работа</div>
-          <div class="section-item">18–19 мая — пн–вт</div>
-        </div>
-        <div class="section-block">
-          <div class="section-label">Отдых</div>
-          <div class="section-item">Рестораны, IT Park</div>
-          <div class="section-item">Прогулки по городу</div>
-        </div>
-        <div class="section-block">
-          <div class="section-label">Вылет</div>
-          <div class="section-item">20 мая — 02:40 ✈️</div>
-          <div class="section-item">Аэропорт Mactan-Cebu International</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-<div class="footer">
-  Филиппины 2026 · Стефан · 23 апр — 20 мая
-</div>
+<footer class="foot">
+  <svg class="sunmini" aria-hidden="true"><use href="#i-sun"/></svg>
+  <a class="back" href="../"><svg class="i"><use href="#i-arrow"/></svg>Все поездки</a>
+  <p>Филиппины · 23 апреля — 20 мая 2026</p>
+</footer>
 
 <script>
-try{var t=window.Telegram&&Telegram.WebApp;if(t){t.ready();t.expand();if(t.BackButton){t.BackButton.show();t.BackButton.onClick(function(){location.href='../'})}}}catch(e){}
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  // barcodes: real Code 128 (set B) of each stub's code; width table from JsBarcode (MIT)
+  var C128="2122222221222222211212231213221312221222131223121322122212132213122312121122321221321222311132221231221232212232112211322212312132122231123121313112223211223212213122123221123222112121232123212321211113231311231313211123131321131323112113132311132313111121331123311321311131231133211331213131212113312311312131132133112131313111233113213311213121133123113321113141112214114311111112241114221211241214211411221412211122141124121221141224111421121422112412112211144131112411121341111112421211421212411142121241121242114112124211124212112121412141214121211111431113411311411141131143114111134113111131411141313111414111312114122112142112322331112";
+  document.querySelectorAll('.barcode').forEach(function(svg){
+    var s=svg.dataset.code,v=[104],sum=104,i,x=0,d='';
+    for(i=0;i<s.length;i++){var c=s.charCodeAt(i)-32;v.push(c);sum+=c*(i+1)}
+    v.push(sum%103,106);
+    v.forEach(function(c){var w=C128.substr(c*6,c===106?7:6);for(var j=0;j<w.length;j++){var n=+w[j];if(!(j&1))d+='M'+x+' 0h'+n+'v40h-'+n+'z';x+=n}});
+    svg.setAttribute('viewBox','0 0 '+x+' 40');svg.setAttribute('preserveAspectRatio','none');svg.innerHTML='<path fill="currentColor" d="'+d+'"/>';
+  });
+
+  // map: coordinates come from the same d3-geo Mercator projection as the coastline (see build notes at the end of the file)
+  var map=document.querySelector('.map');
+  var P={MNL:[255.9,271.7],CEB:[439.6,537.6],PPS:[119.4,573],ENI:[159.2,483.4],TAG:[425.5,584.8],MPH:[314.1,435.3],MBL:[403.5,560],IN:[-30,92],OUT:[632,372]};
+  var NAMES={1:'Манила',2:'Себу',3:'Пуэрто-Принсеса',4:'Эль-Нидо',5:'Панглао',6:'Боракай',7:'Мауалбоал',8:'Себу',9:'Вылет'};
+  // each leg: segments [from,to,mode,bend]; bend is the arc's sideways offset as a share of its length
+  var LEGS=[[['IN','MNL','air',-.14]],[['MNL','CEB','air',-.16]],[['CEB','PPS','air',.14]],[['PPS','ENI','van',.05]],[['ENI','TAG','air',.22]],[['TAG','CEB','ferry',.22],['CEB','MPH','air',.16]],[['MPH','CEB','air',.16],['CEB','MBL','van',-.2]],[['MBL','CEB','van',-.18]],[['CEB','OUT','air',-.12]]];
+  // pill offset from the dot (top-left corner of a 48×25 pill)
+  var PILL={MNL:[10,-32],CEB:[11,-33],PPS:[11,-7],ENI:[-59,-13],TAG:[-24,11],MPH:[-59,-25],MBL:[-60,-13]};
+  var ICON={van:'#i-van',ferry:'#i-ferry',boat:'#i-bangka'};
+  function q(a,b,k){var p=P[a],r=P[b],dx=r[0]-p[0],dy=r[1]-p[1];return 'Q'+((p[0]+r[0])/2-dy*k).toFixed(1)+' '+((p[1]+r[1])/2+dx*k).toFixed(1)+' '+r[0]+' '+r[1]}
+  var gl=map.querySelector('.legs'),gs=map.querySelector('.stops'),mark=map.querySelector('.mark'),mPlane=map.querySelector('.m-plane'),mSurf=map.querySelector('.m-surf'),mIco=map.querySelector('.m-ico'),cap=document.querySelector('.mapcap .now');
+  function mk(d,c){var p=document.createElementNS(NS,'path');p.setAttribute('d',d);if(c)p.setAttribute('class',c);return p}
+  var legs=LEGS.map(function(L){
+    var d='M'+P[L[0][0]].join(' '),cuts=[],acc=0;
+    L.forEach(function(sg){var one=mk('M'+P[sg[0]].join(' ')+q(sg[0],sg[1],sg[3]));gl.appendChild(one);acc+=one.getTotalLength();gl.removeChild(one);cuts.push([acc,sg[2]]);d+=q(sg[0],sg[1],sg[3])});
+    var p=mk(d,'leg todo');gl.appendChild(p);
+    return {el:p,len:p.getTotalLength(),cuts:cuts,to:L[L.length-1][1]};
+  });
+  var stopEl={};
+  ['MNL','CEB','PPS','ENI','TAG','MPH','MBL'].forEach(function(c){
+    var g=document.createElementNS(NS,'g'),x=P[c][0],y=P[c][1],lx=x+PILL[c][0],ly=y+PILL[c][1];
+    g.setAttribute('class','stop');g.style.transformOrigin=x+'px '+y+'px';
+    g.innerHTML='<rect x="'+lx+'" y="'+ly+'" width="48" height="25" rx="4"/><text x="'+(lx+24)+'" y="'+(ly+18.5)+'">'+c+'</text><circle cx="'+x+'" cy="'+y+'" r="6"/>';
+    gs.appendChild(g);stopEl[c]=g;
+  });
+  var current=0,raf;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setLeg(i){
+    if(i===current)return;current=i;
+    legs.forEach(function(l,j){
+      var n=j+1;l.el.style.transition='none';
+      if(n<i){l.el.setAttribute('class','leg done');l.el.style.strokeDasharray='';l.el.style.strokeDashoffset=''}
+      else if(n===i){l.el.setAttribute('class','leg live');l.el.style.strokeDasharray=l.len;l.el.style.strokeDashoffset=reduce?0:l.len;
+        if(!reduce){l.el.getBoundingClientRect();l.el.style.transition='stroke-dashoffset 1.4s cubic-bezier(.16,1,.3,1)';l.el.style.strokeDashoffset=0}}
+      else{l.el.setAttribute('class','leg todo');l.el.style.strokeDasharray='';l.el.style.strokeDashoffset=''}
+    });
+    var to=legs[i-1].to;
+    Object.keys(stopEl).forEach(function(c){stopEl[c].classList.toggle('on',c===to)});
+    cap.textContent=NAMES[i];
+    fly(legs[i-1]);
+    document.querySelectorAll('.strip a').forEach(function(a){var n=+a.dataset.i;a.classList.toggle('on',n===i);a.classList.toggle('done',n<i);if(n===i&&a.scrollIntoView&&a.parentNode.parentNode.scrollWidth>a.parentNode.parentNode.clientWidth){var ol=a.parentNode.parentNode;ol.scrollTo({left:a.parentNode.offsetLeft-ol.clientWidth/2+a.parentNode.clientWidth/2,behavior:reduce?'auto':'smooth'})}});
+  }
+  function place(l,t){
+    var at=t*l.len,mode='air';for(var k=0;k<l.cuts.length;k++){if(at<=l.cuts[k][0]+.01){mode=l.cuts[k][1];break}}
+    var pt=l.el.getPointAtLength(at);
+    if(mode==='air'){
+      var a=l.el.getPointAtLength(Math.max(0,at-1)),b=l.el.getPointAtLength(Math.min(l.len,at+1));
+      mPlane.setAttribute('transform','rotate('+(Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI).toFixed(1)+')');
+      mPlane.style.display='';mSurf.style.display='none';
+    }else{mIco.setAttribute('href',ICON[mode]);mPlane.style.display='none';mSurf.style.display=''}
+    mark.setAttribute('transform','translate('+pt.x.toFixed(1)+' '+pt.y.toFixed(1)+')');
+  }
+  function fly(l){
+    cancelAnimationFrame(raf);mark.setAttribute('opacity',1);
+    var END=l.to==='OUT'?1:.9;
+    if(reduce){place(l,END);return}
+    var t0=performance.now(),D=1400;
+    (function step(now){var t=Math.min(1,(now-t0)/D),e=1-Math.pow(1-t,4);place(l,e*END);if(t<1)raf=requestAnimationFrame(step)})(t0);
+  }
+
+  // observe passes
+  var passes=[].slice.call(document.querySelectorAll('.passes .pass'));
+  if('IntersectionObserver' in window){
+    var stampIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('stamped');stampIO.unobserve(e.target)}})},{threshold:.45});
+    var legIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setLeg(+e.target.dataset.i)})},{rootMargin:'-40% 0px -55% 0px'});
+    passes.forEach(function(p){stampIO.observe(p);legIO.observe(p)});
+    legIO.observe(document.querySelector('.hero'));
+  }else{passes.forEach(function(p){p.classList.add('stamped')})}
+  setLeg(1);
+
+  // Telegram mini app: back button to the journal
+  document.addEventListener('DOMContentLoaded',function(){
+    try{var t=window.Telegram&&Telegram.WebApp;if(t){t.ready();t.expand();if(t.BackButton){t.BackButton.show();t.BackButton.onClick(function(){location.href='../'})}}}catch(e){}
+  });
+})();
 </script>
+<!-- Build notes. Coastline: Natural Earth 1:10m admin-0 countries via world-atlas 2 (ISC; data public domain) plus ne_10m_minor_islands (Boracay); bathymetry: Natural Earth 10m 200/1000/2000/4000 m (public domain). Projected with d3-geo Mercator fitted to 116.8–126.6°E, 7.3–18.8°N (600 wide), simplified with topojson-simplify. Icons: Tabler Icons 3.57 (MIT). Flag sun and stars: geometry from the Wikimedia Commons flag SVG (public domain). Fonts: Fontsource (OFL-1.1). -->
 </body>
 </html>
