@@ -197,7 +197,7 @@ All three are self-hosted from `ph-2026-spring/fonts/` (Fontsource, OFL, latin +
 
 ### Hierarchy
 - **Display** (Unbounded 800, clamp(40px, 11.6vw, 96px), 0.92, -0.03em): "Филиппины" in the hero only. Unbounded 600 also sets the red date tag (clamp(17px, 4.4vw, 30px), so 30px at most) and the farewell lede on the final pass (clamp(18px, 4.6vw, 24px), 1.32).
-- **Headline** (Fira Sans Extra Condensed 800, clamp(50px, 14vw, 80px), 0.86): IATA codes on leg passes. Same face at 40px on the stub (36px under 640px), clamp(30px, 8.4vw, 52px) in the master route chain, 19px in the route strip, 18px on map code flags.
+- **Headline** (Fira Sans Extra Condensed 800, clamp(50px, 14vw, 80px), 0.86): IATA codes on leg passes. Same face at 40px on the stub (36px under 640px), min(52px, 5.8cqi) in the master route chain (all eight codes and seven chevrons on one line, justified edge to edge; about 17px on a 375px phone), 19px in the route strip, 18px on map code flags.
 - **Title** (Golos Text 500, 17px, 1.45, max 52ch): The one-line lede on each pass; the master pass's passenger fields at 600 17px.
 - **Body** (Golos Text 400, 15px, 1.5): Day-log items in Ink Muted. Field values at 600 16px with tabular numerals.
 - **Label** (Fira Sans Extra Condensed 600, 12px, 0.1em, uppercase): Field labels (dt). The same voice at 13px/0.09em for the pass kind line, transport mode and day-log headings; 13px/0.08em for the map caption; 15px/0.06em for the back link.
