@@ -1,5 +1,5 @@
 ---
-name: Travel journal (ph-trip)
+name: Travel journal (trip-journal)
 description: A lifelong travel journal in which every trip page owns its own visual world. The tokens below belong to ONE world only, the spring 2026 Philippines page (ph-2026-spring/index.html), "Boarding passes in Philippine flag livery". They are not a site-wide system and must not be reused on other trips.
 # SCOPE: every color, type, radius, spacing and component token in this frontmatter
 # is local to ph-2026-spring/index.html (its :root custom properties). Other trip
@@ -117,7 +117,7 @@ components:
     padding: "10px 14px 10px 10px"
 ---
 
-# Design System: Travel journal (ph-trip)
+# Design System: Travel journal (trip-journal)
 
 ## Overview
 
