@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-12T11:47:49.125Z",
         "reason": "Claude decided: .head is a pass header where the flag livery block is meant to sit flush against the header rule; text itself has 12px+ inset"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "ph-2026-spring/index.html"
+        ],
+        "createdAt": "2026-12-12T13:01:59.904Z",
+        "reason": "Claude triage: the only radial-gradients are hard-stop CSS masks for the ticket notches and the 1.6px perforation dots, not a glow wash"
       }
     ]
   }

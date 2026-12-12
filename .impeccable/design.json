@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T12:27:51+00:00",
+  "generatedAt": "2026-12-12T14:11:48+00:00",
   "title": "Design System: Travel journal (ph-trip)",
   "scope": "All tokens and components here belong to the spring 2026 Philippines page (ph-2026-spring/index.html) only. Each trip page owns its own world; these are not site-wide.",
   "extensions": {
