@@ -1,3 +1,8 @@
 .env
 .DS_Store
 cover-*.png
+
+# impeccable: local caches and per-machine settings
+.impeccable/hook.cache.json
+.impeccable/hook.pending.json
+.impeccable/config.local.json
