@@ -247,6 +247,9 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
     -webkit-mask:radial-gradient(circle 11px at 0 calc(100% - 128px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% calc(100% - 128px),#0000 98%,#000) right/51% 100% no-repeat;
     mask:radial-gradient(circle 11px at 0 calc(100% - 128px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% calc(100% - 128px),#0000 98%,#000) right/51% 100% no-repeat}
   .main{padding:0 18px 20px}
+  /* short log sections pair up two to a row; a section the script marks .wide (a line too long for half the row) takes the whole row */
+  .log{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .log section.wide{grid-column:1/-1}
   .head{margin:0 -18px 16px;padding-right:18px;height:42px;gap:10px}
   .livery{width:60px;height:30px;margin-left:14px}
   .kind{letter-spacing:.06em}
@@ -707,6 +710,24 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
     new IntersectionObserver(function(es){mapOn=es[0].isIntersecting;mm()}).observe(map);
     new IntersectionObserver(function(es){passesOn=es[0].isIntersecting;mm()},{rootMargin:'0px 0px -30% 0px'}).observe(document.querySelector('.passes'));
   }
+
+  // phone logs: a section whose widest line needs more than half the row, with room to spare, spans both columns
+  var phone=matchMedia('(max-width:639px)');
+  function packLogs(){
+    document.querySelectorAll('.log').forEach(function(log){
+      var secs=[].slice.call(log.querySelectorAll('section'));
+      secs.forEach(function(s){s.classList.remove('wide')});
+      if(!phone.matches)return;
+      var half=(log.clientWidth-22)/2-12;
+      secs.forEach(function(s){s.style.width='max-content';s.style.position='absolute';var w=s.getBoundingClientRect().width;s.style.width='';s.style.position='';if(w>half)s.classList.add('wide')});
+      // a short section left alone between wide ones takes the whole row too
+      secs.forEach(function(s,i){if(s.classList.contains('wide'))return;var run=0,j=i;while(j>0&&!secs[j-1].classList.contains('wide'))j--;for(;j<=i;j++)run++;var next=secs[i+1];if(run%2===1&&(!next||next.classList.contains('wide')))s.classList.add('wide')});
+    });
+  }
+  packLogs();
+  if(phone.addEventListener)phone.addEventListener('change',packLogs);
+  var packT;addEventListener('resize',function(){clearTimeout(packT);packT=setTimeout(packLogs,150)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(packLogs);
 
   // Telegram mini app: back button to the journal
   document.addEventListener('DOMContentLoaded',function(){
