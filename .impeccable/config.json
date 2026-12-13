@@ -1,4 +1,7 @@
 {
+  "projectRoots": [
+    "*-20*"
+  ],
   "detector": {
     "ignoreRules": [],
     "ignoreFiles": [],

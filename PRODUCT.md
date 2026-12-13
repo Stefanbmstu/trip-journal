@@ -16,23 +16,24 @@ Primarily Stefan himself: a personal archive of his trips, occasionally shown to
 
 ## Product Purpose
 
-A lifelong travel journal. The home page (`index.html`) lists trips by year on a map; each trip has its own page with the route, the stops, the days and what happened there. Today it holds two Philippines trips (spring 2026, January 2027); more trips will be added over the years.
+A lifelong travel journal. The home page (`index.html`) lists trips by year on a map; each trip has its own page with the route, the stops, the days and what happened there. Trips will keep being added over the years, so nothing about one trip belongs at the site level.
 
 ## Positioning
 
-Every trip page has its own unique visual style and vibe, tied to that trip, while the home page ties them together. The spring 2026 page should carry Philippine character (the flag's tricolor, the sun and stars, local flavour).
+Every trip page has its own unique visual style and vibe, tied to that trip, while the home page ties them together.
 
 ## Capabilities and Constraints
 
 - Russian-language copy.
 - Each trip page must work standalone, fast on a phone, with no external map embed required.
 - Trips are journals of what happened (past tense), not plans.
-- Home page assigns each trip an accent colour (spring: `#17705f`, January: `#bf4a2a`).
+- Home page assigns each trip an accent colour (set in the home page's trip list).
+- Each trip lives in its own folder `<country>-<year>-<season or month>/` with its own `DESIGN.md`; this file is the only shared record.
 
 ## Evidence on Hand
 
 - Route, dates, places, activities for each trip, in the trip pages.
-- No photos for the spring 2026 trip; do not invent or use stand-in photos there.
+- Photos only where the trip has real ones; never invent or use stand-in photos.
 
 ## Product Principles
 

@@ -121,19 +121,7 @@ components:
 
 ## Overview
 
-### Site level: every trip owns its world
-
-This project is a lifelong travel journal: one self-contained `index.html` per trip, plus a home page that lists trips by year on a map. The site has **no shared visual system for trip pages**. Product principle 1 is binding: each trip is its own world, and one trip's look is never copied onto another. What ties the trips together is the home page, which gives each trip an accent colour (spring 2026: `#17705f`, January 2027: `#bf4a2a`) and links to it; every trip page in turn carries a back link to the journal.
-
-Durable site-wide constraints that every world must honour (from PRODUCT.md, not from any one world): Russian copy in the past tense; phone-first and fast; no external map embed; facts (places, dates, routes) true to the source; no invented or stand-in photography where none exists.
-
-Existing worlds:
-
-- **Spring 2026, Philippines** (`ph-2026-spring/index.html`): "Boarding passes in Philippine flag livery". Documented below.
-- **January 2027, Philippines** (`ph-2027-jan/index.html`): parchment world. Exists; not documented here.
-- **Home page** (`index.html`): exists; not documented here.
-
-A new trip gets a new world. Record it as its own section in this file; do not extend the spring 2026 tokens to it.
+This file describes one world only: the spring 2026 Philippines trip page (`index.html` in this folder). Every trip in the journal owns its own world and keeps its own `DESIGN.md` next to its page; the site-wide rules every world honours live in the root `PRODUCT.md`. Never reuse these tokens on another trip.
 
 ### World: Spring 2026, "Boarding passes in Philippine flag livery"
 
