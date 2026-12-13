@@ -10,3 +10,8 @@ cover-*.png
 # Claude Code: local tool settings
 .claude/
 **/.impeccable/review/
+
+# исходники сгенерированных картинок: только локально
+*.src.*
+# сюда кладутся картинки из Nano Banana перед обработкой; в git не идут
+_inbox/

@@ -8,13 +8,13 @@ colors:
   wax-shadow: "#5c140a"
   lantern-gold: "#d9a441"
   rope-hemp: "#d4b072"
-  parchment: "#e8d3a1"
-  chart-paper: "#eee1c1"
+  parchment: "#e3c690"
+  chart-paper: "#f4e9cf"
   codex-paper: "#e2c993"
   slip-paper: "#e2cd9c"
   label-halo: "#efe2c2"
   log-ink: "#2a1a0c"
-  faded-ink: "#5a3a16"
+  faded-ink: "#4a2e12"
   candle-cream: "#f5e8c4"
   lead-cream: "#ecdcb6"
   wax-lettering: "#f5e0b0"
@@ -141,44 +141,47 @@ components:
 
 <!-- impeccable:design-map -->
 Name: January 2027, Coron — El Nido: the captain's cabin by lantern light
-Colors: primary: sealing-wax #8e2416; secondary: lantern-gold #d9a441; neutral: parchment #e8d3a1; neutral: chart-paper #eee1c1; neutral: log-ink #2a1a0c; neutral: faded-ink #5a3a16; neutral: night-hold #120904 (+13 more in the sidecar)
+Colors: primary: sealing-wax #8e2416; secondary: lantern-gold #d9a441; neutral: parchment #e3c690 (coffee); neutral: chart-paper #f4e9cf; neutral: log-ink #2a1a0c; neutral: faded-ink #4a2e12; neutral: night-hold #120904 (+13 more in the sidecar)
 Fonts: Old Standard TT 400/400i/700 (display, headline, title, label, chart-title, caption, sky-line, chart names); PT Serif 400/400i/700 (body, pin numbers); Marck Script (hand, hand-note, chart pin names). Self-hosted in fonts/. IM Fell only baked into d-articles.webp, never a web font.
 Spacing: page-pad clamp(12px, 4vw, 48px), wrap min(1100px, 100% − 2·pad), stage-block clamp(30px, 6vw, 70px), spread-gap clamp(20px, 3vw, 40px), entry-row 22px, entry-gap 14px, sticky-top 72px
-Radius: none on UI; sill 2px, rope 5px, round 50% (seals, pins)
-Breakpoints: 1500, 1180, 900 (one column, mini-charts on), 760, 620 (JS: window 3 lights vs 1), 560 (phone type, chart counter-scale), 480 (route chart counter-scale, caption stacks)
+Radius: none on UI; rope 5px, round 50% (seals, pins)
+Breakpoints: 1500, 1180, 900 (one column, mini-charts on), 760, 560 (phone type, chart counter-scale), 480 (route chart counter-scale, caption stacks)
 North Star: "The Captain's Cabin by Lantern Light"
 Scenes:
-- Cover: stern window (JS-built walnut mullions, specular light from the lantern), hero.jpg through the lights, canvas flag waving, rope swags with sag, swaying brass lantern with flickering light pool, sill slip «Mabuhay, капитан!», plaque with h1 «Курс на Палаван», lead, wax button «Открыть карту». Cover shadow falls onto the table.
+- Cover: full-bleed sunset hero.jpg over Huma island, drifting fog, ratlines and a mast on both edges, canvas Jolly Roger of shaded cloth waving on the left mast, brass lantern on a chain with flickering flame and halo, balustrade rail along the bottom; gold hand line «Mabuhay, капитан!», h1 «Курс на Палаван», lead, wax button «Открыть карту». Bright and saturated on purpose: the cover is the open deck, the rest of the page is the table.
 - Table: walnut under 140 dimmed desk-paper sprites (d-*.webp: 1734 chart fragments, letters, ledger, Articles, Coron profile) at baked positions, under a dark wash; our lit parchment sheets on top (route chart, «Кодекс», 1734 print, barracuda 1801, harbour logs); drawn SVG props plus one photo prop (hourglass).
-- Charts: engraved rasters chart-{r,a,b,e}.webp from OSM coastline + SRTM, SVG overlay with triple neatline, degree bars, rose, names, wax pins with leads, wax course and the 1734 galleon sailing with scroll; caption row under the plate with title, italic subtitle, scale bar.
+- Charts: engraved rasters chart-{r,a,b,e}.webp from OSM coastline + SRTM, hand-coloured (turquoise sea wash deepening to the coast, blue water lines, ochre lowland turning olive on relief), SVG overlay with triple neatline, degree bars, rose, names, wax pins with leads, wax course and the hand-coloured 1734 galleon sailing with scroll; caption row under the plate with title, italic subtitle, scale bar.
 Rules:
-- The Lamp Light Rule. No cool hue except inside the photograph; shadows warm near-black, highlights amber.
+- The Lamp Light Rule. No cool hue in the UI; the only cool hues are the photograph and the hand-colour sea wash on the charts. Shadows warm near-black, highlights amber.
 - The One Wax Rule. Sealing Wax is the only saturated colour: seals, pins, headings, course, button.
 - The Press, Book and Hand Rule. Old Standard for set type, PT Serif for reading, Marck Script for what a hand writes.
 - The Counter-Scale Rule. Chart labels scale up in SVG units on phones: ≤560px all charts (names 40, islands 30, seas 34, degrees 22, notes 36); ≤480px route chart (islands 44/38, names 50, notes 46, discs r30, degrees and seas hidden).
 - The Lit Plan Rule. Only our sheets are lit; desk papers stay dim, aria-hidden, never content.
 Elevation:
-- Sheet on desk: 0 20px 30px -4px #000d, 0 4px 8px #0009 (+ edge burn inset 0 0 60px #8a5a1c66)
+- Sheet on desk: 0 20px 30px -4px #000d, 0 4px 8px #0009 (+ edge burn inset 0 0 50px #6a3e1466, coffee paper with two seeded mug rings per sheet)
 - Loose slip: 0 6px 10px -2px #000c, inset 0 0 14px #8a5a1c44
 - Drawn prop: drop-shadow(5px 9px 6px #000a) drop-shadow(1px 2px 1px #0009); photo prop drop-shadow(7px 12px 7px #000a)
 - Wax: drop-shadow(0 3px 3px #3c1d0388); popover 0 14px 26px #000b
-Shapes: deckle-edged sheets (seeded clip-path, 0–5px), each rotated −1.6° to +0.8°; blob wax seals; circular pins; triple neatline on charts.
-Motion: lantern sway 6s, flame 1.7s, light flicker 3.1s steps; canvas flag only while visible; course dashes 1.6s, galleon rock 3.4s and scroll-linked sailing (paused off screen); pin ping .7s ×2; popover unroll .22s; haptic selectionChanged in Telegram. Reduced motion: all CSS animation and transitions off, smooth scroll off, flag still, galleon snaps to its scroll position.
+Shapes: deckle-edged sheets (seeded clip-path, 0–5px), each rotated −1.6° to +0.8°; wax seals are one photographic seal (assets/desk/wax-seal.webp, Nano Banana on chroma green, keyed) as a background, tilted 0/−14/11°, with a gilt number counter-rotated upright; triple neatline on charts.
+Motion: cover rise 1.1s, lantern swing 5.5s, flame and halo glow, fog drift 22s, canvas flag only while visible; course dashes 1.6s, galleon rock 3.4s and scroll-linked sailing (paused off screen); pin ping .7s ×2 (mouse hover lights a pin only on real pointer movement, never from scrolling); popover unroll .22s; haptic selectionChanged in Telegram. Reduced motion: all CSS animation and transitions off, smooth scroll off, galleon snaps to its scroll position.
 Props: drawn (compass, dividers, spyglass, inkwell with quill, coins, book, rope coil) are transitional; direction is photographic props made in Nano Banana one at a time on chroma green #00B140, keyed, lit from upper left, each with a .json provenance sidecar.
 Don't:
 - Don't draw islands as flat polygons or embed an interactive web map; don't crop a mini-chart without the island's surroundings.
 - Don't add date-driven UI, offline mode, live weather or money blocks.
 - Don't add places or details that did not happen.
-- Don't introduce cool colours, grey shadows, flat white cards or rounded UI panels.
+- Don't introduce cool colours outside the chart sea wash, grey shadows, flat white cards or rounded UI panels.
 - Don't set body text in Marck Script or load IM Fell as a web font.
-- Don't carry the cabin, sheets, wax, charts or these tokens onto another trip page or the home page.
+- Don't carry the cover, sheets, wax, charts or these tokens onto another trip page or the home page.
 Do:
 - Do keep reading text on lit parchment in Log Ink; headings in Sealing Wax; hand text in Faded Ink.
 - Do render charts from OSM + SRTM via the engrave script, multiplied onto Chart Paper; pins open Google Maps or Organic Maps in a parchment popover.
 - Do date entries with wax seals and mark places with wax pin chips that light the chart pins.
-- Do give mini-charts (≤900px) only to entries whose crop shows the neighbourhood (5, 6, 7 January).
+- Do give mini-charts (≤900px) only to entries whose crop shows the neighbourhood (5, 6, 7 January). A mini-chart is a window onto its big chart: same coloured engraving, same overlay (names, islands, rose) minus the frame, double neatline, chart paper with deckle; labels scale by --k = crop width / chart width.
+- Do keep the footer light: compass, two coins and one line of credits (CC BY-SA photo and OSM are required, the rest public domain).
 - Do keep the desk dense with almost no bare wood; old imagery public-domain, toned, credited, with sidecars.
 - Do stop ambient motion under prefers-reduced-motion and keep the Telegram WebApp hooks (ready, expand, BackButton to ../, openLink, haptics).
+Files: assets/cover (hero.jpg, lantern, flag, mast-top/shaft, rig, rail), assets/texture (paper, table, rope), assets/charts (chart-r/a/b/e, galleon), assets/prints (1734, 1801), assets/desk (d-*, p-hourglass, compass, spyglass, inkwell, dividers, coin, logbook, wax-seal), assets/fonts; each image has a .webp.json provenance sidecar beside it.
+Nano Banana props: lantern, flag cloth, mast, rigging, rail, rope, seal and every desk object (compass, spyglass, inkwell, dividers, coins, logbook) are photos generated on chroma green and keyed out; the flame, halo and flag wave stay live. Paper stays the old fibre texture: a generated parchment tile read as an obvious repeat and was rejected.
 Map: index.html
 Map: DESIGN.md
 Full: .impeccable/design-full.md (read a section when you need its detail)
