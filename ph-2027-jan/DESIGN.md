@@ -100,6 +100,7 @@ Do:
 - Do put all reading text on Parchment (#ead7a8) in Log Ink (#2a1a0c).
 - Do date each log entry with a wax seal, not a plain number.
 - Do draw maps as sea charts in the page's own SVG.
+- Do take coastlines from OSM `natural=coastline` at full detail and relief from SRTM (Terrarium tiles): ink contours plus a soft hillshade on land only; each chart keeps its pin-fitted equirectangular projection.
 - Do stop every ambient animation under `prefers-reduced-motion`.
 - Do mark places in log text with a wax-red number chip that lights the same pin on every chart.
 - Do write to-dos as margin notes: Marck Script in chart-sea-ink behind a quill; strike them through (`<s>`) when done.
