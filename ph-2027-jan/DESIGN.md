@@ -101,4 +101,10 @@ Do:
 - Do date each log entry with a wax seal, not a plain number.
 - Do draw maps as sea charts in the page's own SVG.
 - Do stop every ambient animation under `prefers-reduced-motion`.
+- Do mark places in log text with a wax-red number chip that lights the same pin on every chart.
+- Do write to-dos as margin notes: Marck Script in chart-sea-ink behind a quill; strike them through (`<s>`) when done.
+- Do close each day with a sky line: sunset and moon phase, precomputed for the trip's dates, never from today's date.
+- Do give each day a cropped mini-chart under 900px, reusing the big chart's coastline by `<use>`, without its noise filters.
+- Do take old prints (1734 Murillo Velarde map, 1801 Bloch engraving) only from public domain, toned to log-ink, credited in the footer.
+- Do offer Google Maps and Organic Maps from a pin, in a small parchment popover.
 Full: .impeccable/design-full.md (read a section when you need its detail)

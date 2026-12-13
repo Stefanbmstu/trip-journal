@@ -183,3 +183,13 @@ Hand-drawn SVG chart: dashed Sealing Wax course animated as sailing, a rocking s
 - **Don't** set body text in Marck Script.
 - **Don't** embed an interactive web map.
 - **Don't** carry the planks, parchment, seals or these tokens onto another trip page or the home page.
+
+## Additions, December 2026 polish
+
+- **Place chip** (`.pin`): inline button, wax-red radial gradient, PT Serif 13px bold numeral in wax-lettering. Click or mouse hover lights every `.place[data-pin]` with the same key (gold ring pulse); in Telegram it also ticks `HapticFeedback.selectionChanged`.
+- **Margin note** (`.note`): quill symbol `#nib` in sealing-wax, text in Marck Script 21px (19px on phones), chart-sea-ink, rotated -0.6deg. Done items are wrapped in `<s>`, struck in sealing-wax.
+- **Sky line** (`.sky`): dusk symbol `#dusk` + "закат HH:MM" + drawn moon disc + phase word, Cormorant SC 15px. Values are baked from PyEphem for Coron (to 9 Jan) and El Nido (from 10 Jan); the page never reads the current date.
+- **Mini-chart** (`.chart.mini`): shown only at <=900px, full entry width, cropped `viewBox` over the section chart, coastline via `<use href="#al|#bl|#el">`, hatch and vignette reused, pins with leader lines from the big chart, no turbulence filters.
+- **Pin popover** (`.pop`): parchment card, Marck Script title, two 44px rows (Google Maps, Organic Maps via omaps.app ge0 link). Closes on Escape, outside click, resize, or scroll over 48px; Telegram opens links through `openLink`.
+- **Old prints**: `calamianes-1734.webp` (Murillo Velarde, toned to log-ink on #f1dfb4, framed plate rotated 0.7deg under the route) and `barracuda-1801.webp` (Bloch, multiplied onto the parchment under the Coron charts).
+- Weekday labels under seals are short (пн, вт, вс–пн); seal column 72px desktop, 62px phone; entry titles 24px on phones.
