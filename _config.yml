@@ -4,4 +4,5 @@ exclude:
   - CLAUDE.md
   - PRODUCT.md
   - "*/DESIGN.md"
+  - jsconfig.json
   - journal-demo.gif
