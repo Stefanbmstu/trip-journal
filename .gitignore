@@ -6,3 +6,6 @@ cover-*.png
 .impeccable/hook.cache.json
 .impeccable/hook.pending.json
 .impeccable/config.local.json
+
+# Claude Code: local tool settings
+.claude/
