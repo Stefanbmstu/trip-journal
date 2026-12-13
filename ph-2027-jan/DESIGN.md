@@ -91,10 +91,10 @@ spacing:
   sticky-top: "72px"
 components:
   button-primary:
-    backgroundColor: "{colors.sealing-wax}"
-    textColor: "{colors.candle-cream}"
+    backgroundColor: "linear-gradient brass #e6c06a → #a6752a"
+    textColor: "#2e1c06"
     typography: "{typography.label}"
-    padding: "13px 24px 12px"
+    padding: "15px 34px 14px"
   nav-bar:
     backgroundColor: "{colors.night-hold}"
     textColor: "{colors.parchment}"
@@ -153,7 +153,7 @@ Scenes:
 - Charts: engraved rasters chart-{r,a,b,e}.webp from OSM coastline + SRTM, hand-coloured (turquoise sea wash deepening to the coast, blue water lines, ochre lowland turning olive on relief), SVG overlay with triple neatline, degree bars, rose, names, wax pins with leads, wax course and the hand-coloured 1734 galleon sailing with scroll; caption row under the plate with title, italic subtitle, scale bar.
 Rules:
 - The Lamp Light Rule. No cool hue in the UI; the only cool hues are the photograph and the hand-colour sea wash on the charts. Shadows warm near-black, highlights amber.
-- The One Wax Rule. Sealing Wax is the only saturated colour: seals, pins, headings, course, button.
+- The One Wax Rule. Sealing Wax is the only saturated colour: seals, pins, headings, course. The cover button is a brass plaque with engraved text and two rivets, in pair with the lantern.
 - The Press, Book and Hand Rule. Old Standard for set type, PT Serif for reading, Marck Script for what a hand writes.
 - The Counter-Scale Rule. Chart labels scale up in SVG units on phones: ≤560px all charts (names 40, islands 30, seas 34, degrees 22, notes 36); ≤480px route chart (islands 44/38, names 50, notes 46, discs r30, degrees and seas hidden).
 - The Lit Plan Rule. Only our sheets are lit; desk papers stay dim, aria-hidden, never content.
