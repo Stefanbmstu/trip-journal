@@ -1,111 +1,184 @@
 ---
-name: "January 2027, Coron — El Nido: captain's log by lantern light"
-description: The visual world of one trip page only, the January 2027 Coron — El Nido trip (index.html in this folder). Every trip in the journal owns its own world; never reuse these tokens on another trip.
+name: "January 2027, Coron — El Nido: the captain's cabin by lantern light"
+description: The visual world of one trip page only, the January 2027 Coron — El Nido trip (index.html in this folder). Every trip in the journal owns its own world; never reuse these tokens on another trip or on the home page.
 colors:
   sealing-wax: "#8e2416"
+  seal-core: "#7a1c10"
+  seal-rim: "#c0503a"
+  wax-shadow: "#5c140a"
   lantern-gold: "#d9a441"
-  parchment: "#ead7a8"
+  rope-hemp: "#d4b072"
+  parchment: "#e8d3a1"
+  chart-paper: "#eee1c1"
+  codex-paper: "#e2c993"
+  slip-paper: "#e2cd9c"
+  label-halo: "#efe2c2"
   log-ink: "#2a1a0c"
-  deck-plank: "#24140a"
-  night-hold: "#120904"
+  faded-ink: "#5a3a16"
   candle-cream: "#f5e8c4"
+  lead-cream: "#ecdcb6"
   wax-lettering: "#f5e0b0"
-  chart-sea-ink: "#5a3a16"
-  rope-hemp: "#c9a468"
-  rope-shadow: "#7d5a2a"
-  footer-tallow: "#cbb88e"
+  night-hold: "#120904"
+  cabin-dark: "#0c0502"
+  table-wood: "#1d0f07"
+  footer-ash: "#cbb88e"
 typography:
   display:
-    fontFamily: "Cormorant SC, serif"
-    fontSize: "clamp(52px, 11vw, 148px)"
+    fontFamily: "Old Standard TT, PT Serif, Georgia, serif"
+    fontSize: "clamp(44px, min(8.4vw, 12.5svh), 112px)"
     fontWeight: 700
-    lineHeight: 1.05
+    lineHeight: 1.08
+    letterSpacing: "-0.012em"
   headline:
-    fontFamily: "Cormorant SC, serif"
-    fontSize: "clamp(38px, 5.6vw, 68px)"
+    fontFamily: "Old Standard TT, PT Serif, Georgia, serif"
+    fontSize: "clamp(34px, 5.2vw, 60px)"
     fontWeight: 700
-    lineHeight: 1.05
+    lineHeight: 1.08
+    letterSpacing: "-0.005em"
   title:
-    fontFamily: "Cormorant SC, serif"
-    fontSize: "29px"
+    fontFamily: "Old Standard TT, PT Serif, Georgia, serif"
+    fontSize: "26px"
     fontWeight: 700
-    lineHeight: 1.05
+    lineHeight: 1.08
   body:
     fontFamily: "PT Serif, Georgia, serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.55
-  script:
-    fontFamily: "Marck Script, cursive"
-    fontSize: "clamp(24px, 3.4vw, 40px)"
-    fontWeight: 400
   label:
-    fontFamily: "Cormorant SC, serif"
-    fontSize: "18px"
+    fontFamily: "Old Standard TT, PT Serif, Georgia, serif"
+    fontSize: "14px"
     fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.16em"
+  chart-title:
+    fontFamily: "Old Standard TT, PT Serif, Georgia, serif"
+    fontSize: "clamp(16px, 1.9vw, 22px)"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "0.2em"
+  caption:
+    fontFamily: "Old Standard TT, PT Serif, Georgia, serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.2
+  sky-line:
+    fontFamily: "Old Standard TT, PT Serif, Georgia, serif"
+    fontSize: "12.5px"
+    fontWeight: 400
+    letterSpacing: "0.1em"
+  hand:
+    fontFamily: "Marck Script, cursive"
+    fontSize: "clamp(22px, 2.4vw, 26px)"
+    fontWeight: 400
+    lineHeight: 1.2
+  hand-note:
+    fontFamily: "Marck Script, cursive"
+    fontSize: "21px"
+    fontWeight: 400
+    lineHeight: 1.3
 rounded:
-  mast: "4px"
+  sill: "2px"
   rope: "5px"
   round: "50%"
 spacing:
-  page-pad: "clamp(14px, 4vw, 48px)"
-  scroll-pad-block: "clamp(34px, 5vw, 64px)"
-  scroll-pad-inline: "clamp(18px, 4.5vw, 60px)"
+  page-pad: "clamp(12px, 4vw, 48px)"
+  wrap: "min(1100px, 100% - 2 * page-pad)"
+  stage-block: "clamp(30px, 6vw, 70px)"
+  spread-gap: "clamp(20px, 3vw, 40px)"
   entry-row: "22px"
-  container: "1180px"
+  entry-gap: "14px"
+  sticky-top: "72px"
 components:
   button-primary:
     backgroundColor: "{colors.sealing-wax}"
     textColor: "{colors.candle-cream}"
     typography: "{typography.label}"
-    padding: "12px 24px"
+    padding: "13px 24px 12px"
   nav-bar:
     backgroundColor: "{colors.night-hold}"
     textColor: "{colors.parchment}"
-    typography: "{typography.label}"
-    padding: "12px 8px 14px"
-  parchment-scroll:
+    padding: "13px 8px 15px"
+  sheet-slip:
     backgroundColor: "{colors.parchment}"
     textColor: "{colors.log-ink}"
-    padding: "clamp(34px, 5vw, 64px) clamp(18px, 4.5vw, 60px)"
+    width: "min(720px, 100%)"
+    padding: "26px clamp(16px, 4vw, 40px) 22px"
+  sheet-log:
+    backgroundColor: "{colors.parchment}"
+    textColor: "{colors.log-ink}"
+    padding: "clamp(22px, 3.4vw, 40px) clamp(16px, 3vw, 36px)"
+  sheet-codex:
+    backgroundColor: "{colors.codex-paper}"
+    textColor: "{colors.log-ink}"
+    width: "min(560px, 100%)"
+    padding: "30px clamp(18px, 4vw, 44px) 26px"
+  chart-sheet:
+    backgroundColor: "{colors.chart-paper}"
+    textColor: "{colors.log-ink}"
+    padding: "clamp(12px, 2.2vw, 26px) clamp(12px, 2.2vw, 26px) 12px"
   date-seal:
     backgroundColor: "{colors.sealing-wax}"
     textColor: "{colors.wax-lettering}"
     size: "56px"
+  pin-chip:
+    backgroundColor: "{colors.sealing-wax}"
+    textColor: "{colors.wax-lettering}"
+    rounded: "{rounded.round}"
+    height: "1.5em"
+  paper-slip:
+    backgroundColor: "{colors.slip-paper}"
+    textColor: "{colors.faded-ink}"
+    padding: "7px 14px 6px"
+  pin-popover:
+    backgroundColor: "{colors.parchment}"
+    textColor: "{colors.log-ink}"
+    width: "min(240px, 100vw - 24px)"
+    padding: "12px 16px 6px"
 ---
 
 # Design System: January 2027, Coron — El Nido
 
 <!-- impeccable:design-map -->
-Name: January 2027, Coron — El Nido: captain's log by lantern light
-Colors: primary: sealing-wax #8e2416; secondary: lantern-gold #d9a441; neutral: parchment #ead7a8; neutral: log-ink #2a1a0c; neutral: deck-plank #24140a; neutral: night-hold #120904 (+6 more in the sidecar)
-Fonts: Cormorant SC (display, headline, title, label); PT Serif (body); Marck Script (script)
-Spacing: page-pad clamp(14px, 4vw, 48px), scroll-pad-block clamp(34px, 5vw, 64px), scroll-pad-inline clamp(18px, 4.5vw, 60px), entry-row 22px, container 1180px
-Radius: mast 4px, rope 5px, round 50%
-North Star: "Captain's log by lantern light"
+Name: January 2027, Coron — El Nido: the captain's cabin by lantern light
+Colors: primary: sealing-wax #8e2416; secondary: lantern-gold #d9a441; neutral: parchment #e8d3a1; neutral: chart-paper #eee1c1; neutral: log-ink #2a1a0c; neutral: faded-ink #5a3a16; neutral: night-hold #120904 (+13 more in the sidecar)
+Fonts: Old Standard TT 400/400i/700 (display, headline, title, label, chart-title, caption, sky-line, chart names); PT Serif 400/400i/700 (body, pin numbers); Marck Script (hand, hand-note, chart pin names). Self-hosted in fonts/. IM Fell only baked into d-articles.webp, never a web font.
+Spacing: page-pad clamp(12px, 4vw, 48px), wrap min(1100px, 100% − 2·pad), stage-block clamp(30px, 6vw, 70px), spread-gap clamp(20px, 3vw, 40px), entry-row 22px, entry-gap 14px, sticky-top 72px
+Radius: none on UI; sill 2px, rope 5px, round 50% (seals, pins)
+Breakpoints: 1500, 1180, 900 (one column, mini-charts on), 760, 620 (JS: window 3 lights vs 1), 560 (phone type, chart counter-scale), 480 (route chart counter-scale, caption stacks)
+North Star: "The Captain's Cabin by Lantern Light"
+Scenes:
+- Cover: stern window (JS-built walnut mullions, specular light from the lantern), hero.jpg through the lights, canvas flag waving, rope swags with sag, swaying brass lantern with flickering light pool, sill slip «Mabuhay, капитан!», plaque with h1 «Курс на Палаван», lead, wax button «Открыть карту». Cover shadow falls onto the table.
+- Table: walnut under 140 dimmed desk-paper sprites (d-*.webp: 1734 chart fragments, letters, ledger, Articles, Coron profile) at baked positions, under a dark wash; our lit parchment sheets on top (route chart, «Кодекс», 1734 print, barracuda 1801, harbour logs); drawn SVG props plus one photo prop (hourglass).
+- Charts: engraved rasters chart-{r,a,b,e}.webp from OSM coastline + SRTM, SVG overlay with triple neatline, degree bars, rose, names, wax pins with leads, wax course and the 1734 galleon sailing with scroll; caption row under the plate with title, italic subtitle, scale bar.
 Rules:
-- The Candlelight Rule. No cool hues anywhere except the photograph itself; every colour is wood, paper, wax or flame.
-- The Hand and the Press Rule. Script is for what a hand would write (asides, names on a chart); small caps for what a press would set (titles, numerals).
+- The Lamp Light Rule. No cool hue except inside the photograph; shadows warm near-black, highlights amber.
+- The One Wax Rule. Sealing Wax is the only saturated colour: seals, pins, headings, course, button.
+- The Press, Book and Hand Rule. Old Standard for set type, PT Serif for reading, Marck Script for what a hand writes.
+- The Counter-Scale Rule. Chart labels scale up in SVG units on phones: ≤560px all charts (names 40, islands 30, seas 34, degrees 22, notes 36); ≤480px route chart (islands 44/38, names 50, notes 46, discs r30, degrees and seas hidden).
+- The Lit Plan Rule. Only our sheets are lit; desk papers stay dim, aria-hidden, never content.
 Elevation:
-- Pinned scroll: 0 18px 28px #000a
-- Chart on parchment: 0 10px 26px #3c1d0388
-- Wax seal: filter: drop-shadow(0 3px 3px #3c1d0388)
-- Rope: 0 3px 6px #0009
+- Sheet on desk: 0 20px 30px -4px #000d, 0 4px 8px #0009 (+ edge burn inset 0 0 60px #8a5a1c66)
+- Loose slip: 0 6px 10px -2px #000c, inset 0 0 14px #8a5a1c44
+- Drawn prop: drop-shadow(5px 9px 6px #000a) drop-shadow(1px 2px 1px #0009); photo prop drop-shadow(7px 12px 7px #000a)
+- Wax: drop-shadow(0 3px 3px #3c1d0388); popover 0 14px 26px #000b
+Shapes: deckle-edged sheets (seeded clip-path, 0–5px), each rotated −1.6° to +0.8°; blob wax seals; circular pins; triple neatline on charts.
+Motion: lantern sway 6s, flame 1.7s, light flicker 3.1s steps; canvas flag only while visible; course dashes 1.6s, galleon rock 3.4s and scroll-linked sailing (paused off screen); pin ping .7s ×2; popover unroll .22s; haptic selectionChanged in Telegram. Reduced motion: all CSS animation and transitions off, smooth scroll off, flag still, galleon snaps to its scroll position.
+Props: drawn (compass, dividers, spyglass, inkwell with quill, coins, book, rope coil) are transitional; direction is photographic props made in Nano Banana one at a time on chroma green #00B140, keyed, lit from upper left, each with a .json provenance sidecar.
 Don't:
-- Don't introduce cool colours, grey shadows or flat white cards.
-- Don't set body text in Marck Script.
-- Don't embed an interactive web map.
-- Don't carry the planks, parchment, seals or these tokens onto another trip page or the home page.
+- Don't draw islands as flat polygons or embed an interactive web map; don't crop a mini-chart without the island's surroundings.
+- Don't add date-driven UI, offline mode, live weather or money blocks.
+- Don't add places or details that did not happen.
+- Don't introduce cool colours, grey shadows, flat white cards or rounded UI panels.
+- Don't set body text in Marck Script or load IM Fell as a web font.
+- Don't carry the cabin, sheets, wax, charts or these tokens onto another trip page or the home page.
 Do:
-- Do put all reading text on Parchment (#ead7a8) in Log Ink (#2a1a0c).
-- Do date each log entry with a wax seal, not a plain number.
-- Do draw maps as sea charts in the page's own SVG.
-- Do take coastlines from OSM `natural=coastline` at full detail and relief from SRTM (Terrarium tiles): ink contours plus a soft hillshade on land only; each chart keeps its pin-fitted equirectangular projection.
-- Do stop every ambient animation under `prefers-reduced-motion`.
-- Do mark places in log text with a wax-red number chip that lights the same pin on every chart.
-- Do write to-dos as margin notes: Marck Script in chart-sea-ink behind a quill; strike them through (`<s>`) when done.
-- Do close each day with a sky line: sunset and moon phase, precomputed for the trip's dates, never from today's date.
-- Do give each day a cropped mini-chart under 900px, reusing the big chart's coastline by `<use>`, without its noise filters.
-- Do take old prints (1734 Murillo Velarde map, 1801 Bloch engraving) only from public domain, toned to log-ink, credited in the footer.
-- Do offer Google Maps and Organic Maps from a pin, in a small parchment popover.
+- Do keep reading text on lit parchment in Log Ink; headings in Sealing Wax; hand text in Faded Ink.
+- Do render charts from OSM + SRTM via the engrave script, multiplied onto Chart Paper; pins open Google Maps or Organic Maps in a parchment popover.
+- Do date entries with wax seals and mark places with wax pin chips that light the chart pins.
+- Do give mini-charts (≤900px) only to entries whose crop shows the neighbourhood (5, 6, 7 January).
+- Do keep the desk dense with almost no bare wood; old imagery public-domain, toned, credited, with sidecars.
+- Do stop ambient motion under prefers-reduced-motion and keep the Telegram WebApp hooks (ready, expand, BackButton to ../, openLink, haptics).
+Map: index.html
+Map: DESIGN.md
 Full: .impeccable/design-full.md (read a section when you need its detail)
