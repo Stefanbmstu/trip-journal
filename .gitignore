@@ -9,3 +9,4 @@ cover-*.png
 
 # Claude Code: local tool settings
 .claude/
+**/.impeccable/review/
