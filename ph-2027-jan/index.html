@@ -201,6 +201,10 @@ h2{font-size:clamp(34px,5.2vw,60px);color:var(--wax);letter-spacing:-.005em}
 footer{position:relative;isolation:isolate;padding:0;text-align:center;color:#cbb88e}
 .close{position:relative;width:var(--wrap);height:clamp(110px,13vw,160px);margin:-60px auto 0}
 .close>*{position:absolute}
+.share{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;margin:6px auto 26px;padding:13px 22px 14px;border:0;border-block:1px solid #e0ad5299;border-radius:2px;background:linear-gradient(#0000,#0006),url(assets/texture/table.webp) 0 40%/520px auto,#1d0f07;box-shadow:0 6px 14px #0009,inset 0 1px 0 #ffd99a22;color:#f0d08a;font:700 15px/1 var(--press);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:translate .2s,box-shadow .2s}
+.share svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.share b{font:inherit;background:linear-gradient(#fff6d6,#f6d688 40%,#d3a048 58%,#fae4a8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.share:hover{translate:0 -1px;box-shadow:0 9px 18px #000a,inset 0 1px 0 #ffd99a33}
 footer small{display:block;line-height:1.5;padding:10px 16px;font-size:11px;opacity:.75;background:#120904}
 
 @media(min-width:901px){nav{font-size:16px;letter-spacing:.18em}}
@@ -297,6 +301,7 @@ footer small{display:block;line-height:1.5;padding:10px 16px;font-size:11px;opac
 <img class="obj" src="assets/desk/coin.webp" width="128" height="128" alt="" aria-hidden="true" loading="lazy" decoding="async" style="left:calc(50% + 30px);top:30%;width:clamp(36px,4.4vw,52px);rotate:12deg">
 <img class="obj" src="assets/desk/coin.webp" width="128" height="128" alt="" aria-hidden="true" loading="lazy" decoding="async" style="left:calc(50% + 70px);top:50%;width:clamp(34px,4vw,48px);rotate:-30deg">
 </div>
+<button type="button" class="share" data-share="ph-2027-jan" data-title="Пиратская вылазка: Корон — Эль-Нидо"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l11-11"/><path d="M21 3l-6.5 18a.55 .55 0 0 1-1 0l-3.5-7l-7-3.5a.55 .55 0 0 1 0-1l18-6.5"/></svg><b>Поделиться курсом</b></button>
 <small>Фото: <a href="https://commons.wikimedia.org/wiki/File:Huma_island,coron,_palawan.jpg">Moutaz Kotrob</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · берега © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · рельеф SRTM · гравюры 1734 и 1801 из общественного достояния</small>
 </footer>
 <script>
@@ -338,7 +343,7 @@ const aim=()=>{queued=false;const r=map.getBoundingClientRect(),h=innerHeight,sp
 addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(aim)}},{passive:true});addEventListener('resize',()=>{measure();aim()});aim();
 if('IntersectionObserver'in window){new IntersectionObserver(es=>es.forEach(e=>sheet.classList.toggle('off',!e.isIntersecting))).observe(sheet)}
 })();
-</script><script>addEventListener('DOMContentLoaded',function(){try{var t=window.Telegram&&Telegram.WebApp;if(t){t.ready();t.expand();t.disableVerticalSwipes&&t.disableVerticalSwipes();var tc=function(f,v){try{t[f]&&t[f](v)}catch(e){}};tc('setHeaderColor','#30190c');tc('setBackgroundColor','#140a04');tc('setBottomBarColor','#120904');if(t.BackButton){t.BackButton.show();t.BackButton.onClick(function(){location.href='../'})}}}catch(e){}});</script><script>
+</script><script>/* «Поделиться»: в Telegram выбор чата со ссылкой на поездку через бота, вне его системное меню или буфер обмена */document.querySelectorAll('[data-share]').forEach(function(b){var lab=b.querySelector('b'),txt=lab.textContent,tm;function say(m){lab.textContent=m;clearTimeout(tm);tm=setTimeout(function(){lab.textContent=txt},2200)}b.addEventListener('click',function(){var t=window.Telegram&&Telegram.WebApp,title=b.dataset.title,tme='https://t.me/piratetrip_bot?startapp='+b.dataset.share,web=location.href.split('#')[0];if(t&&t.initData&&t.openTelegramLink){t.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(tme)+'&text='+encodeURIComponent(title));return}if(navigator.share){navigator.share({title:title,url:web}).catch(function(){});return}if(navigator.clipboard)navigator.clipboard.writeText(web).then(function(){say('Ссылка скопирована')},function(){prompt('Ссылка на поездку',web)});else prompt('Ссылка на поездку',web)})});</script><script>addEventListener('DOMContentLoaded',function(){try{var t=window.Telegram&&Telegram.WebApp;if(t){t.ready();t.expand();t.disableVerticalSwipes&&t.disableVerticalSwipes();var tc=function(f,v){try{t[f]&&t[f](v)}catch(e){}};tc('setHeaderColor','#30190c');tc('setBackgroundColor','#140a04');tc('setBottomBarColor','#120904');if(t.BackButton){t.BackButton.show();t.BackButton.onClick(function(){location.href='../'})}}}catch(e){}});</script><script>
 // неровный край листа: считается один раз, статичный clip-path
 (()=>{let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const edge=n=>{let v=2,a=[];for(let i=0;i<=n;i++){v=Math.min(5,Math.max(0,v+(rnd()-.5)*3.2));a.push(v.toFixed(1))}return a};

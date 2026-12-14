@@ -238,7 +238,9 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 
 /* ============ FOOT ============ */
 .foot{padding:48px 20px max(40px,env(safe-area-inset-bottom));text-align:center;background:var(--blue-night);color:#b9c6ef;font:500 14px/1.6 var(--text)}
-.foot .back{margin:0 0 14px;color:#fff}
+.foot .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin:0 0 14px}
+.foot .back{margin:0;color:#fff}
+.share{border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .foot svg.sunmini{width:44px;height:44px;color:var(--sun);display:block;margin:0 auto 14px}
 
 /* ============ RESPONSIVE ============ */
@@ -323,6 +325,7 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
     <symbol id="i-van" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M16 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M4 17h-2v-11a1 1 0 0 1 1-1h14a5 7 0 0 1 5 7v5h-2m-4 0h-8"/><path d="M16 5l1.5 7l4.5 0"/><path d="M2 10l15 0"/><path d="M7 5l0 5"/><path d="M12 5l0 5"/></symbol>
     <symbol id="i-ferry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h15.293c1.02 0 1.972-.503 2.536-1.34l2.171-3.66h-18.479l-1.521 5"/><path d="M14 8l-1-2"/><path d="M6.107 12.675l1.384-4.675h8l2.675 4.598"/></symbol>
     <symbol id="i-bangka" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h8l-1.5 5h-5z"/><path d="M12 12V5l3.5 2.5H12"/><path d="M2 16.5C4 10.5 20 10.5 22 16.5"/><path d="M1 17.5h3M20 17.5h3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14l11-11"/><path d="M21 3l-6.5 18a.55 .55 0 0 1-1 0l-3.5-7l-7-3.5a.55 .55 0 0 1 0-1l18-6.5"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13-8a1 1 0 0 0 0-1.704l-13-8a1 1 0 0 0-1.524 .852z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0"/><path d="M5 12l6 6"/><path d="M5 12l6-6"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l0 14"/><path d="M18 13l-6 6"/><path d="M6 13l6 6"/></symbol>
@@ -597,7 +600,10 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 
 <footer class="foot">
   <svg class="sunmini" aria-hidden="true"><use href="#i-sun"/></svg>
-  <a class="back" href="../"><svg class="i"><use href="#i-arrow"/></svg>Все поездки</a>
+  <div class="acts">
+    <a class="back" href="../"><svg class="i"><use href="#i-arrow"/></svg>Все поездки</a>
+    <button type="button" class="back share" data-share="ph-2026-spring" data-title="Филиппины, весна 2026"><svg class="i"><use href="#i-send"/></svg><span>Поделиться</span></button>
+  </div>
   <p>Филиппины · 23 апреля — 20 мая 2026</p>
 </footer>
 
@@ -703,12 +709,13 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
   setLeg(1);
 
   // mini-map shows on phones and tablets while the passes are on screen and the big map is not; a tap folds it to a label
-  var mapOn=true,passesOn=false;
-  function mm(){miniBtn.classList.toggle('show',!mapOn&&passesOn)}
+  var mapOn=true,passesOn=false,footOn=false;
+  function mm(){miniBtn.classList.toggle('show',!mapOn&&passesOn&&!footOn)}
   miniBtn.addEventListener('click',function(){var f=miniBtn.classList.toggle('folded');miniBtn.setAttribute('aria-label',f?'Развернуть мини-карту':'Свернуть мини-карту')});
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){mapOn=es[0].isIntersecting;mm()}).observe(map);
     new IntersectionObserver(function(es){passesOn=es[0].isIntersecting;mm()},{rootMargin:'0px 0px -30% 0px'}).observe(document.querySelector('.passes'));
+    new IntersectionObserver(function(es){footOn=es[0].isIntersecting;mm()}).observe(document.querySelector('.foot'));
   }
 
   // phone logs: a section whose widest line needs more than half the row, with room to spare, spans both columns
@@ -728,6 +735,19 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
   if(phone.addEventListener)phone.addEventListener('change',packLogs);
   var packT;addEventListener('resize',function(){clearTimeout(packT);packT=setTimeout(packLogs,150)});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(packLogs);
+
+  // Share: inside Telegram a chat picker with the bot link to this trip, elsewhere the system share sheet or the clipboard
+  document.querySelectorAll('[data-share]').forEach(function(b){
+    var lab=b.querySelector('span'),txt=lab.textContent,tm;
+    function say(m){lab.textContent=m;clearTimeout(tm);tm=setTimeout(function(){lab.textContent=txt},2200)}
+    b.addEventListener('click',function(){
+      var t=window.Telegram&&Telegram.WebApp,title=b.dataset.title,
+          tme='https://t.me/piratetrip_bot?startapp='+b.dataset.share,web=location.href.split('#')[0];
+      if(t&&t.initData&&t.openTelegramLink){t.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(tme)+'&text='+encodeURIComponent(title));return}
+      if(navigator.share){navigator.share({title:title,url:web}).catch(function(){});return}
+      if(navigator.clipboard)navigator.clipboard.writeText(web).then(function(){say('Ссылка скопирована')},function(){prompt('Ссылка на поездку',web)});else prompt('Ссылка на поездку',web);
+    });
+  });
 
   // Telegram mini app: back button to the journal
   document.addEventListener('DOMContentLoaded',function(){
