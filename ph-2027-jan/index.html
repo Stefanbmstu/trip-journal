@@ -34,7 +34,7 @@ a{color:inherit}
 nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:center;padding:13px 8px 15px;background:linear-gradient(#0000,#0006),linear-gradient(90deg,#000a,#0000 18%,#0000 82%,#000a),url(assets/texture/table.webp) 0 40%/520px auto,#1d0f07;box-shadow:inset 0 1px 0 #ffd99a22,inset 0 -1px 0 #0008;color:var(--parch);font:700 15px/1 var(--press);letter-spacing:.16em;text-transform:uppercase}
 nav:before{content:"";position:absolute;inset:4px 0 7px;border-block:1px solid #e0ad5299;box-shadow:0 1px 0 #0009,inset 0 1px 0 #0009;-webkit-mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);pointer-events:none}
 nav:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:13px;background:url(assets/texture/rope.webp) 0 50%/auto 100% repeat-x;filter:drop-shadow(0 3px 3px #0009)}
-nav a{position:relative;display:inline-flex;align-items:center;text-decoration:none;padding:4px 0;color:#f0d08a}nav a span{position:relative;display:inline-block;white-space:nowrap;background:linear-gradient(#fff6d6,#f6d688 40%,#d3a048 58%,#fae4a8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 1.5px #000c);transition:filter .3s}nav a+a:before{content:"";width:6px;height:6px;margin:0 clamp(14px,4vw,40px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbe2a0,#b9862e 55%,#3e270a);box-shadow:0 1px 1px #000c}nav a span:after{content:"";position:absolute;left:0;bottom:-4px;width:calc(100% - .16em);height:2px;border-radius:1px;background:linear-gradient(90deg,#b9852f,#f8dc94,#b9852f);transform:scaleX(var(--p,0));transform-origin:0 50%;transition:transform .12s linear}nav a[aria-current] span{filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 1.5px #000c) drop-shadow(0 0 7px #ffc85a88)}nav a:hover span{filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 7px #ffc85a88)}nav a:focus-visible{outline-color:var(--gold)}
+nav a{position:relative;display:inline-flex;align-items:center;text-decoration:none;padding:4px 0;color:#f0d08a}nav a span{position:relative;display:inline-block;white-space:nowrap}nav a b{display:block;font:inherit;background:linear-gradient(#fff6d6,#f6d688 40%,#d3a048 58%,#fae4a8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 1.5px #000c);transition:filter .3s}nav a+a:before{content:"";width:6px;height:6px;margin:0 clamp(14px,4vw,40px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbe2a0,#b9862e 55%,#3e270a);box-shadow:0 1px 1px #000c}nav a span:after{content:"";position:absolute;left:0;bottom:-4px;width:calc(100% - .16em);height:2px;border-radius:1px;background:linear-gradient(90deg,#b9852f,#f8dc94,#b9852f);transform:scaleX(var(--p,0));transform-origin:0 50%;transition:transform .12s linear}nav a[aria-current] b{filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 1.5px #000c) drop-shadow(0 0 7px #ffc85a88)}nav a:hover b{filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 7px #ffc85a88)}nav a:focus-visible{outline-color:var(--gold)}
 
 /* ——— обложка: закат над Короном, мачты, флаг и фонарь ——— */
 .hero{min-height:100svh;display:grid;align-items:end;position:relative;overflow:hidden;isolation:isolate;color:var(--cream);background:#2c3a3a url(data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADwBACdASoYABAAPpE4l0eloyIhMAgAsBIJZACdMoMjkn/UoHwAQT6AorICHsqYOAAA/gWereJ9Y0aI9RbB2jezRVGyLhvL9y725zkAcZOab0oU1Uu7ko5m/+DLeClPbvJr28m/9WMKOEWJAcJK7V21BLPKKgkDDX508ajRYgini0yXg/WTihcVaPbUNldjqWVTdOLvbh4hFxfi+SuEZv1TOAAAAA==) center/cover}
@@ -60,6 +60,8 @@ nav a{position:relative;display:inline-flex;align-items:center;text-decoration:n
 .lantern .flame{position:absolute;left:calc(50.2% - 4px);top:calc(70.6% - 15px);width:8px;height:15px;border-radius:50% 50% 45% 45%/65% 65% 35% 35%;background:radial-gradient(60% 50% at 50% 72%,#fffbe0,#ffd268 45%,#ff8c1e 80%,#ff8c1e00);box-shadow:0 0 10px 3px #ffae3a88;transform-origin:50% 100%;animation:flame 1.7s ease-in-out infinite alternate}
 @keyframes flame{0%{transform:scale(1,1) skewX(0)}40%{transform:scale(.94,1.08) skewX(2deg)}100%{transform:scale(1.04,.93) skewX(-2deg)}}
 .fog{position:absolute;left:-25%;right:-25%;bottom:40px;height:34%;z-index:-1;filter:blur(18px);background:radial-gradient(40% 40% at 25% 70%,#cfd9cf40,#0000),radial-gradient(35% 30% at 62% 82%,#cfd9cf38,#0000),radial-gradient(30% 35% at 85% 55%,#cfd9cf2c,#0000);animation:drift 22s ease-in-out infinite alternate}
+/* обложка за экраном: фонарь, туман и пламя стоят */
+.hero.off *{animation-play-state:paused}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 @keyframes swing{0%,100%{transform:rotate(3.5deg)}50%{transform:rotate(-3.5deg)}}
 @keyframes glow{35%{opacity:.62}60%{opacity:.92}80%{opacity:.72}}
@@ -70,7 +72,8 @@ nav a{position:relative;display:inline-flex;align-items:center;text-decoration:n
 .table:after{content:"";position:absolute;inset:0 0 auto;height:90px;z-index:0;pointer-events:none;background:linear-gradient(#000d,#0000)}
 .table:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(110% 80% at 50% 40%,#0000 35%,#0a0402b0 100%)}
 .stage{position:relative;isolation:isolate;padding-block:clamp(30px,6vw,70px)}
-.desk{position:absolute;inset:0 0 -120px;z-index:0;overflow:clip;pointer-events:none;-webkit-mask:linear-gradient(#000 calc(100% - 420px),#0000);mask:linear-gradient(#000 calc(100% - 420px),#0000)}
+.desk{position:absolute;inset:0 0 -120px;z-index:0;overflow:clip;pointer-events:none}
+.desk:before{content:"";position:absolute;inset:auto 0 0;height:420px;z-index:1;background:url(assets/texture/table.webp) center top/640px,#1d0f07;-webkit-mask:linear-gradient(#0000,#000);mask:linear-gradient(#0000,#000)}
 .desk img{position:absolute;height:auto;max-width:none;user-select:none}
 .desk:after{content:"";position:absolute;inset:0;background:radial-gradient(70% 120% at 50% 50%,#1a0c0480,#0c0502b8)}
 .stage{z-index:1}
@@ -203,11 +206,11 @@ footer small{display:block;line-height:1.5;padding:10px 16px;font-size:11px;opac
 @media(max-width:1180px){.o-spy,.o-ink,.o-cmp{display:none}}
 @media(max-width:760px){.p-hour{display:none}}
 @media(max-width:1500px){.o-cmp2{display:none}}
-@media(max-width:900px){.desk .w{display:none}.spread{grid-template-columns:1fr}.sticky{position:static}.hero>.rig{opacity:.55;height:78%}.mini.keep{display:block}.atlas{gap:24px}}
+@media(max-width:900px){.table:before{display:none}.desk .w{display:none}.spread{grid-template-columns:1fr}.sticky{position:static}.hero>.rig{opacity:.55;height:78%}.mini.keep{display:block}.atlas{gap:24px}}
 @media(max-width:560px){.flag{--fw:170px}.hero .lantern{right:30px;top:40px}.hero>.rig{opacity:.4;height:62%}.rail{height:96px}.hero .wrap{padding-bottom:110px}.entry{grid-template-columns:62px minmax(0,1fr);column-gap:12px}.ico{display:none}.entry h3{font-size:23px}.date>span:last-child{font-size:17px}.note{font-size:19px}
  .place .name{font-size:40px}.over .isl{font-size:30px}.over .sea{font-size:34px}.frame .deg{font-size:22px}.over .hand{font-size:36px}
  .print figcaption{font-size:19px}.o-div{display:none}
- .close{height:130px}.close>.obj:first-child{top:24%!important}.table{padding-top:6px}.stage{padding-block:16px}.print{margin-top:30px}.print.crop img{aspect-ratio:1.15;object-fit:cover;object-position:0 50%}}
+ .close{height:130px}.close>.obj:first-child{top:24%!important}.table{padding-top:6px}.stage{padding-block:16px}.print{margin-top:30px}.print.crop img{aspect-ratio:1.5;object-fit:cover;object-position:0 50%}}
 @media(max-width:480px){.chart-sheet figcaption{gap:2px 10px}.scale{width:84px;align-self:center}
  .big .over .isl{font-size:44px;letter-spacing:.02em}.big .over .isl.sm{font-size:38px}.big .place .name{font-size:50px}.big .over .hand{font-size:46px}
  .big .place .disc{r:30px}.big .place .num{font-size:30px;transform:translateY(4px)}.big .frame .deg,.big .over .sea{display:none}}
@@ -232,7 +235,7 @@ footer small{display:block;line-height:1.5;padding:10px 16px;font-size:11px;opac
 
 
 </defs></svg>
-<nav aria-label="Разделы"><a href="#route"><span>Курс</span></a><a href="#coron"><span>Корон</span></a><a href="#elnido"><span>Эль-Нидо</span></a></nav>
+<nav aria-label="Разделы"><a href="#route"><span><b>Курс</b></span></a><a href="#coron"><span><b>Корон</b></span></a><a href="#elnido"><span><b>Эль-Нидо</b></span></a></nav>
 <header class="hero"><img src="assets/cover/hero.webp" width="1280" height="853" fetchpriority="high" alt="Закат над островом Huma у Корона"><div class="fog"></div><span class="mast"></span><canvas class="flag" aria-hidden="true"></canvas><div class="lantern" aria-hidden="true"><span class="halo"></span><img src="assets/cover/lantern.webp" width="254" height="640" alt=""><i class="glass"></i><i class="flame"></i></div><img class="rig" src="assets/cover/rig.webp" width="300" height="1350" alt="" aria-hidden="true"><img class="rig right" src="assets/cover/rig.webp" width="300" height="1350" alt="" aria-hidden="true"><div class="rail" aria-hidden="true"></div><div class="wrap">
 <p class="script">Mabuhay, капитан!</p><h1>Курс на Палаван</h1>
 <p class="lead">Две гавани, две недели: лагуны Корона, паром через пролив и неспешная жизнь в Эль-Нидо<br>4–17 января 2027</p>
@@ -313,6 +316,7 @@ const draw=now=>{const t=(now-t0)/1000;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.cle
  if(run&&!calm)requestAnimationFrame(draw)};
 size();draw(performance.now());
 addEventListener('resize',()=>{size();draw(performance.now())});
+if('IntersectionObserver'in window){const hero=cv.closest('.hero');new IntersectionObserver(es=>hero.classList.toggle('off',!es[0].isIntersecting)).observe(hero)}
 if('IntersectionObserver'in window&&!calm){new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;requestAnimationFrame(draw)}else run=v}).observe(cv)}
 })();
 (()=>{ // галеон идёт по курсу вслед за прокруткой
@@ -325,12 +329,12 @@ const draw=()=>{at+=(to-at)*(calm?1:.12);if(Math.abs(to-at)<.0005)at=to;
  boat.setAttribute('transform',`translate(${p.x.toFixed(1)} ${(p.y-4).toFixed(1)}) scale(${dir} 1)`);
  busy=at!==to;if(busy)requestAnimationFrame(draw)};
 const sec=map.closest('section');
-const aim=()=>{const r=map.getBoundingClientRect(),h=innerHeight,span=Math.max(r.height*.55,h*.35);
+let pad=0,queued=false;const measure=()=>{pad=(parseFloat(getComputedStyle(sec).scrollMarginTop)||0)+(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0)};measure();
+const aim=()=>{queued=false;const r=map.getBoundingClientRect(),h=innerHeight,span=Math.max(r.height*.55,h*.35);
  // по кнопке «Открыть карту» карта встаёт сюда; в этой точке галеон прошёл треть пути, дальше идёт с прокруткой
- const pad=(parseFloat(getComputedStyle(sec).scrollMarginTop)||0)+(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0);
  const anchor=r.top-sec.getBoundingClientRect().top+pad,start=anchor+.3*span,end=start-span;
  to=Math.min(1,Math.max(0,(start-r.top)/(start-end)));if(!busy){busy=true;requestAnimationFrame(draw)}};
-addEventListener('scroll',aim,{passive:true});addEventListener('resize',aim);aim();
+addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(aim)}},{passive:true});addEventListener('resize',()=>{measure();aim()});aim();
 if('IntersectionObserver'in window){new IntersectionObserver(es=>es.forEach(e=>sheet.classList.toggle('off',!e.isIntersecting))).observe(sheet)}
 })();
 </script><script>addEventListener('DOMContentLoaded',function(){try{var t=window.Telegram&&Telegram.WebApp;if(t){t.ready();t.expand();t.disableVerticalSwipes&&t.disableVerticalSwipes();if(t.BackButton){t.BackButton.show();t.BackButton.onClick(function(){location.href='../'})}}}catch(e){}});</script><script>
@@ -398,7 +402,7 @@ const mark=()=>{const y=innerHeight*.35,left=document.documentElement.scrollHeig
  secs.forEach((s,i)=>{if(!s)return;const r=s.getBoundingClientRect();if(r.top<=y){cur=i;
   const reach=Math.min(1,(y-r.top+left)/r.height);p=Math.min(1,Math.max(0,(y-r.top)/r.height/reach))}});
  links.forEach((a,i)=>{if(i===cur){a.setAttribute('aria-current','true');a.style.setProperty('--p',p.toFixed(4))}else{a.removeAttribute('aria-current');a.style.setProperty('--p',0)}})};
-addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+let queued=false;addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;mark()})}},{passive:true});addEventListener('resize',mark);mark();
 })();
 </script>
 <script>
