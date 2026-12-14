@@ -15,3 +15,6 @@ cover-*.png
 *.src.*
 # сюда кладутся картинки из Nano Banana перед обработкой; в git не идут
 _inbox/
+
+# демо-запись для README: локально
+journal-demo.gif
