@@ -338,7 +338,7 @@ const aim=()=>{queued=false;const r=map.getBoundingClientRect(),h=innerHeight,sp
 addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(aim)}},{passive:true});addEventListener('resize',()=>{measure();aim()});aim();
 if('IntersectionObserver'in window){new IntersectionObserver(es=>es.forEach(e=>sheet.classList.toggle('off',!e.isIntersecting))).observe(sheet)}
 })();
-</script><script>addEventListener('DOMContentLoaded',function(){try{var t=window.Telegram&&Telegram.WebApp;if(t){t.ready();t.expand();t.disableVerticalSwipes&&t.disableVerticalSwipes();var tc=function(f,v){try{t[f]&&t[f](v)}catch(e){}};tc('setHeaderColor','#120904');tc('setBackgroundColor','#140a04');tc('setBottomBarColor','#120904');if(t.BackButton){t.BackButton.show();t.BackButton.onClick(function(){location.href='../'})}}}catch(e){}});</script><script>
+</script><script>addEventListener('DOMContentLoaded',function(){try{var t=window.Telegram&&Telegram.WebApp;if(t){t.ready();t.expand();t.disableVerticalSwipes&&t.disableVerticalSwipes();var tc=function(f,v){try{t[f]&&t[f](v)}catch(e){}};tc('setHeaderColor','#30190c');tc('setBackgroundColor','#140a04');tc('setBottomBarColor','#120904');if(t.BackButton){t.BackButton.show();t.BackButton.onClick(function(){location.href='../'})}}}catch(e){}});</script><script>
 // неровный край листа: считается один раз, статичный clip-path
 (()=>{let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const edge=n=>{let v=2,a=[];for(let i=0;i<=n;i++){v=Math.min(5,Math.max(0,v+(rnd()-.5)*3.2));a.push(v.toFixed(1))}return a};
