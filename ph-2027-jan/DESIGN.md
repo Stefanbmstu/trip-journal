@@ -148,7 +148,7 @@ Radius: none on UI; rope 5px, round 50% (seals, pins)
 Breakpoints: 1500, 1180, 900 (one column, mini-charts on), 760, 560 (phone type, chart counter-scale), 480 (route chart counter-scale, caption stacks)
 North Star: "The Captain's Cabin by Lantern Light"
 Scenes:
-- Cover: full-bleed sunset hero.jpg over Huma island, drifting fog, ratlines and a mast on both edges, canvas Jolly Roger of shaded cloth waving on the left mast, brass lantern on a chain with flickering flame and halo, balustrade rail along the bottom; gold hand line «Mabuhay, капитан!», h1 «Курс на Палаван», lead, wax button «Открыть карту». Bright and saturated on purpose: the cover is the open deck, the rest of the page is the table.
+- Cover: full-bleed sunset hero.webp over Huma island, drifting fog, ratlines and a mast on both edges, canvas Jolly Roger of shaded cloth waving on the left mast, brass lantern on a chain with flickering flame and halo, balustrade rail along the bottom; gold hand line «Mabuhay, капитан!», h1 «Курс на Палаван», lead, wax button «Открыть карту». Bright and saturated on purpose: the cover is the open deck, the rest of the page is the table.
 - Table: walnut under 140 dimmed desk-paper sprites (d-*.webp: 1734 chart fragments, letters, ledger, Articles, Coron profile) at baked positions, under a dark wash; our lit parchment sheets on top (route chart, «Кодекс», 1734 print, barracuda 1801, harbour logs); drawn SVG props plus one photo prop (hourglass).
 - Charts: engraved rasters chart-{r,a,b,e}.webp from OSM coastline + SRTM, hand-coloured (turquoise sea wash deepening to the coast, blue water lines, ochre lowland turning olive on relief), SVG overlay with triple neatline, degree bars, rose, names, wax pins with leads, wax course and the hand-coloured 1734 galleon sailing with scroll; caption row under the plate with title, italic subtitle, scale bar.
 Rules:
@@ -180,7 +180,7 @@ Do:
 - Do keep the footer light: compass, two coins and one line of credits (CC BY-SA photo and OSM are required, the rest public domain).
 - Do keep the desk dense with almost no bare wood; old imagery public-domain, toned, credited, with sidecars.
 - Do stop ambient motion under prefers-reduced-motion and keep the Telegram WebApp hooks (ready, expand, BackButton to ../, openLink, haptics).
-Files: assets/cover (hero.jpg, lantern, flag, mast-top/shaft, rig, rail), assets/texture (paper, table, rope), assets/charts (chart-r/a/b/e, galleon), assets/prints (1734, 1801), assets/desk (d-*, p-hourglass, compass, spyglass, inkwell, dividers, coin, logbook, wax-seal), assets/fonts; each image has a .webp.json provenance sidecar beside it.
+Files: assets/cover (hero.webp, lantern, flag, mast-top/shaft, rig, rail), assets/texture (paper, table, rope), assets/charts (chart-r/a/b/e, galleon), assets/prints (1734, 1801), assets/desk (d-*, p-hourglass, compass, spyglass, inkwell, dividers, coin, logbook, wax-seal), assets/fonts; each image has a .webp.json provenance sidecar beside it.
 Nano Banana props: lantern, flag cloth, mast, rigging, rail, rope, seal and every desk object (compass, spyglass, inkwell, dividers, coins, logbook) are photos generated on chroma green and keyed out; the flame, halo and flag wave stay live. Paper stays the old fibre texture: a generated parchment tile read as an obvious repeat and was rejected.
 Map: index.html
 Map: DESIGN.md
