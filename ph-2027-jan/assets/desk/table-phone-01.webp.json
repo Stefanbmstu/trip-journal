@@ -1,0 +1,5 @@
+{
+  "prompt": "Not generated: the phone version of the table under the sheets, baked from the loose desk papers (d-*.webp) placed exactly as in the page's .desk collage without the wide-screen-only .w sheets.",
+  "processing": "ImageMagick: each sheet scaled and rotated about its centre (+distort SRT) in DOM order, flattened, centre band 900 CSS px wide at 1x, strip 2 of 10 (rows 1070-2140), WebP q70 with alpha. Shown only at widths up to 900px.",
+  "createdAt": "2026-12-14T09:00:00.000Z"
+}

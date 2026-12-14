@@ -1,4 +1,6 @@
 {
   "prompt": "Crop of Busuanga, Coron and the Calamianes. Source: P. Pedro Murillo Velarde, Carta hydrographica y chorographica de las Yslas Filipinas, 1734 (BnF via Wikimedia Commons), public domain; toned.",
-  "createdAt": "2026-12-13T13:12:02.334Z"
+  "createdAt": "2026-12-13T13:12:02.334Z",
+  "processing": "The page's former CSS filter sepia(.55) saturate(1.2) brightness(.9) is baked in (3x4 colour matrix fitted to Chrome's own rendering, max difference 1/255); the page no longer filters it. Re-encoded at q88.",
+  "updatedAt": "2026-12-14T09:00:00.000Z"
 }
