@@ -731,7 +731,7 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 
   // Telegram mini app: back button to the journal
   document.addEventListener('DOMContentLoaded',function(){
-    try{var t=window.Telegram&&Telegram.WebApp;if(t){t.ready();t.expand();if(t.BackButton){t.BackButton.show();t.BackButton.onClick(function(){location.href='../'})}
+    try{var t=window.Telegram&&Telegram.WebApp;if(t){t.ready();t.expand();t.disableVerticalSwipes&&t.disableVerticalSwipes();var tc=function(f,v){try{t[f]&&t[f](v)}catch(e){}};tc('setHeaderColor','#0038a8');tc('setBackgroundColor','#0038a8');tc('setBottomBarColor','#061e5c');if(t.BackButton){t.BackButton.show();t.BackButton.onClick(function(){location.href='../'})}
       if(t.initData&&t.openTelegramLink)document.querySelectorAll('a.film').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();t.openTelegramLink(a.href)})})}}catch(e){}
   });
 })();

@@ -217,13 +217,18 @@ h1 span{font-weight:400;color:var(--muted)}
       if(tg.BackButton)tg.BackButton.hide();
       if(tg.enableVerticalSwipes)tg.enableVerticalSwipes();}catch(e){}
     var sp=tg.initDataUnsafe&&tg.initDataUnsafe.start_param;
-    if(sp&&/^[a-z0-9-]+$/.test(sp)){location.replace(sp+'/');return;}
+    var known=window.JOURNAL?JOURNAL.trips.some(function(x){return x.id===sp}):true,seen=false;
+    try{seen=sessionStorage.getItem('journal-start')===sp;sessionStorage.setItem('journal-start',sp||'')}catch(e){}
+    if(sp&&/^[a-z0-9-]+$/.test(sp)&&known&&!seen){location.replace(sp+'/');return;}
     if(tg.platform&&tg.platform!=='unknown')try{
       var root=document.documentElement,tp=tg.themeParams||{};
       if(tg.colorScheme)root.dataset.theme=tg.colorScheme;
       if(tp.bg_color&&/^#[0-9a-f]{6}$/i.test(tp.bg_color))root.style.setProperty('--bg',tp.bg_color);
       if(tp.text_color&&/^#[0-9a-f]{6}$/i.test(tp.text_color))root.style.setProperty('--ink',tp.text_color);
+      /* поездки красят рамку Telegram под себя; на главной возвращаем цвета темы */
       if(tg.setHeaderColor)tg.setHeaderColor('bg_color');
+      try{tg.setBackgroundColor&&tg.setBackgroundColor('bg_color')}catch(e){}
+      try{tg.setBottomBarColor&&tg.setBottomBarColor('bottom_bar_bg_color')}catch(e){}
       var si=(tg.safeAreaInset&&tg.safeAreaInset.top||0)+(tg.contentSafeAreaInset&&tg.contentSafeAreaInset.top||0);
       if(si)root.style.setProperty('--tg-top',si+'px');
     }catch(e){}
