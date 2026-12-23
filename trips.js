@@ -55,7 +55,7 @@
   var trips=[
     {id:'ph-2027-jan',title:'Корон — Эль-Нидо',period:'Январь 2027',date:'2027-01',length:'14 дней',country:'ph',
      desc:'Две гавани: лагуны, паром через пролив и неспешная жизнь в Эль-Нидо.',
-     en:{title:'Coron — El Nido',period:'January 2027',length:'14 days',desc:'Two harbours: lagoons, a ferry across the strait and unhurried life in El Nido.'},
+     en:{title:'Coron to El Nido',period:'January 2027',length:'14 days',desc:'Two harbours: lagoons, a ferry across the strait and slow days in El Nido.'},
      status:'plan',
      places:['coron','elnido'],route:true,hue:'var(--c-jan)'},
     {id:'ph-2026-spring',title:'Филиппины. Весна 2026',period:'23 апреля — 20 мая 2026',date:'2026-04',length:'28 дней',country:'ph',
