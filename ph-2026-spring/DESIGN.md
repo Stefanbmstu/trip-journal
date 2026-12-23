@@ -146,6 +146,7 @@ Do:
 - Do give every pass the livery header: flag block plus the 50/50 blue/red 3px rule.
 - Do set codes in Fira Sans Extra Condensed 800 and labels in its 600 at 12px/0.1em uppercase in Ink Label.
 - (+3 more)
+Language switch: two split-flap tiles of a departures board (RU, EN) in blue-night housing, the lit tile in ticket paper; top right of the hero, and the same board again in the footer beside All trips and Share. Codes, labels and city names flip letter by letter, reading text fades in; each line keeps its width while it flips.
 Map: index.html
 Map: DESIGN.md
 Full: .impeccable/design-full.md (read a section when you need its detail)

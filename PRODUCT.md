@@ -24,7 +24,7 @@ Every trip page has its own unique visual style and vibe, tied to that trip, whi
 
 ## Capabilities and Constraints
 
-- Russian-language copy.
+- Russian copy with an English translation of the same facts; the reader switches in place, and the first visit follows the language of the phone or Telegram.
 - Each trip page must work standalone, fast on a phone, with no external map embed required.
 - Trips are journals of what happened (past tense), not plans.
 - Home page assigns each trip an accent colour (set in the home page's trip list).

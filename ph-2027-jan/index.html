@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><script src="https://telegram.org/js/telegram-web-app.js" defer></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../lang.js"></script>
 <title>Пиратская вылазка: Корон — Эль-Нидо</title>
 <meta name="theme-color" content="#120904">
 <link rel="preload" as="image" href="assets/cover/hero.webp" fetchpriority="high"><link rel="preload" as="image" href="assets/cover/rail.webp"><link rel="preload" as="image" href="assets/cover/flag.webp"><link rel="preload" as="font" type="font/woff2" href="assets/fonts/marck-400-latin.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/fonts/marck-400-cyrillic.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/fonts/oldstandard-700-cyrillic.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/fonts/ptserif-400-cyrillic.woff2" crossorigin>
@@ -35,6 +36,19 @@ nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:center
 nav:before{content:"";position:absolute;inset:4px 0 7px;border-block:1px solid #e0ad5299;box-shadow:0 1px 0 #0009,inset 0 1px 0 #0009;-webkit-mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);pointer-events:none}
 nav:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:13px;background:url(assets/texture/rope.webp) 0 50%/auto 100% repeat-x;filter:drop-shadow(0 3px 3px #0009)}
 nav a{position:relative;display:inline-flex;align-items:center;text-decoration:none;padding:4px 0;color:#f0d08a}nav a span{position:relative;display:inline-block;white-space:nowrap}nav a b{display:block;font:inherit;background:linear-gradient(#fff6d6,#f6d688 40%,#d3a048 58%,#fae4a8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 1.5px #000c);transition:filter .3s}nav a+a:before{content:"";width:6px;height:6px;margin:0 clamp(14px,4vw,40px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbe2a0,#b9862e 55%,#3e270a);box-shadow:0 1px 1px #000c}nav a span:after{content:"";position:absolute;left:0;bottom:-4px;width:calc(100% - .16em);height:2px;border-radius:1px;background:linear-gradient(90deg,#b9852f,#f8dc94,#b9852f);transform:scaleX(var(--p,0));transform-origin:0 50%;transition:transform .12s linear}nav a[aria-current] b{filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 1.5px #000c) drop-shadow(0 0 7px #ffc85a88)}nav a:hover b{filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 7px #ffc85a88)}nav a:focus-visible{outline-color:var(--gold)}
+
+/* ——— песо в планке: на одной стороне отчеканено RU, на другой EN; грани, ребро из трёх слоёв и блик на повороте ——— */
+.coin{position:absolute;z-index:1;right:max(5px,env(safe-area-inset-right));top:0;width:50px;height:50px;padding:0;border:0;background:none;cursor:pointer;perspective:260px;filter:drop-shadow(0 2px 2px #000c);-webkit-tap-highlight-color:transparent}
+.coin:focus-visible{outline-color:var(--gold);outline-offset:-2px;border-radius:50%}
+.coin:hover{filter:drop-shadow(0 3px 3px #000c) brightness(1.1)}
+.coin>span{position:absolute;left:4px;top:3px;width:42px;height:42px;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.45,.05,.2,1)}
+html[data-lang=en] .coin>span{transform:rotateY(180deg)}
+.coin i,.coin u{position:absolute;inset:0;overflow:hidden;background:url(assets/desk/peso-ru.webp) center/100%;-webkit-mask:url(assets/desk/peso-ru.webp) center/100%;mask:url(assets/desk/peso-ru.webp) center/100%}
+.coin i{transform:translateZ(1.6px);backface-visibility:hidden}
+.coin i.en{background-image:url(assets/desk/peso-en.webp);-webkit-mask-image:url(assets/desk/peso-en.webp);mask-image:url(assets/desk/peso-en.webp);transform:rotateY(180deg) translateZ(1.6px)}
+.coin u{background:#6f675c;transform:translateZ(-1px)}.coin u+u{background:#8d8478;transform:none}.coin u+u+u{background:#6f675c;transform:translateZ(1px)}
+.coin i:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#fff0 42%,#fffbe8cc 50%,#fff0 58%) 0 0/320% 100% no-repeat;transition:background-position .95s cubic-bezier(.45,.05,.2,1)}
+html[data-lang=en] .coin i:after{background-position:100% 0}
 
 /* ——— обложка: закат над Короном, мачты, флаг и фонарь ——— */
 .hero{min-height:100svh;display:grid;align-items:end;position:relative;overflow:hidden;isolation:isolate;color:var(--cream);background:#2c3a3a url(data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADwBACdASoYABAAPpE4l0eloyIhMAgAsBIJZACdMoMjkn/UoHwAQT6AorICHsqYOAAA/gWereJ9Y0aI9RbB2jezRVGyLhvL9y725zkAcZOab0oU1Uu7ko5m/+DLeClPbvJr28m/9WMKOEWJAcJK7V21BLPKKgkDDX508ajRYgini0yXg/WTihcVaPbUNldjqWVTdOLvbh4hFxfi+SuEZv1TOAAAAA==) center/cover}
@@ -211,6 +225,8 @@ footer{position:relative;isolation:isolate;padding:0;text-align:center;color:#cb
 @media(max-width:360px){.acts{gap:10px;padding-inline:8px}.act{gap:7px;font-size:12px;letter-spacing:.08em}.act svg{width:14px;height:14px}}
 footer small{display:block;line-height:1.5;padding:10px 16px;font-size:11px;opacity:.75;background:#120904}
 
+@media(max-width:430px){nav{padding-left:8px;padding-right:56px}}
+@media(max-width:380px){nav{font-size:13.5px;letter-spacing:.09em}nav a+a:before{margin:0 9px}}
 @media(min-width:901px){nav{font-size:16px;letter-spacing:.18em}}
 @media(max-width:1180px){.o-spy,.o-ink,.o-cmp{display:none}}
 @media(max-width:760px){.p-hour{display:none}}
@@ -244,7 +260,7 @@ footer small{display:block;line-height:1.5;padding:10px 16px;font-size:11px;opac
 
 
 </defs></svg>
-<nav aria-label="Разделы"><a href="#route"><span><b>Курс</b></span></a><a href="#coron"><span><b>Корон</b></span></a><a href="#elnido"><span><b>Эль-Нидо</b></span></a></nav>
+<nav aria-label="Разделы"><a href="#route"><span><b>Курс</b></span></a><a href="#coron"><span><b>Корон</b></span></a><a href="#elnido"><span><b>Эль-Нидо</b></span></a><button type="button" class="coin" data-lang-switch><span aria-hidden="true"><u></u><u></u><u></u><i></i><i class="en"></i></span></button></nav>
 <header class="hero"><img src="assets/cover/hero.webp" width="1280" height="853" fetchpriority="high" alt="Закат над островом Huma у Корона"><div class="fog"></div><span class="mast"></span><canvas class="flag" aria-hidden="true"></canvas><div class="lantern" aria-hidden="true"><span class="halo"></span><img src="assets/cover/lantern.webp" width="254" height="640" alt=""><i class="glass"></i><i class="flame"></i></div><img class="rig" src="assets/cover/rig.webp" width="300" height="1350" alt="" aria-hidden="true"><img class="rig right" src="assets/cover/rig.webp" width="300" height="1350" alt="" aria-hidden="true"><div class="rail" aria-hidden="true"></div><div class="wrap">
 <p class="script">Mabuhay, капитан!</p><h1>Курс на Палаван</h1>
 <p class="lead">Две гавани, две недели: лагуны Корона, паром через пролив и неспешная жизнь в Эль-Нидо<br>4–17 января 2027</p>
@@ -347,7 +363,7 @@ const aim=()=>{queued=false;const r=map.getBoundingClientRect(),h=innerHeight,sp
 addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(aim)}},{passive:true});addEventListener('resize',()=>{measure();aim()});aim();
 if('IntersectionObserver'in window){new IntersectionObserver(es=>es.forEach(e=>sheet.classList.toggle('off',!e.isIntersecting))).observe(sheet)}
 })();
-</script><script>/* «Поделиться»: в Telegram выбор чата со ссылкой на поездку через бота, вне его системное меню или буфер обмена */document.querySelectorAll('[data-share]').forEach(function(b){var lab=b.querySelector('b'),txt=lab.textContent,tm;function say(m){lab.textContent=m;clearTimeout(tm);tm=setTimeout(function(){lab.textContent=txt},2200)}b.addEventListener('click',function(){var t=window.Telegram&&Telegram.WebApp,title=b.dataset.title,tme='https://t.me/piratetrip_bot?startapp='+b.dataset.share,web=location.href.split('#')[0];if(t&&t.initData&&t.openTelegramLink){t.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(tme)+'&text='+encodeURIComponent(title));return}if(navigator.share){navigator.share({title:title,url:web}).catch(function(){});return}if(navigator.clipboard)navigator.clipboard.writeText(web).then(function(){say('Ссылка скопирована')},function(){prompt('Ссылка на поездку',web)});else prompt('Ссылка на поездку',web)})});</script><script>addEventListener('DOMContentLoaded',function(){try{var t=window.Telegram&&Telegram.WebApp;if(t){t.ready();t.expand();t.disableVerticalSwipes&&t.disableVerticalSwipes();var tc=function(f,v){try{t[f]&&t[f](v)}catch(e){}};tc('setHeaderColor','#30190c');tc('setBackgroundColor','#140a04');tc('setBottomBarColor','#120904');if(t.BackButton){t.BackButton.show();t.BackButton.onClick(function(){location.href='../'})}}}catch(e){}});</script><script>
+</script><script>/* «Поделиться»: в Telegram выбор чата со ссылкой на поездку через бота, вне его системное меню или буфер обмена */document.querySelectorAll('[data-share]').forEach(function(b){var lab=b.querySelector('b'),tm,T=window.LANG?LANG.t:function(s){return s};function say(m){lab.firstChild.nodeValue=T(m);clearTimeout(tm);tm=setTimeout(function(){lab.firstChild.nodeValue=T('Поделиться')},2200)}b.addEventListener('click',function(){var t=window.Telegram&&Telegram.WebApp,title=b.dataset.title,tme='https://t.me/piratetrip_bot?startapp='+b.dataset.share,web=window.LANG?LANG.link():location.href.split('#')[0];if(t&&t.initData&&t.openTelegramLink){t.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(tme)+'&text='+encodeURIComponent(title));return}if(navigator.share){navigator.share({title:title,url:web}).catch(function(){});return}if(navigator.clipboard)navigator.clipboard.writeText(web).then(function(){say('Ссылка скопирована')},function(){prompt(T('Ссылка на поездку'),web)});else prompt(T('Ссылка на поездку'),web)})});</script><script>addEventListener('DOMContentLoaded',function(){try{var t=window.Telegram&&Telegram.WebApp;if(t){t.ready();t.expand();t.disableVerticalSwipes&&t.disableVerticalSwipes();var tc=function(f,v){try{t[f]&&t[f](v)}catch(e){}};tc('setHeaderColor','#30190c');tc('setBackgroundColor','#140a04');tc('setBottomBarColor','#120904');if(t.BackButton){t.BackButton.show();t.BackButton.onClick(function(){location.href='../'})}}}catch(e){}});</script><script>
 // неровный край листа: считается один раз, статичный clip-path
 (()=>{let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const edge=n=>{let v=2,a=[];for(let i=0;i<=n;i++){v=Math.min(5,Math.max(0,v+(rnd()-.5)*3.2));a.push(v.toFixed(1))}return a};
@@ -365,7 +381,7 @@ el.style.setProperty('--cx',c[i][0]+'%');el.style.setProperty('--cy',c[i][1]+'%'
 (()=>{ // метки: номер в тексте подсвечивает место на картах, нажатие на метку предлагает Google Maps или Organic Maps
 const tg=()=>{const t=window.Telegram&&Telegram.WebApp;return t&&t.initData?t:null};
 const buzz=()=>{try{const t=tg();t&&t.HapticFeedback&&t.HapticFeedback.selectionChanged()}catch(e){}};
-let timer,lit=[],held=false;
+const T=window.LANG?LANG.t:s=>s;let timer,lit=[],held=false;
 const light=key=>{clearTimeout(timer);lit.forEach(p=>p.classList.remove('lit'));
  lit=[...document.querySelectorAll(`.place[data-pin="${key}"]`)];lit.forEach(p=>{p.getBoundingClientRect();p.classList.add('lit')});
  if(!held)timer=setTimeout(()=>lit.forEach(p=>p.classList.remove('lit')),2400)};
@@ -384,9 +400,9 @@ const close=back=>{if(!pop)return;pop.remove();pop=null;held=false;lit.forEach(p
 const open=a=>{close();opener=a;y0=scrollY;
  const href=a.getAttribute('href'),[la,lo]=href.split('query=')[1].split(',').map(Number),key=a.dataset.pin;held=true;light(key);
  const label=document.querySelector(`.place[data-pin="${key}"] .name`),nm=label?label.textContent.trim():'';
- pop=document.createElement('div');pop.className='pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label',nm||'Место на карте');
- const t=document.createElement('p');t.className='t';t.textContent=nm||'Место на карте';pop.append(t);
- [['Google Maps',href],['Organic Maps',`https://omaps.app/${ge0(la,lo)}/${encodeURIComponent(nm||'Метка')}`]].forEach(([n,u])=>{
+ pop=document.createElement('div');pop.className='pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label',nm||T('Место на карте'));
+ const t=document.createElement('p');t.className='t';t.textContent=nm||T('Место на карте');pop.append(t);
+ [['Google Maps',href],['Organic Maps',`https://omaps.app/${ge0(la,lo)}/${encodeURIComponent(nm||T('Метка'))}`]].forEach(([n,u])=>{
   const l=document.createElement('a');l.href=u;l.target='_blank';l.rel='noopener';l.textContent=n;pop.append(l)});
  document.body.append(pop);
  const r=a.querySelector('.disc').getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
@@ -401,7 +417,7 @@ document.addEventListener('click',e=>{
  if(a){e.preventDefault();buzz();open(a);return}
  if(pop&&!e.target.closest('.pop'))close()});
 addEventListener('keydown',e=>{if(e.key==='Escape')close(true)});
-addEventListener('scroll',()=>{if(pop&&Math.abs(scrollY-y0)>48)close()},{passive:true});addEventListener('resize',()=>close());
+addEventListener('scroll',()=>{if(pop&&Math.abs(scrollY-y0)>48)close()},{passive:true});addEventListener('resize',()=>close());addEventListener('langchange',()=>close());
 })();
 </script>
 <script>
@@ -420,6 +436,188 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
  const pad=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0,goal=t.getBoundingClientRect().top+scrollY-pad,d=goal-scrollY,h=innerHeight;
  if(!calm&&Math.abs(d)>h*1.2)scrollTo({top:goal-Math.sign(d)*h*.6,behavior:'instant'});
  t.scrollIntoView({behavior:calm?'instant':'smooth'});history.replaceState(null,'',a.hash)});
+})();
+</script>
+<script>
+(()=>{ // язык: словарь и смена текста жаром
+if(!window.LANG)return;
+const EN={
+"Пиратская вылазка: Корон — Эль-Нидо":"A pirate outing: Coron — El Nido",
+"Разделы":"Sections",
+"Курс":"Course",
+"Корон":"Coron",
+"Эль-Нидо":"El Nido",
+"Закат над островом Huma у Корона":"Sunset over Huma Island near Coron",
+"Mabuhay, капитан!":"Mabuhay, captain!",
+"Курс на Палаван":"Set course for Palawan",
+"Две гавани, две недели: лагуны Корона, паром через пролив и неспешная жизнь в Эль-Нидо":"Two harbours, two weeks: the lagoons of Coron, a ferry across the strait and unhurried life in El Nido",
+"4–17 января 2027":"4–17 January 2027",
+"Открыть карту":"Open the chart",
+"Карта похода":"Chart of the voyage",
+"две гавани и паром между ними":"two harbours and a ferry between them",
+"Карта похода от Корона до Эль-Нидо морем":"Chart of the voyage from Coron to El Nido by sea",
+"Б у с у а н г а":"B u s u a n g a",
+"К у л и о н":"C u l i o n",
+"Линапакан":"Linapacan",
+"П а л а в а н":"P a l a w a n",
+"Южно-Китайское море":"South China Sea",
+"море Сулу":"Sulu Sea",
+"паромом, 10 января":"by ferry, 10 January",
+"Высадка, 4 января":"Landing, 4 January",
+"от Корона до Эль-Нидо морем":"from Coron to El Nido by sea",
+"морских миль":"nautical miles",
+"Кодекс":"The Code",
+"Не раньше солнца":"Not before the sun",
+"Никаких подъёмов в 4 утра. Перед оплатой тура спросить время сбора.":"No getting up at 4 a.m. Before paying for a tour, ask the meeting time.",
+"Ветер главный":"The wind is in charge",
+"Тур могут отменить, поэтому на каждом острове есть запасной день.":"A tour may be called off, so each island has a spare day.",
+"Бусуанга, Корон и Каламианы на карте Педро Мурильо Веларде 1734 года, рядом галеон":"Busuanga, Coron and the Calamianes on Pedro Murillo Velarde’s map of 1734, with a galleon alongside",
+"Те же воды на карте Мурильо Веларде, 1734: Busvagan, Coron, Calamianes":"The same waters on Murillo Velarde’s map, 1734: Busvagan, Coron, Calamianes",
+"Гавань первая: Корон":"First harbour: Coron",
+"среди скал и лагун":"among cliffs and lagoons",
+"Карта Бусуанги и южных островов":"Chart of Busuanga and the southern islands",
+"аэропорт":"airport",
+"город Корон":"Coron town",
+"водопад":"waterfall",
+"Остров Бусуанга":"Busuanga Island",
+"и южные острова":"and the southern islands",
+"Карта озёр и лагун острова Корон":"Chart of the lakes and lagoons of Coron Island",
+"К о р о н":"C o r o n",
+"гора Тапиас":"Mount Tapyas",
+"причал":"pier",
+"корабль":"shipwreck",
+"Остров Корон":"Coron Island",
+"озёра и лагуны":"lakes and lagoons",
+"морская миля":"nautical mile",
+"Нажмите на метку, чтобы открыть место в Google Maps или Organic Maps.":"Tap a pin to open the place in Google Maps or Organic Maps.",
+"Гравюра барракуды из «Системы ихтиологии» Блоха, 1801":"Engraving of a barracuda from Bloch’s Systema Ichthyologiae, 1801",
+"барракуда, как её гравировали в 1801 году":"the barracuda, as engraved in 1801",
+"пн":"Mon",
+"вт":"Tue",
+"ср":"Wed",
+"чт":"Thu",
+"пт":"Fri",
+"сб":"Sat",
+"вс":"Sun",
+"вс–пн":"Sun–Mon",
+"сб–вс":"Sat–Sun",
+"Высадка и гора Тапиас":"Landing and Mount Tapyas",
+"Прилёт в Корон и заселение. На закате около 720 ступеней":"Arrival in Coron and check-in. At sunset, about 720 steps",
+"и вид на всю бухту.":"and a view of the whole bay.",
+"сразу на причале":"straight at the pier",
+"выбрать тур на завтра":"pick a tour for tomorrow",
+"старый месяц":"old moon",
+"новолуние":"new moon",
+"молодой месяц":"young moon",
+"первая четверть":"first quarter",
+"растущая луна":"waxing moon",
+"Большая охота: Super Ultimate":"The big hunt: Super Ultimate",
+"Озеро Kayangan":"Kayangan Lake",
+"озеро Barracuda":"Barracuda Lake",
+"затонувший корабль":"a shipwreck",
+"кораллы, Siete Pecados":"corals, Siete Pecados",
+"и пляж.":"and a beach.",
+"сверить список остановок":"check the list of stops",
+"Фрагмент карты: остановки тура Super Ultimate у острова Корон":"Chart detail: stops of the Super Ultimate tour off Coron Island",
+"Водопад и горячие источники":"A waterfall and hot springs",
+"На скутере к водопаду Concepcion":"By scooter to Concepcion Falls",
+"(около 40 км), вечером морские горячие источники Maquinit":"(about 40 km), in the evening the saltwater hot springs of Maquinit",
+"Фрагмент карты: от Корона к водопаду и источникам Maquinit":"Chart detail: from Coron to the waterfall and Maquinit springs",
+"Белые пески: тур C":"White sands: Tour C",
+"коса Bulog Dos":"the Bulog Dos sandbar",
+"и Banana Island":"and Banana Island",
+"Идти около 90 минут, может качать.":"About 90 minutes under way, may be choppy.",
+"Фрагмент карты: острова тура C к югу от Корона":"Chart detail: Tour C islands south of Coron",
+"Островок по соседству":"The islet next door",
+"островок рядом с городом, мелко, есть где поплескаться. Если тур отменили из-за ветра, он переезжает сюда.":"an islet close to town, shallow, a good place to splash about. If a tour was called off for wind, it moves here.",
+"договориться на причале":"arrange a boat at the pier",
+"о лодке":"",
+"Дальний остров":"A far island",
+"пляж, пещеры, купание у лодки. Около 2 часов на машине и 45 минут на лодке в одну сторону.":"a beach, caves, swimming off the boat. About 2 hours by car and 45 minutes by boat each way.",
+"выезд около 6:30–7:00, уточнить при покупке":"departure around 6:30–7:00, confirm when booking",
+"Поднять паруса":"Hoist the sails",
+"Паром Phimal в 08:20, в Эль-Нидо около 12:00.":"Phimal ferry at 08:20, in El Nido around 12:00.",
+"быть в порту за час, время сверить при покупке":"be at the port an hour early, confirm the time when booking",
+"Гавань вторая: Эль-Нидо":"Second harbour: El Nido",
+"знакомые воды, новые берега":"familiar waters, new shores",
+"Карта Эль-Нидо и залива Бакуит":"Chart of El Nido and Bacuit Bay",
+"залив Бакуит":"Bacuit Bay",
+"порт":"port",
+"тур A":"Tour A",
+"тур B":"Tour B",
+"тур D":"Tour D",
+"Берега":"The shores",
+"и залив Бакуит":"and Bacuit Bay",
+"морские мили":"nautical miles",
+"Бросить якорь":"Drop anchor",
+"Заселиться в Corong-Corong":"Check in at Corong-Corong",
+"закат на Las Cabañas":"sunset at Las Cabañas",
+"проверить интернет":"test the internet",
+"Тур A: лагуны":"Tour A: lagoons",
+"Большая лагуна":"Big Lagoon",
+"и соседние, при желании на каяке.":"and its neighbours, by kayak if we feel like it.",
+"Тайный берег: Duli":"Secret shore: Duli",
+"Тихий пляж":"A quiet beach",
+"севернее Nacpan":"north of Nacpan",
+"дорога местами гравийная. Ноутбук с собой.":"the road is gravel in places. Laptop comes along.",
+"всё нужное скачать заранее: связи может не быть":"download everything beforehand: there may be no signal",
+"Волны тут для сёрферов, далеко не заходить.":"The waves here are for surfers, don’t go far out.",
+"Тур B: пещеры и косы":"Tour B: caves and sandbars",
+"Змеиный остров":"Snake Island",
+"и соседи.":"and its neighbours.",
+"Тур D: тихие лагуны":"Tour D: quiet lagoons",
+"Лагуна Cadlao":"Cadlao Lagoon",
+"Paradise Beach и соседние пляжи, совсем рядом с городом.":"Paradise Beach and the beaches next to it, very close to town.",
+"Вольное плавание":"Free sailing",
+"Запас на погоду, пляжи, поездки, неспешная подготовка к собеседованиям.":"Spare days for weather, beaches, rides, unhurried preparation for job interviews.",
+"Снова на вахту":"Back on watch",
+"Работа из Эль-Нидо. Дата возвращения открыта.":"Working from El Nido. Return date open.",
+"Север Палавана на карте Педро Мурильо Веларде 1734 года: Taytay с крепостью, Malampaya, Linapacan, Dumaran":"Northern Palawan on Pedro Murillo Velarde’s map of 1734: Taytay with its fort, Malampaya, Linapacan, Dumaran",
+"Север Палавана у Веларде, 1734: Taytay, Malampaya, Linapacan. Эль-Нидо на карте ещё нет":"Northern Palawan by Velarde, 1734: Taytay, Malampaya, Linapacan. El Nido is not on the map yet",
+"Все поездки":"All trips",
+"Поделиться":"Share",
+"Ссылка скопирована":"Link copied",
+"Ссылка на поездку":"Link to the trip",
+"Место на карте":"Place on the chart",
+"Метка":"Pin",
+"Фото:":"Photo:",
+"· берега ©":"· coastlines ©",
+"· рельеф SRTM · гравюры 1734 и 1801 из общественного достояния":"· SRTM relief · 1734 and 1801 engravings in the public domain"
+};
+// слова видимого текста на время анимации в своих коробочках: ширина строк не меняется, потом исходный узел возвращается на место
+let undo=()=>{};
+const split=()=>{const back=[],words=[],plain=[];
+ LANG.seen().filter(el=>!el.closest('.coin')&&el.tagName!=='TITLE').forEach(el=>{
+  // подписи карт (SVG) и золотые надписи с заливкой по фону на слова не делятся: они просто гаснут и проявляются
+  if(el.namespaceURI!=='http://www.w3.org/1999/xhtml'||getComputedStyle(el).webkitTextFillColor==='rgba(0, 0, 0, 0)'){plain.push(el);return}
+  [...el.childNodes].filter(n=>n.nodeType===3&&n.nodeValue.trim()).forEach(n=>{
+   const box=document.createElement('span');
+   n.nodeValue.split(/(\s+)/).forEach((w,k)=>{
+    if(!w)return;if(!w.trim()){box.append(w);return}
+    // после дефиса и тире строка может переноситься; знак сразу после метки остаётся в строке, иначе он перескочит на новую
+    w.split(/([^-–—]*[-–—])/).filter(Boolean).forEach((c,m)=>{const b=document.createElement('span');
+     b.style.cssText=!k&&!m&&/^[,.;:)]/.test(c)?'':'display:inline-block;white-space:nowrap';b.textContent=c;box.append(b);words.push(b)})});
+   n.replaceWith(box);back.push(()=>box.isConnected&&box.replaceWith(n))})});
+ undo=()=>{back.forEach(f=>f());undo=()=>{}};
+ return {words,plain}};
+// жар: слова тлеют и гаснут вразнобой, новые остывают из углей до чернил; фонарь на обложке вспыхивает вместе с ними
+const COAL={color:'#d1430a',textShadow:'0 0 2px #ff8a2b,0 0 8px #ff6a00b3'},SPARK={color:'#ffb84d',textShadow:'0 0 3px #ff9a3a,0 0 10px #ff6a00'};
+const burn=()=>{const {words,plain}=split(),h=document.querySelector('.halo');
+ h&&h.animate([{transform:'none',filter:'none'},{transform:'scale(1.5)',filter:'brightness(2.2)',offset:.3},{transform:'none',filter:'none'}],{duration:1100,easing:'ease-out'});
+ return [...plain.map(el=>el.animate([{opacity:0,offset:1}],{duration:380,fill:'forwards'})),
+  ...words.map(w=>w.animate([{},{...COAL,opacity:1,offset:.5},{...SPARK,opacity:0}],{duration:270,delay:Math.random()*150,fill:'forwards'}))]};
+const cool=()=>{const {words,plain}=split();
+ plain.forEach(el=>el.animate([{opacity:0}],{duration:600,easing:'ease-out'}));
+ words.forEach(w=>w.animate([{...SPARK,opacity:0},{...COAL,opacity:1,offset:.25},{}],{duration:850,delay:Math.random()*330,fill:'backwards',easing:'ease-out'}))};
+let busy=null,tidy;
+LANG.init({dict:EN,pinned:'nav,.pop,.desk',
+ rules:[[/^закат (\d\d:\d\d)$/,'sunset $1'],[/^метка (\d+) на карте$/,'pin $1 on the chart'],[/^(\d+): (.+)$/,(m,n,x)=>n+': '+(EN[x]||x)]],
+ change:()=>dispatchEvent(new Event('langchange')),
+ play:swap=>{
+  if(busy)busy();clearTimeout(tidy);undo();
+  const old=burn();let tm;
+  const go=()=>{clearTimeout(tm);busy=null;undo();old.forEach(a=>a.cancel());swap();cool();tidy=setTimeout(()=>undo(),1260)};
+  busy=go;tm=setTimeout(go,420)}});
 })();
 </script>
 <script>

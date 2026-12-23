@@ -182,6 +182,7 @@ Do:
 - Do stop ambient motion under prefers-reduced-motion and keep the Telegram WebApp hooks (ready, expand, BackButton to ../, openLink, haptics).
 Files: assets/cover (hero.webp, lantern, flag, mast-top/shaft, rig, rail), assets/texture (paper, table, rope), assets/charts (chart-r/a/b/e, galleon), assets/prints (1734, 1801), assets/desk (d-*, p-hourglass, compass, spyglass, inkwell, dividers, coin, logbook, wax-seal), assets/fonts; each image has a .webp.json provenance sidecar beside it.
 Nano Banana props: lantern, flag cloth, mast, rigging, rail, rope, seal and every desk object (compass, spyglass, inkwell, dividers, coins, logbook) are photos generated on chroma green and keyed out; the flame, halo and flag wave stay live. Paper stays the old fibre texture: a generated parchment tile read as an obvious repeat and was rejected.
+Language switch: a silver peso at the right end of the nav bar, RU struck on one face and EN on the other (desk/peso-ru.webp, peso-en.webp, Nano Banana). Plain silver, never gilded or lettered in CSS. It turns over with a visible edge and a glint, the lantern flares, and the words on screen smoulder out one by one like embers while the new ones cool from ember to ink; line widths never move, chart labels only fade.
 Map: index.html
 Map: DESIGN.md
 Full: .impeccable/design-full.md (read a section when you need its detail)

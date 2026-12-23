@@ -10,11 +10,13 @@
 <link rel="preload" href="fonts/unbounded-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/fira-sans-extra-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
+<script src="../lang.js"></script>
 <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
 <style>
 /* Fonts: Fontsource 5.3.1 (OFL-1.1), latin + cyrillic only; licences in fonts/ */
 @font-face{font-family:"Unbounded";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/unbounded-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Unbounded";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/unbounded-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Unbounded";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/unbounded-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Unbounded";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/unbounded-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Fira Sans Extra Condensed";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/fira-sans-extra-condensed-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Fira Sans Extra Condensed";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/fira-sans-extra-condensed-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -71,6 +73,25 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 .film:hover .film-i{transform:scale(1.06)}
 .film-end{margin-top:16px;background:var(--blue);box-shadow:none}
 .film-end small{color:#dfe6ff}
+
+/* language switch: two split-flap tiles of a departures board, the lit one is the language on screen */
+.flaps{display:inline-flex;gap:3px;padding:4px;border:0;border-radius:8px;background:var(--blue-night);color:#b9c6ef;cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative}
+.flaps::after{content:"";position:absolute;inset:-6px -8px}
+.flaps:hover .fl:not(.lit){color:#fff}
+.fl{position:relative;display:block;width:32px;height:32px;color:#b9c6ef;perspective:160px;font:800 19px/32px var(--cond);letter-spacing:.03em;text-align:center;transition:color .2s}
+.fl>*{position:absolute;inset:0;border-radius:4px;background:var(--blue-deep);backface-visibility:hidden}
+.fl .up{clip-path:inset(0 0 calc(50% + .5px) 0)}
+.fl .dn{clip-path:inset(calc(50% + .5px) 0 0 0)}
+.fl .on{background:var(--paper);color:var(--ink)}
+.fl.lit>span:not(.on),.fl:not(.lit)>.on{visibility:hidden}
+.fl::after{content:"";position:absolute;z-index:1;left:0;right:0;top:calc(50% - .5px);height:1px;background:rgba(6,30,92,.22)}
+.hero .flaps{position:absolute;z-index:2;top:max(16px,env(safe-area-inset-top));right:20px}
+/* a line of text while its letters flip */
+.flip{white-space:nowrap}
+.flip i{position:relative;display:inline-block;font-style:normal;white-space:pre}
+.flip i[data-c]{color:transparent}
+.flip i[data-c]::after{content:attr(data-c);position:absolute;inset:0;color:var(--fc);text-align:center;animation:flap 70ms linear}
+@keyframes flap{from{transform:scaleY(.15)}}
 
 /* printer slot + master pass */
 .kiosk{position:relative;margin:clamp(36px,7vh,64px) auto 0;max-width:880px}
@@ -315,7 +336,7 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 
 /* ============ FOOT ============ */
 .foot{padding:48px 20px max(40px,env(safe-area-inset-bottom));text-align:center;background:var(--blue-night);color:#b9c6ef;font:500 14px/1.6 var(--text)}
-.foot .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin:0 0 14px}
+.foot .acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 10px;margin:0 0 14px}
 .foot .back{margin:0;color:#fff}
 .share{border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .foot svg.sunmini{width:44px;height:44px;color:var(--sun);display:block;margin:0 auto 14px}
@@ -395,7 +416,9 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
   .stamps{width:calc(100% + 50px);margin:auto 0 auto -50px;min-height:150px}
   .stub::after{content:"";position:absolute;left:0;right:0;top:43px;height:3px;background:var(--red)}
 }
+@media (min-width:640px){.hero .flaps{right:36px}}
 @media (min-width:1024px){
+  .hero .flaps{top:24px;right:var(--hx)}
   .hero{--hx:max(40px,calc((100vw - 1240px)/2 + 20px));padding:24px var(--hx) 0}
   .bay{width:100vw;margin-left:calc(var(--hx)*-1);margin-right:calc(var(--hx)*-1)}
   .kiosk{margin-left:0}
@@ -445,6 +468,7 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 <header class="hero" data-i="1">
   <svg class="sun" viewBox="-19.5 -19.5 39 39" aria-hidden="true"><g class="rays"><use href="#i-sun" x="-19.5" y="-19.5" width="39" height="39"/></g></svg>
   <a class="back" href="../"><svg class="i"><use href="#i-arrow"/></svg>Журнал</a>
+  <button type="button" class="flaps" data-lang-switch><span class="fl" data-l="ru" aria-hidden="true">RU</span><span class="fl" data-l="en" aria-hidden="true">EN</span></button>
   <h1><span class="c">Филиппины</span><span class="s">весна 2026</span></h1>
   <p class="motto"><b>Mabuhay!</b> Солнце&nbsp;· Море&nbsp;· Ром&nbsp;и&nbsp;кола&nbsp;· Свобода</p>
   <a class="film" href="https://t.me/corpfromslums/146" target="_blank" rel="noopener"><span class="film-i"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span>Смотреть фильм<small>3,5 минуты · Telegram</small></span></a>
@@ -750,6 +774,7 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
   <div class="acts">
     <a class="back" href="../"><svg class="i"><use href="#i-arrow"/></svg>Все поездки</a>
     <button type="button" class="back share" data-share="ph-2026-spring" data-title="Филиппины, весна 2026"><svg class="i"><use href="#i-send"/></svg><span>Поделиться</span></button>
+    <button type="button" class="flaps" data-lang-switch><span class="fl" data-l="ru" aria-hidden="true">RU</span><span class="fl" data-l="en" aria-hidden="true">EN</span></button>
   </div>
   <p>Филиппины · 23 апреля — 20 мая 2026</p>
 </footer>
@@ -768,6 +793,7 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
   });
 
   // map: coordinates come from the same d3-geo Mercator projection as the coastline (see build notes at the end of the file)
+  var T=window.LANG?LANG.t:function(s){return s};
   var map=document.querySelector('.map');
   var P={MNL:[255.9,271.7],CEB:[439.6,537.6],PPS:[119.4,573],ENI:[159.2,483.4],TAG:[425.5,584.8],MPH:[314.1,435.3],IN:[-30,92],OUT:[632,372]};
   var NAMES={1:'Манила',2:'Себу',3:'Пуэрто-Принсеса',4:'Эль-Нидо',5:'Панглао',6:'Боракай',7:'Себу',8:'Вылет'};
@@ -820,7 +846,7 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
     });
     var to=legs[i-1].to;
     V.forEach(function(v){Object.keys(v.stops).forEach(function(c){v.stops[c].classList.toggle('on',c===to)})});
-    miniTag.textContent=NAMES[i];
+    miniTag.textContent=T(NAMES[i]);
     fly(legs[i-1]);
     document.querySelectorAll('.strip a').forEach(function(a){var n=+a.dataset.i;a.classList.toggle('on',n===i);a.classList.toggle('done',n<i);if(n===i&&a.scrollIntoView&&a.parentNode.parentNode.scrollWidth>a.parentNode.parentNode.clientWidth){var ol=a.parentNode.parentNode;ol.scrollTo({left:a.parentNode.offsetLeft-ol.clientWidth/2+a.parentNode.clientWidth/2,behavior:reduce?'auto':'smooth'})}});
   }
@@ -858,7 +884,8 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
   // mini-map shows on phones and tablets while the passes are on screen and the big map is not; a tap folds it to a label
   var mapOn=true,passesOn=false,footOn=false;
   function mm(){miniBtn.classList.toggle('show',!mapOn&&passesOn&&!footOn)}
-  miniBtn.addEventListener('click',function(){var f=miniBtn.classList.toggle('folded');miniBtn.setAttribute('aria-label',f?'Развернуть мини-карту':'Свернуть мини-карту')});
+  miniBtn.addEventListener('click',function(){miniBtn.classList.toggle('folded');miniLabel()});
+  function miniLabel(){miniBtn.setAttribute('aria-label',T(miniBtn.classList.contains('folded')?'Развернуть мини-карту':'Свернуть мини-карту'))}
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){mapOn=es[0].isIntersecting;mm()}).observe(map);
     new IntersectionObserver(function(es){passesOn=es[0].isIntersecting;mm()},{rootMargin:'0px 0px -30% 0px'}).observe(document.querySelector('.passes'));
@@ -909,16 +936,257 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 
   // Share: inside Telegram a chat picker with the bot link to this trip, elsewhere the system share sheet or the clipboard
   document.querySelectorAll('[data-share]').forEach(function(b){
-    var lab=b.querySelector('span'),txt=lab.textContent,tm;
-    function say(m){lab.textContent=m;clearTimeout(tm);tm=setTimeout(function(){lab.textContent=txt},2200)}
+    var lab=b.querySelector('span'),tm;
+    function say(m){lab.firstChild.nodeValue=T(m);clearTimeout(tm);tm=setTimeout(function(){lab.firstChild.nodeValue=T('Поделиться')},2200)}
     b.addEventListener('click',function(){
       var t=window.Telegram&&Telegram.WebApp,title=b.dataset.title,
-          tme='https://t.me/piratetrip_bot?startapp='+b.dataset.share,web=location.href.split('#')[0];
+          tme='https://t.me/piratetrip_bot?startapp='+b.dataset.share,web=window.LANG?LANG.link():location.href.split('#')[0];
       if(t&&t.initData&&t.openTelegramLink){t.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(tme)+'&text='+encodeURIComponent(title));return}
       if(navigator.share){navigator.share({title:title,url:web}).catch(function(){});return}
-      if(navigator.clipboard)navigator.clipboard.writeText(web).then(function(){say('Ссылка скопирована')},function(){prompt('Ссылка на поездку',web)});else prompt('Ссылка на поездку',web);
+      if(navigator.clipboard)navigator.clipboard.writeText(web).then(function(){say('Ссылка скопирована')},function(){prompt(T('Ссылка на поездку'),web)});else prompt(T('Ссылка на поездку'),web);
     });
   });
+
+  // language: the English dictionary, and the board that flips the big words letter by letter while the rest fades in
+  var EN={
+    "Филиппины":"Philippines",
+    "🇵🇭 Филиппины · Весна 2026":"🇵🇭 Philippines · Spring 2026",
+    "Филиппины, 23 апреля — 20 мая 2026: семь остановок, пять островов, шесть перелётов":"The Philippines, 23 April – 20 May 2026: seven stops, five islands, six flights",
+    "Журнал":"Journal",
+    "весна 2026":"spring 2026",
+    "Солнце · Море · Ром и кола · Свобода":"Sun · Sea · Rum and coke · Freedom",
+    "Смотреть фильм":"Watch the film",
+    "3,5 минуты · Telegram":"3.5 minutes · Telegram",
+    "Посадочный талон на весь маршрут":"Boarding pass for the whole route",
+    "Посадочный талон":"Boarding pass",
+    "· весь маршрут":"· full route",
+    "Пассажир":"Passenger",
+    "Стефан":"Stefan",
+    "Даты":"Dates",
+    "23 апр — 20 мая 2026":"23 Apr – 20 May 2026",
+    "Класс":"Class",
+    "Свобода":"Freedom",
+    "Маршрут: Манила, Себу, Пуэрто-Принсеса, Эль-Нидо, Панглао, Боракай, Себу":"Route: Manila, Cebu, Puerto Princesa, El Nido, Panglao, Boracay, Cebu",
+    "Дней":"Days",
+    "Остановок":"Stops",
+    "Островов":"Islands",
+    "Перелётов":"Flights",
+    "На посадку":"To the gate",
+    "Открыть снимок: бухта с лодками-бангками":"Open photo: bay with bangka boats",
+    "Бухта в Эль-Нидо: скалы, лодки-бангки, бирюзовая вода":"A bay in El Nido: cliffs, bangka boats, turquoise water",
+    "Остановки":"Stops",
+    "вылет":"departure",
+    "Карта маршрута по Филиппинам: Манила, Себу, Палаван, Бохол, Боракай":"Route map of the Philippines: Manila, Cebu, Palawan, Bohol, Boracay",
+    "Южно-":"South",
+    "Китайское":"China",
+    "море":"Sea",
+    "Филиппинское":"Philippine",
+    "Море Сулу":"Sulu Sea",
+    "Лусон":"Luzon",
+    "Миндоро":"Mindoro",
+    "Панай":"Panay",
+    "Самар":"Samar",
+    "Бохол":"Bohol",
+    "Минданао":"Mindanao",
+    "Палаван":"Palawan",
+    "200 км":"200 km",
+    "Маршрут по остановкам":"The route, stop by stop",
+    "Талон":"Pass",
+    "Прилёт":"Arrival",
+    "самолёт":"plane",
+    "Манила":"Manila",
+    "Дата":"Date",
+    "Ночей":"Nights",
+    "Остров":"Island",
+    "Район":"Area",
+    "Одна ночь у аэропорта и вечер в старой Маниле.":"One night by the airport and an evening in old Manila.",
+    "Жильё":"Stay",
+    "Kabayan Hotel Pasay, рядом с терминалом NAIA T3":"Kabayan Hotel Pasay, next to NAIA Terminal 3",
+    "Вечер":"Evening",
+    "Ermita и Malate: бары и живая музыка":"Ermita and Malate: bars and live music",
+    "Intramuros, испанская крепость XVI века":"Intramuros, the 16th-century Spanish fortress",
+    "Транзит":"Transit",
+    "Перелёт":"Flight",
+    "Себу":"Cebu",
+    "24–27 апр":"24–27 Apr",
+    "Три ночи в Себу: соборы и форт, храмы на холмах и клубы.":"Three nights in Cebu: churches and a fort, hilltop temples and clubs.",
+    "24 апр · вечер":"24 Apr · evening",
+    "Заселение, ужин в IT Park, разведка баров":"Check-in, dinner at IT Park, scouting the bars",
+    "25 апр · город":"25 Apr · city",
+    "Taoist Temple в Beverly Hills":"Taoist Temple in Beverly Hills",
+    "Закат над городом с Tops Lookout":"Sunset over the city from Tops Lookout",
+    "26 апр · активности":"26 Apr · sights",
+    "Крест Магеллана (1521)":"Magellan’s Cross (1521)",
+    "Клубы: Tipsy, Agwa":"Clubs: Tipsy, Agwa",
+    "Тусовка":"Party",
+    "Экскурсии":"Sights",
+    "Temple of Leah, Себу · 25 апреля":"Temple of Leah, Cebu · 25 April",
+    "зал Temple of Leah":"the hall of the Temple of Leah",
+    "Белая колокольня, Себу · 26 апреля":"White bell tower, Cebu · 26 April",
+    "белая колокольня в Себу":"white bell tower in Cebu",
+    "Taoist Temple, Себу · 25 апреля":"Taoist Temple, Cebu · 25 April",
+    "Taoist Temple, Себу":"Taoist Temple, Cebu",
+    "Tops Lookout, Себу · 25 апреля":"Tops Lookout, Cebu · 25 April",
+    "закат над Себу с Tops Lookout":"sunset over Cebu from Tops Lookout",
+    "Вход в подземную реку, Палаван · 28 апреля":"Entrance to the Underground River, Palawan · 28 April",
+    "лодка у входа в подземную реку":"boat at the entrance to the Underground River",
+    "Сталактиты над входом в пещеру, Палаван · 28 апреля":"Stalactites over the cave entrance, Palawan · 28 April",
+    "сталактиты над входом в пещеру":"stalactites over the cave entrance",
+    "Берег из пещеры, Палаван · 28 апреля":"The shore from inside the cave, Palawan · 28 April",
+    "вид из пещеры на берег":"view of the shore from inside the cave",
+    "Пуэрто-Принсеса":"Puerto Princesa",
+    "27–28 апр":"27–28 Apr",
+    "Светлячки ночью, подземная река днём.":"Fireflies by night, the Underground River by day.",
+    "27 апр · вечер":"27 Apr · evening",
+    "Светлячки Iwahig: на лодке по ночной реке":"Iwahig fireflies: by boat along the river at night",
+    "28 апр · день":"28 Apr · daytime",
+    "Подземная река, объект ЮНЕСКО: около 8 км по пещере":"Underground River, a UNESCO site: about 8 km through the cave",
+    "Оттуда сразу вэном в Эль-Нидо":"From there straight to El Nido by van",
+    "Туры":"Tours",
+    "Пляж с лодкой-бангкой, Эль-Нидо · 29 апреля":"Beach with a bangka, El Nido · 29 April",
+    "лодка-бангка на пляже, горы на горизонте":"bangka on the beach, mountains on the horizon",
+    "Пляж с пальмами, Эль-Нидо · 30 апреля":"Beach with palms, El Nido · 30 April",
+    "пляж с пальмами под скалой":"beach with palms under a cliff",
+    "Красная лодка, Эль-Нидо":"Red boat, El Nido",
+    "красная лодка на бирюзовой воде":"red boat on turquoise water",
+    "в море":"at sea",
+    "Бухта с бангками, Эль-Нидо · 1 мая":"Bay with bangkas, El Nido · 1 May",
+    "бухта с лодками-бангками":"bay with bangka boats",
+    "Вэн · 3–4 ч":"Van · 3–4 h",
+    "Сабанг":"Sabang",
+    "Эль-Нидо":"El Nido",
+    "28 апр – 3 мая":"28 Apr – 3 May",
+    "Пять ночей: три островных тура и парес.":"Five nights: three island tours and pares.",
+    "Тур B":"Tour B",
+    "Тур C":"Tour C",
+    "Тур D":"Tour D",
+    "Вечера":"Evenings",
+    "Парес":"Pares",
+    "Мексиканский бар":"Mexican bar",
+    "Природа":"Nature",
+    "Лодка у пляжа, Эль-Нидо · 30 апреля":"Boat off the beach, El Nido · 30 April",
+    "лодка-бангка на бирюзовой воде":"bangka on turquoise water",
+    "Алона-Бич, Панглао":"Alona Beach, Panglao",
+    "Панглао":"Panglao",
+    "3–11 мая":"3–11 May",
+    "Панглао, Бохол":"Panglao, Bohol",
+    "Рабочая неделя у моря и два выходных на Бохоле.":"A working week by the sea and a two-day weekend on Bohol.",
+    "4–8 мая · будни":"4–8 May · weekdays",
+    "Работал удалённо, пн–пт":"Worked remotely, Mon–Fri",
+    "9 мая · суббота":"9 May · Saturday",
+    "Круиз по реке Лобок с обедом":"Loboc River lunch cruise",
+    "Шоколадные холмы":"Chocolate Hills",
+    "10 мая · воскресенье":"10 May · Sunday",
+    "Лодочный тур: острова и дельфины":"Boat tour: islands and dolphins",
+    "Тагбиларан: рынок, памятник Blood Compact, церковь Бакалайон":"Tagbilaran: the market, Blood Compact monument, Baclayon Church",
+    "Работа":"Work",
+    "Река Лобок, Бохол · 9 мая":"Loboc River, Bohol · 9 May",
+    "река Лобок":"Loboc River",
+    "река Лобок, пальмы и холмы":"Loboc River, palms and hills",
+    "Дорога через лес, Бохол · 9 мая":"Road through the forest, Bohol · 9 May",
+    "дорога через лес":"road through the forest",
+    "Спуск к лодкам, Панглао · 10 мая":"Steps down to the boats, Panglao · 10 May",
+    "спуск к морю и лодкам":"steps down to the sea and the boats",
+    "острова из окна самолёта":"islands from the plane window",
+    "Острова по дороге на Боракай":"Islands on the way to Boracay",
+    "По дороге на Боракай":"On the way to Boracay",
+    "Тагбиларан":"Tagbilaran",
+    "Боракай":"Boracay",
+    "11–17 мая":"11–17 May",
+    "Путь":"Route",
+    "паром":"ferry",
+    "затем":"then",
+    "Катиклан":"Caticlan",
+    "лодка":"boat",
+    "Днём работа, каждый вечер Exit Bar.":"Work by day, Exit Bar every evening.",
+    "11 мая · дорога":"11 May · on the road",
+    "Паром, перелёт и лодка за один день":"Ferry, flight and boat in one day",
+    "Первый вечер на White Beach":"First evening on White Beach",
+    "12–15 мая · будни":"12–15 May · weekdays",
+    "Exit Bar: живое регги":"Exit Bar: live reggae",
+    "Берег с самолёта":"The coast from the plane",
+    "берег с самолёта":"the coast from the plane",
+    "в пути":"en route",
+    "Закат из лодки":"Sunset from the boat",
+    "закат в дверях лодки":"sunset in the boat’s doorway",
+    "облака на закате из окна самолёта":"sunset clouds from the plane window",
+    "Облака по дороге в Себу":"Clouds on the way to Cebu",
+    "По дороге в Себу":"On the way to Cebu",
+    "17–20 мая":"17–20 May",
+    "Финал там же, где всё закрутилось: Себу.":"The finale, right where it all took off: Cebu.",
+    "17 мая · дорога":"17 May · on the road",
+    "18–19 мая · будни":"18–19 May · weekdays",
+    "Отдых":"Time off",
+    "Рестораны в IT Park":"Restaurants at IT Park",
+    "Прогулки по городу":"Walks around the city",
+    "Вылет":"Departure",
+    "20 мая · 02:40":"20 May · 02:40",
+    "Домой":"Home",
+    "Paalam, Pilipinas! 28 дней, 7 остановок, 5 островов.":"Paalam, Pilipinas! 28 days, 7 stops, 5 islands.",
+    "Фильм о поездке":"The film of the trip",
+    "Закат, Эль-Нидо · 29 апреля":"Sunset, El Nido · 29 April",
+    "закат над морем":"sunset over the sea",
+    "Все поездки":"All trips",
+    "Филиппины, весна 2026":"Philippines, spring 2026",
+    "Поделиться":"Share",
+    "Ссылка скопирована":"Link copied",
+    "Ссылка на поездку":"Link to the trip",
+    "Филиппины · 23 апреля — 20 мая 2026":"The Philippines · 23 April – 20 May 2026",
+    "23 апр":"23 Apr",
+    "Снимки поездки":"Photos from the trip",
+    "Закрыть":"Close",
+    "Предыдущий снимок":"Previous photo",
+    "Следующий снимок":"Next photo",
+    "Свернуть мини-карту":"Collapse the mini map",
+    "Развернуть мини-карту":"Expand the mini map"
+  };
+  Object.keys(EN).forEach(function(k){EN['Открыть снимок: '+k]=EN['Открыть снимок: '+k]||'Open photo: '+EN[k]});
+  var MON={'04':'Apr','05':'May'};
+  if(window.LANG){
+    document.querySelectorAll('.fl').forEach(function(f){var c=f.textContent;f.innerHTML='<span>'+c+'</span><span class="on">'+c+'</span>'});
+    var tiles=function(l){document.querySelectorAll('.fl').forEach(function(f){f.classList.toggle('lit',f.dataset.l===l)})};
+    // one tile turns over: the top half of the old face falls, the bottom half of the new one lands
+    var turn=function(f){
+      var lit=f.classList.contains('lit'),c=f.dataset.l.toUpperCase(),leaf=function(cls,on){var s=document.createElement('span');s.className=cls+(on?' on':'');s.textContent=c;s.style.visibility='visible';f.appendChild(s);return s};
+      var old=leaf('dn',!lit),a=leaf('up',!lit),b=leaf('dn',lit);
+      a.animate([{transform:'rotateX(0)'},{transform:'rotateX(-90deg)'}],{duration:150,easing:'ease-in',fill:'forwards'});
+      b.animate([{transform:'rotateX(90deg)'},{transform:'rotateX(0)'}],{duration:190,delay:150,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'both'}).onfinish=function(){old.remove();a.remove();b.remove()};
+    };
+    var ABC='ABCDEFGHKLNOPRSTUVXYZ',flips=[];
+    var flip=function(el){
+      var node=[].filter.call(el.childNodes,function(n){return n.nodeType===3&&n.nodeValue.trim()})[0];if(!node)return;
+      // the line keeps its exact width while it flips, so nothing below it moves; text on two lines only fades in
+      var rg=document.createRange();rg.selectNodeContents(node);if(rg.getClientRects().length>1){el.animate([{opacity:0}],{duration:420,easing:'ease-out'});return}
+      var wide=node.nodeValue.trim()===node.nodeValue?rg.getBoundingClientRect().width:0;
+      var up=/[A-ZА-ЯЁ]{2}/.test(node.nodeValue)||getComputedStyle(el).textTransform==='uppercase',box=document.createElement('span'),cells=[],n=0,tm;
+      box.setAttribute('aria-hidden','true');box.style.setProperty('--fc',getComputedStyle(el).color);box.style.whiteSpace='nowrap';if(wide){box.style.display='inline-block';box.style.width=wide+'px';box.style.textIndent=0}
+      node.nodeValue.split(/(\s+)/).forEach(function(w){
+        if(!w.trim()){box.appendChild(document.createTextNode(w));return}
+        var word=document.createElement('span');word.className='flip';
+        w.split('').forEach(function(ch,i){var c=document.createElement('i');c.textContent=ch;word.appendChild(c);cells.push([c,2+Math.round(n++*.7),!up&&i>0,/[iljtfrI1.,·:!'-]/.test(ch)])});box.appendChild(word)});
+      el.replaceChild(box,node);
+      var end=function(){clearInterval(tm);if(box.parentNode)box.parentNode.replaceChild(node,box);flips.splice(flips.indexOf(end),1)};
+      var tick=0,go=function(){var left=0;cells.forEach(function(c){
+        if(tick>=c[1]){if(c[0].dataset.c)delete c[0].dataset.c;return}
+        left=1;var set=c[3]?(up?'I1':'iljt'):ABC,ch=set[Math.random()*set.length|0];c[0].dataset.c=c[2]?ch.toLowerCase():ch});
+        tick++;if(!left)end()};
+      go();tm=setInterval(go,60);flips.push(end);
+    };
+    LANG.init({dict:EN,pinned:'.strip,.minimap,.view',
+      rules:[
+        [/^(\d\d)\.(0[45])$/,function(m,d,mo){return +d+' '+MON[mo]}],
+        [/^(\d\d)\.(0[45])\.26$/,function(m,d,mo){return +d+' '+MON[mo]+' 26'}],
+        [/^(\d\d)–(\d\d)\.(0[45])$/,function(m,a,b,mo){return +a+'–'+ +b+' '+MON[mo]}]],
+      change:function(l){tiles(l);packLogs();miniLabel();miniTag.textContent=T(NAMES[current]);row.textContent=''},
+      play:function(swap){
+        flips.slice().forEach(function(f){f()});
+        swap();
+        document.querySelectorAll('.fl').forEach(turn);
+        var big=LANG.seen('.hero h1 span,.back,.kind,.mode,.pt span,.fields dt,.who dt,.counts dt,.log h3,.film>span:last-child');
+        LANG.seen().forEach(function(el){if(big.indexOf(el)<0&&!el.closest('.fl'))el.animate([{opacity:0}],{duration:420,easing:'ease-out'})});
+        big.forEach(flip);
+      }});
+  }
 
   // Telegram mini app: back button to the journal
   document.addEventListener('DOMContentLoaded',function(){

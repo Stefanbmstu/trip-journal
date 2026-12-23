@@ -7,6 +7,7 @@
 <meta name="description" content="Личный журнал путешествий: карта мест и поездки.">
 <meta name="color-scheme" content="light dark">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="lang.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
@@ -48,6 +49,16 @@ header{padding:6px 0 18px}
 h1{font:500 clamp(42px,12.5vw,76px)/.95 var(--serif);letter-spacing:-.03em;font-variation-settings:"opsz" 60}
 h1 span{font-weight:400;color:var(--muted)}
 .sub{margin-top:10px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* язык: строка под заголовком, горит текущий */
+.under{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:10px}
+.under .sub{margin-top:0}
+.lang{position:relative;flex:none;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:500;line-height:1.5;letter-spacing:.04em;color:var(--muted)}
+.lang::after{content:"";position:absolute;inset:-12px -10px}
+.lang span{transition:color .3s;border-bottom:1.5px solid transparent}
+.lang i{width:1px;height:11px;background:currentColor;opacity:.5;transform:rotate(18deg)}
+html:not([data-lang=en]) .lang span:first-child,html[data-lang=en] .lang span:last-child{color:var(--ink);border-color:currentColor}
+@media (hover:hover){.lang:hover span{color:var(--ink)}}
 
 /* фильтры: появляются, когда поездок много */
 .bar{display:flex;align-items:center;gap:10px;margin:0 0 14px}
@@ -184,7 +195,7 @@ h1 span{font-weight:400;color:var(--muted)}
 <div class="page">
   <header>
     <h1 lang="en">Trip <span>Journal</span></h1>
-    <p class="sub" id="sub"></p>
+    <div class="under"><p class="sub" id="sub"></p><button type="button" class="lang" data-lang-switch><span aria-hidden="true">RU</span><i aria-hidden="true"></i><span aria-hidden="true">EN</span></button></div>
   </header>
   <main>
     <div class="bar" id="bar" hidden>
@@ -237,10 +248,16 @@ h1 span{font-weight:400;color:var(--muted)}
 
   /* ДАННЫЕ лежат в trips.js (window.JOURNAL): страны, места и поездки */
   var J=window.JOURNAL||{countries:{},places:{},trips:[]};
+  /* язык: данные поездок двуязычные, надписи страницы парами L('по-русски','in English') */
+  function L(ru,en){return window.LANG&&LANG.now==='en'?en:ru}
+  function tx(t,k){return L(t[k],t.en&&t.en[k]||t[k])}
+  function country(c){var v=COUNTRIES[c];return typeof v==='string'?v:L(v.ru,v.en)}
+  function count(n,ru,one,many){return n+' '+L(plural(n,ru[0],ru[1],ru[2]),n===1?one:many)}
+  var N_TRIP=[['поездка','поездки','поездок'],'trip','trips'],N_PLACE=[['место','места','мест'],'place','places'],N_COUNTRY=[['страна','страны','стран'],'country','countries'];
   var COUNTRIES=J.countries,PLACES=J.places,TRIPS=J.trips.slice();
   var SEAS=[ /* подписи морей: показываются, только если не мешают меткам и не лежат на суше; z = диапазон охвата по широте */
-    {t:'Южно-Китайское<br>море',lon:117.9,lat:13.3,z:[0,14]},{t:'Филиппинское<br>море',lon:124.7,lat:15.6,z:[0,14]},{t:'Море Сулу',lon:121.0,lat:8.75,z:[0,14]},
-    {t:'Тихий океан',lon:-150,lat:8,z:[60,200]},{t:'Атлантический океан',lon:-32,lat:14,z:[60,200]},{t:'Индийский океан',lon:78,lat:-14,z:[60,200]}
+    {t:'Южно-Китайское<br>море',en:'South China<br>Sea',lon:117.9,lat:13.3,z:[0,14]},{t:'Филиппинское<br>море',en:'Philippine<br>Sea',lon:124.7,lat:15.6,z:[0,14]},{t:'Море Сулу',en:'Sulu Sea',lon:121.0,lat:8.75,z:[0,14]},
+    {t:'Тихий океан',en:'Pacific Ocean',lon:-150,lat:8,z:[60,200]},{t:'Атлантический океан',en:'Atlantic Ocean',lon:-32,lat:14,z:[60,200]},{t:'Индийский океан',en:'Indian Ocean',lon:78,lat:-14,z:[60,200]}
   ];
 
   /* ---- Тестовые данные: ?demo=12 или ?demo=30 (на проде не нужны, на реальный журнал не влияют) ---- */
@@ -423,7 +440,7 @@ h1 span{font-weight:400;color:var(--muted)}
   Object.keys(PLACES).forEach(function(k){
     var p=PLACES[k],b=document.createElement('button');b.type='button';b.className='pin';b.dataset.side=p.side;b.style.setProperty('--i',idx);
     b.setAttribute('aria-pressed','false');
-    b.innerHTML='<span class="dot"></span><span class="lbl">'+p.name+'</span>';
+    b.innerHTML='<span class="dot"></span><span class="lbl">'+L(p.name,p.en||p.name)+'</span>';
     var rec={k:k,el:b,lbl:b.querySelector('.lbl'),lat:p.lat,lon:p.lon,side:p.side,i:idx++,x:0,y:0,off:false,on:false};
     b.addEventListener('click',function(e){e.stopPropagation();
       var ts=tripsOf(k);if(!ts.length)return;
@@ -433,16 +450,18 @@ h1 span{font-weight:400;color:var(--muted)}
     });
     map.appendChild(b);pins[k]=rec;pinList.push(rec);
   });
-  SEAS.forEach(function(s){var d=document.createElement('div');d.className='sea';d.setAttribute('aria-hidden','true');d.innerHTML=s.t;map.appendChild(d);SEA_EL.push({d:s,el:d})});
+  SEAS.forEach(function(s){var d=document.createElement('div');d.className='sea';d.setAttribute('aria-hidden','true');d.innerHTML=L(s.t,s.en);map.appendChild(d);SEA_EL.push({d:s,el:d})});
 
   function refreshPins(){
     pinList.forEach(function(p){
       var ts=tripsOf(p.k),hs=ts.map(function(t){return t.hue});p.off=!ts.length;p.el.classList.toggle('off',p.off);
       if(hs.length){var bg=hs.length>1?'conic-gradient('+hs.map(function(h,i){return h+' '+(i*100/hs.length)+'% '+((i+1)*100/hs.length)+'%'}).join(',')+')':hs[0];p.el.style.setProperty('--dotbg',bg)}
-      p.el.setAttribute('aria-label',p.lbl.textContent+(ts.length?'. Поездки: '+ts.map(function(t){return t.title}).join(', '):''));
+      p.el.setAttribute('aria-label',p.lbl.textContent+(ts.length?L('. Поездки: ','. Trips: ')+ts.map(function(t){return tx(t,'title')}).join(', '):''));
     });
   }
 
+  function pillText(t){pill.querySelector('b').textContent=tx(t,'title');pill.querySelector('em').textContent=tx(t,'length');
+    pill.setAttribute('aria-label',L('Открыть журнал: ','Open the journal: ')+tx(t,'title'))}
   function select(id,by){
     active=id;activeBy=id?(by||'x'):'';
     if(!id)hidePeek();
@@ -455,8 +474,7 @@ h1 span{font-weight:400;color:var(--muted)}
     document.querySelectorAll('.trip').forEach(function(a){a.classList.toggle('hl',a.dataset.id===id)});
     pill.classList.toggle('show',!!t);resetBtn.classList.toggle('show',!!t);
     pill.tabIndex=t?0:-1;resetBtn.tabIndex=t?0:-1;
-    if(t){pill.href=t.demo?'#':t.id+'/';pill.style.setProperty('--hue',t.hue);pill.querySelector('b').textContent=t.title;pill.querySelector('em').textContent=t.length;
-      pill.setAttribute('aria-label','Открыть журнал: '+t.title)}
+    if(t){pill.href=t.demo?'#':t.id+'/';pill.style.setProperty('--hue',t.hue);pillText(t)}
     placeRoute();
     fly(t?fit([t]):fit(shown));
     if(t&&(by==='tile'||by==='hover'||by==='focus'))showPeek();
@@ -501,21 +519,21 @@ h1 span{font-weight:400;color:var(--muted)}
   var listEl=$('trips');
   function renderList(){
     var roomy=shown.length<=4;listEl.className=roomy?'roomy':'';
-    if(!shown.length){listEl.innerHTML='<p class="empty">Ничего не найдено.</p>';return}
+    if(!shown.length){listEl.innerHTML='<p class="empty">'+L('Ничего не найдено.','Nothing found.')+'</p>';return}
     var groups=[],gi={};
     shown.forEach(function(t){var y=year(t);if(!(y in gi)){gi[y]=groups.length;groups.push({y:y,t:[]})}groups[gi[y]].t.push(t)});
     listEl.innerHTML='';
     groups.forEach(function(g){
       var sec=document.createElement('section');sec.className='grp';sec.setAttribute('aria-labelledby','y'+g.y);
-      sec.innerHTML='<div class="year"><h2 id="y'+g.y+'">'+g.y+'</h2><span>'+g.t.length+' '+plural(g.t.length,'поездка','поездки','поездок')+'</span></div>';
+      sec.innerHTML='<div class="year"><h2 id="y'+g.y+'">'+g.y+'</h2><span>'+count.apply(0,[g.t.length].concat(N_TRIP))+'</span></div>';
       g.t.forEach(function(t){
         var a=document.createElement('article');a.className='trip';a.dataset.id=t.id;a.style.setProperty('--hue',t.hue);
         var n=t.places.length,plan=t.status==='plan';
-        a.innerHTML='<button type="button" class="tile'+(plan?' plan':'')+'" aria-label="Показать на карте: '+t.title+'">'+tileSVG(t)+'</button>'
-          +'<div class="body"><p class="when"><span>'+t.period+'</span>'+(plan?'<span class="stamp">план</span>':'')+'</p>'
-          +'<h3><a class="open" href="'+(t.demo?'#':t.id+'/')+'">'+t.title+'</a></h3>'
-          +'<p class="meta">'+t.length+' · '+n+' '+plural(n,'место','места','мест')+'</p>'
-          +(t.desc?'<p class="desc">'+t.desc.replace(/\.$/,'')+'</p>':'')
+        a.innerHTML='<button type="button" class="tile'+(plan?' plan':'')+'" aria-label="'+L('Показать на карте: ','Show on the map: ')+tx(t,'title')+'">'+tileSVG(t)+'</button>'
+          +'<div class="body"><p class="when"><span>'+tx(t,'period')+'</span>'+(plan?'<span class="stamp">'+L('план','plan')+'</span>':'')+'</p>'
+          +'<h3><a class="open" href="'+(t.demo?'#':t.id+'/')+'">'+tx(t,'title')+'</a></h3>'
+          +'<p class="meta">'+tx(t,'length')+' · '+count.apply(0,[n].concat(N_PLACE))+'</p>'
+          +(t.desc?'<p class="desc">'+tx(t,'desc').replace(/\.$/,'')+'</p>':'')
           +'</div>'
           +'<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
         a.querySelector('.tile').addEventListener('click',function(e){hap('sel');if(active===t.id&&(activeBy==='tile'||!touchy()))select(null);else select(t.id,'tile')});
@@ -539,21 +557,30 @@ h1 span{font-weight:400;color:var(--muted)}
   function headline(){
     var all={},cc={};TRIPS.forEach(function(t){cc[t.country]=1;t.places.forEach(function(k){all[k]=1})});
     var n=TRIPS.length,pl=Object.keys(all).length,c=Object.keys(cc).length;
-    $('sub').textContent=n+' '+plural(n,'поездка','поездки','поездок')+(c>1?' · '+c+' '+plural(c,'страна','страны','стран'):'')+' · '+pl+' '+plural(pl,'место','места','мест');
+    $('sub').textContent=count.apply(0,[n].concat(N_TRIP))+(c>1?' · '+count.apply(0,[c].concat(N_COUNTRY)):'')+' · '+count.apply(0,[pl].concat(N_PLACE));
   }
   function buildBar(){
     var cs=[],cn={};TRIPS.forEach(function(t){if(!(t.country in cn)){cn[t.country]=0;cs.push(t.country)}cn[t.country]++});
-    cs.sort(function(a,b){return cn[b]-cn[a]||(COUNTRIES[a]<COUNTRIES[b]?-1:1)});
+    cs.sort(function(a,b){return cn[b]-cn[a]||(country(a)<country(b)?-1:1)});
     var bar=$('bar'),many=TRIPS.length>8;
     if(cs.length<2&&!many){bar.hidden=true;return}
     bar.hidden=false;$('seg').style.display=many?'':'none';bar.classList.toggle('has-seg',many);
-    var h='<button type="button" class="chip" data-c="all" aria-pressed="true">Все <small>'+TRIPS.length+'</small></button>';
-    if(cs.length>1)cs.forEach(function(c){h+='<button type="button" class="chip" data-c="'+c+'" aria-pressed="false">'+COUNTRIES[c]+' <small>'+cn[c]+'</small></button>'});
+    var h='<button type="button" class="chip" data-c="all" aria-pressed="true">'+L('Все','All')+' <small>'+TRIPS.length+'</small></button>';
+    if(cs.length>1)cs.forEach(function(c){h+='<button type="button" class="chip" data-c="'+c+'" aria-pressed="false">'+country(c)+' <small>'+cn[c]+'</small></button>'});
     $('chips').innerHTML=h;
     $('chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;hap('sel');setFilter(b.dataset.c);b.scrollIntoView({inline:'center',block:'nearest',behavior:REDUCED?'auto':'smooth'})});
     $('seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;hap('sel');
       Array.prototype.forEach.call($('seg').children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
       stage.hidden=b.dataset.v==='list';if(!stage.hidden){measureStage();fly(fit(shown),{dur:0})}});
+  }
+  function relabel(){
+    Array.prototype.forEach.call($('chips').children,function(b){b.firstChild.nodeValue=(b.dataset.c==='all'?L('Все','All'):country(b.dataset.c))+' '});
+    pinList.forEach(function(p){var d=PLACES[p.k];p.lbl.textContent=L(d.name,d.en||d.name)});
+    SEA_EL.forEach(function(s){s.el.innerHTML=L(s.d.t,s.d.en)});
+    headline();renderList();refreshPins();
+    var t=active&&byId(active);if(t)pillText(t);
+    document.querySelectorAll('.trip').forEach(function(a){a.classList.toggle('hl',a.dataset.id===active)});
+    measure();if(started)layoutLabels();
   }
   function setFilter(c){
     filter=c;Array.prototype.forEach.call($('chips').children,function(b){b.setAttribute('aria-pressed',b.dataset.c===c?'true':'false')});
@@ -570,11 +597,22 @@ h1 span{font-weight:400;color:var(--muted)}
   function measureStage(){var r=map.getBoundingClientRect();W=r.width;H=r.height;document.documentElement.style.setProperty('--stage-h',(stage.offsetHeight)+'px')}
 
   /* ---- запуск ---- */
+  var started=false;
+  if(window.LANG)LANG.init({
+    dict:{'Карта':'Map','Список':'List','Личный журнал путешествий: карта мест и поездки.':'A personal travel journal: a map of places and the trips.',
+      'Фильтр по странам':'Filter by country','Вид':'View','Карта поездок':'Map of the trips','Показать все поездки':'Show all trips'},
+    change:function(){if(started)relabel()},
+    /* слова коротко сдвигаются вверх, новые встают на их место */
+    play:function(swap){
+      var sel='.sub,.year span,.when,.trip h3,.trip .meta,.trip .desc,.lbl.on,.sea.on,.chip,.seg button,.pill b,.pill em';
+      var old=LANG.seen(sel).map(function(el){return el.animate([{opacity:0,translate:'0 -5px',offset:1}],{duration:130,easing:'ease-in',fill:'forwards'})});
+      setTimeout(function(){swap();old.forEach(function(a){a.cancel()});
+        LANG.seen(sel).forEach(function(el){el.animate([{opacity:0,translate:'0 7px'}],{duration:380,easing:'cubic-bezier(.22,1,.36,1)'})})},130);
+    }});
   headline();buildBar();renderList();refreshPins();
   measureStage();
   var home=fit(shown);var intro=REDUCED?home:{cx:home.cx-6,cy:home.cy+3,s:Math.min(W/360/.85,H/170)*1.1};
   apply(intro);buildGrid();
-  var started=false;
   function start(){
     if(started)return;started=true;measure();
     requestAnimationFrame(function(){map.classList.add('ready');fly(home,{dur:REDUCED?0:1700});});
