@@ -52,14 +52,14 @@ svg:not(.map){stroke-width:2}
 svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 
 /* ============ HERO ============ */
-.hero{position:relative;overflow:hidden;padding:max(18px,env(safe-area-inset-top)) 20px 24px;isolation:isolate}
+.hero{position:relative;overflow:hidden;padding:max(18px,env(safe-area-inset-top)) 20px 0;isolation:isolate}
 .sun{position:absolute;z-index:-1;width:min(96vw,780px);aspect-ratio:1;right:-32vw;top:-36vw;color:var(--sun);opacity:.95}
 .sun g.rays{transform-origin:0 0;animation:turn 160s linear infinite}
 @keyframes turn{to{transform:rotate(360deg)}}
 .back{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:10px 14px 10px 10px;margin-left:-10px;border-radius:999px;transition:background .2s}
 .back:hover{background:rgba(255,255,255,.12)}
 .hero h1{margin-top:clamp(150px,40vw,190px);font-family:var(--display);font-weight:800;line-height:.92;letter-spacing:-.03em}
-.hero h1 .c{display:block;font-size:clamp(40px,11.6vw,96px)}
+.hero h1 .c{display:block;font-size:clamp(34px,11.6vw,96px)}
 .hero h1 .s{display:inline-block;margin-top:12px;font-size:clamp(17px,4.4vw,30px);font-weight:600;letter-spacing:-.01em;background:var(--red);padding:.28em .5em .32em;border-radius:6px;transform:rotate(-2deg)}
 .motto{margin-top:22px;font:500 clamp(15px,3.9vw,19px)/1.4 var(--text);max-width:34ch;color:#dfe6ff;text-wrap:balance}
 .motto b{color:var(--sun);font-weight:600}
@@ -164,8 +164,7 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 .strip a.done b{color:var(--sun)}
 
 /* ============ JOURNEY ============ */
-.journey{position:relative;padding:28px 14px 40px;background:var(--blue-deep);
-}
+.journey{position:relative;overflow-x:clip;padding:28px 14px 0;background:var(--blue-deep)}
 .journey-in{max-width:1240px;margin:0 auto}
 .mapbox{margin:0 0 28px}
 .map{display:block;width:100%;height:auto;max-height:78vh}
@@ -198,8 +197,6 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 .map .m-plane use{color:var(--sun);stroke:var(--blue-night);stroke-width:1.2;paint-order:stroke}
 .map .m-surf circle{fill:var(--sun);stroke:var(--blue-night);stroke-width:1.5}
 .map .m-surf use{color:var(--ink)}
-.mapcap{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font:600 13px/1.3 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:#b9c6ef}
-.mapcap b{color:var(--sun);font-weight:600}
 .passes{display:flex;flex-direction:column;gap:22px}
 
 /* phone / tablet mini-map */
@@ -236,6 +233,86 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 .fly .pt.to b{color:var(--red)}
 .fly .lede{font-family:var(--display);font-weight:600;font-size:clamp(18px,4.6vw,24px);letter-spacing:-.01em;line-height:1.32}
 
+/* ============ PHOTOGRAPHS ============ */
+/* the bay under the flag's sun: its own sky is cut away, the blue field is the sky */
+.bay,.beach,.pano,.dusk,.temple,.panes{border:0;padding:0;background:none;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.bay{display:block;position:relative;z-index:-1;width:calc(100% + 40px);margin:-150px -20px 0}
+.bay img{display:block;width:100%;height:clamp(330px,92vw,560px);object-fit:cover;object-position:0 100%}
+/* photo stubs, tucked behind the next pass */
+.passes .pw{position:relative;z-index:1}
+.shot{position:relative;display:block;border:0;padding:0;background:none;color:var(--ink);cursor:zoom-in;border-radius:10px;box-shadow:0 14px 24px -4px rgba(0,12,50,.42);transform:translateY(var(--dy,0)) rotate(var(--r,0deg));transition:transform .7s var(--ease);-webkit-tap-highlight-color:transparent}
+.shot-in{display:block;border-radius:10px;overflow:hidden;background:var(--paper);
+  -webkit-mask:radial-gradient(circle 6px at 0 30px,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 30px,#0000 96%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 6px at 0 30px,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 30px,#0000 96%,#000) right/51% 100% no-repeat}
+.shot-tag{display:flex;align-items:center;gap:7px;height:30px;padding:0 11px;font:600 13px/1 var(--cond);letter-spacing:.06em;color:var(--ink-2);white-space:nowrap}
+.shot-tag b{font-weight:800;font-size:16px;letter-spacing:.02em;color:var(--blue)}
+.shot img{display:block;width:100%;height:auto}
+.shot:hover{transform:translateY(calc(var(--dy,0px) + var(--lift,-10px))) rotate(var(--r,0deg))}
+.fan{display:flex;justify-content:center;margin:26px 0 -20px}
+.fan .shot{flex:none;width:30.5%}
+.fan .shot+.shot{margin-left:-8.4%}
+.fan .shot:nth-child(1){--r:-10deg;--dy:26px}.fan .shot:nth-child(2){--r:-3.5deg;--dy:4px}.fan .shot:nth-child(3){--r:3deg;--dy:2px}.fan .shot:nth-child(4){--r:9.5deg;--dy:22px}
+.fan.three .shot{width:39%}
+.fan.three .shot+.shot{margin-left:-8%}
+.fan.three .shot:nth-child(1){--r:-7deg;--dy:16px}.fan.three .shot:nth-child(2){--r:1.5deg;--dy:0px}.fan.three .shot:nth-child(3){--r:7deg;--dy:18px}
+/* the same stubs hanging out from under a pass, label at the foot */
+.fan.under{margin:-46px 0 30px}
+.fan.under .shot{--lift:10px}
+.fan.under .shot-in{
+  -webkit-mask:radial-gradient(circle 6px at 0 calc(100% - 30px),#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% calc(100% - 30px),#0000 96%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 6px at 0 calc(100% - 30px),#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% calc(100% - 30px),#0000 96%,#000) right/51% 100% no-repeat}
+.fan.under .shot:nth-child(1){--r:6deg;--dy:-6px}.fan.under .shot:nth-child(2){--r:-1.5deg;--dy:12px}.fan.under .shot:nth-child(3){--r:-6deg;--dy:-8px}
+.fan.under .shot:nth-child(4){--r:-9deg;--dy:-16px}
+.fan.under:not(.three,.pair,.last) .shot:nth-child(1){--r:9deg;--dy:-14px}.fan.under:not(.three,.pair,.last) .shot:nth-child(2){--r:3deg;--dy:4px}.fan.under:not(.three,.pair,.last) .shot:nth-child(3){--r:-3deg;--dy:6px}
+.fan.pair .shot{width:46%}
+.fan.pair .shot:nth-child(1){--r:4deg;--dy:-4px}.fan.pair .shot:nth-child(2){--r:-4deg;--dy:6px}
+.fan.last{margin-top:-46px;margin-bottom:34px}
+.fan.last .shot{width:92%}
+.fan.last .shot:nth-child(1){--r:-2deg;--dy:0px}
+.js .fan:not(.open) .shot{transform:translateY(46px) rotate(0deg)}
+.js .fan.under:not(.open) .shot{transform:translateY(-60px) rotate(0deg)}
+.hill{position:relative;display:flex;align-items:flex-end;margin:14px 0 -34px}
+.hill .shot{flex:none;width:33%;margin-bottom:-22px}
+.hill .shot+.shot{margin-left:-7%}
+.hill .shot:nth-child(1){--r:-7deg;--dy:16px}
+.hill .shot:nth-child(2){--r:2deg;--dy:0px}
+.hill .temple{position:relative;display:block;width:50%;height:auto;margin-left:-9%}
+.hill .temple img{display:block;width:100%;height:auto}
+/* the view over Cebu, full width: a torn-off panorama strip, perforated top and bottom, its upper edge under the pass */
+.pano{display:block;align-self:stretch;margin:-60px -14px 0}
+.pano img{display:block;width:100%;height:auto;
+  -webkit-mask:radial-gradient(circle 4px at 50% 0,#0000 94%,#000) 0 0/14px 51% repeat-x,radial-gradient(circle 4px at 50% 100%,#0000 94%,#000) 0 100%/14px 51% repeat-x;
+  mask:radial-gradient(circle 4px at 50% 0,#0000 94%,#000) 0 0/14px 51% repeat-x,radial-gradient(circle 4px at 50% 100%,#0000 94%,#000) 0 100%/14px 51% repeat-x}
+/* the beach at El Nido, full width: the page blue is its sky, the sand ends in a row of ticket perforations behind the photo stubs of the next pass */
+.beach{display:block;align-self:stretch;margin:-6px -14px -84px}
+.beach img{display:block;width:100%;height:auto;-webkit-mask:radial-gradient(circle 4px at 50% 100%,#0000 94%,#000) 0 0/14px 100% repeat-x;mask:radial-gradient(circle 4px at 50% 100%,#0000 94%,#000) 0 0/14px 100% repeat-x}
+/* the last sunset: the farewell pass lies on its sky, its shore sinks into the footer */
+.journey-in{position:relative;z-index:1}
+.dusk{display:block;width:calc(100% + 28px);margin:-120px -14px 0;background:linear-gradient(var(--blue-deep) 50%,var(--blue-night) 50%)}
+.dusk img{display:block;width:100%;height:min(128vw,560px);object-fit:cover;object-position:50% 40%;-webkit-mask:linear-gradient(#0000,#000 34%,#000 62%,#0000);mask:linear-gradient(#0000,#000 34%,#000 62%,#0000)}
+/* one photograph seen through three cabin windows */
+.cabin{container-type:inline-size;margin:14px 0 10px}
+.panes{width:100%;--g:clamp(12px,4cqi,28px);--w:calc((100cqi - 2*var(--g))/3);display:flex;gap:var(--g)}
+.pane{position:relative;flex:none;width:var(--w);aspect-ratio:.74;padding:clamp(6px,1.7cqi,11px);border-radius:44%/33%;background:var(--paper-2);box-shadow:inset 0 0 0 1px #fff,inset 0 -3px 5px rgba(10,22,54,.16)}
+.pane i{position:relative;display:block;height:100%;border-radius:42%/31%;overflow:hidden;background:var(--photo) calc(var(--n)*-1*(var(--w) + var(--g))) 40%/100cqi auto no-repeat}
+.pane i::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 5px 9px rgba(0,12,50,.55),inset 0 0 0 1.5px rgba(10,22,54,.35)}
+.cabin figcaption{margin-top:12px;font:600 13px/1.3 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:#b9c6ef;text-align:center}
+/* full-screen viewer: every photograph of the trip in one swipeable row */
+.view{margin:0;padding:0;border:0;background:rgb(3,16,54);width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;color:#fff}
+.view ul{list-style:none;display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.view ul::-webkit-scrollbar{display:none}
+.view li{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 12px 24px}
+.view img{display:block;min-height:0;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:10px}
+.view p{flex:none;font:600 15px/1.3 var(--cond);letter-spacing:.06em;text-align:center}
+.view button{position:absolute;z-index:1;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--blue-night);color:#fff;cursor:pointer}
+.view button:hover{background:var(--red)}
+.view button svg{width:22px;height:22px}
+.view .x{top:max(8px,env(safe-area-inset-top));right:10px}
+.view .pv,.view .nx{top:50%;margin-top:-22px}
+.view .pv{left:14px}.view .nx{right:14px}
+.view .pv svg{transform:rotate(180deg)}
+@media (max-width:639px){.view .pv,.view .nx{display:none}}
+
 /* ============ FOOT ============ */
 .foot{padding:48px 20px max(40px,env(safe-area-inset-bottom));text-align:center;background:var(--blue-night);color:#b9c6ef;font:500 14px/1.6 var(--text)}
 .foot .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin:0 0 14px}
@@ -245,10 +322,11 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 
 /* ============ RESPONSIVE ============ */
 @media (max-width:639px){
-  .pass{--stub:auto;grid-template-columns:minmax(0,1fr);
-    -webkit-mask:radial-gradient(circle 11px at 0 calc(100% - 128px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% calc(100% - 128px),#0000 98%,#000) right/51% 100% no-repeat;
-    mask:radial-gradient(circle 11px at 0 calc(100% - 128px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% calc(100% - 128px),#0000 98%,#000) right/51% 100% no-repeat}
+  .pass{--stub:auto;--sh:128px;grid-template-columns:minmax(0,1fr);
+    -webkit-mask:radial-gradient(circle 11px at 0 calc(100% - var(--sh)),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% calc(100% - var(--sh)),#0000 98%,#000) right/51% 100% no-repeat;
+    mask:radial-gradient(circle 11px at 0 calc(100% - var(--sh)),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% calc(100% - var(--sh)),#0000 98%,#000) right/51% 100% no-repeat}
   .main{padding:0 18px 20px}
+  .shot-tag{padding:0 8px;gap:5px;font-size:12px;letter-spacing:.02em}
   /* short log sections pair up two to a row; a section the script marks .wide (a line too long for half the row) takes the whole row */
   .log{grid-template-columns:repeat(2,minmax(0,1fr))}
   .log section.wide{grid-column:1/-1}
@@ -263,7 +341,7 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
   .map .leg.todo{stroke-width:2.4;stroke-dasharray:3 8}
   .map .leg.done{stroke-width:3}
   .map .leg.live{stroke-width:4.6}
-  .stub{height:128px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;
+  .stub{height:var(--sh);flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;
     background-size:11px 2px;background-repeat:repeat-x;background-position:0 0}
   .stub .sc{display:flex;flex-direction:column;gap:6px}
   .stub-code{font-size:36px}
@@ -283,6 +361,21 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
   .strip a span{font-size:10.5px;letter-spacing:.02em}
   .strip a b.ico svg{width:17px;height:17px}
   .board{display:none}
+  /* first screen: a tighter head and a shorter master pass, so the bay shows at once */
+  .sun{width:88vw;right:-34vw;top:-42vw}
+  .hero h1{margin-top:clamp(96px,29vw,140px)}
+  .motto{margin-top:14px}
+  .film{margin-top:14px}
+  .kiosk{margin-top:26px}
+  .pass-master .pass{--sh:76px}
+  .pass-master .head{margin-bottom:12px}
+  .pass-master .who{gap:8px 16px;margin-bottom:12px}
+  .pass-master .who dd,.pass-master .counts dd{font-size:15px}
+  .pass-master .counts{margin-top:12px;padding-top:12px}
+  .pass-master .main{padding-bottom:14px}
+  .pass-master .stub-code{font-size:28px}
+  .pass-master .barcode{height:40px}
+  .film-end{margin-top:16px}
 }
 @media (max-width:345px){
   .strip a b{font-size:15.5px}
@@ -291,18 +384,30 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 @media (min-width:640px){
   .hero{padding-left:36px;padding-right:36px}
   .motto{max-width:none}
-  .journey{padding:36px 28px 56px}
+  .bay{width:calc(100% + 72px);margin:-17vw -36px 0}
+  .bay img{height:auto}
+  .journey{padding:36px 28px 0}
+  .beach{margin:-40px -28px -90px}
+  .pano{margin:-70px -28px 0}
+  .dusk{width:calc(100% + 56px);margin:-130px -28px 0}
+  .dusk img{height:clamp(420px,48vw,760px);object-position:50% 50%}
   .stub .sc{display:contents}
   .stamps{width:calc(100% + 50px);margin:auto 0 auto -50px;min-height:150px}
   .stub::after{content:"";position:absolute;left:0;right:0;top:43px;height:3px;background:var(--red)}
 }
 @media (min-width:1024px){
-  .hero{padding:24px max(40px,calc((100vw - 1240px)/2 + 20px)) 28px}
+  .hero{--hx:max(40px,calc((100vw - 1240px)/2 + 20px));padding:24px var(--hx) 0}
+  .bay{width:100vw;margin-left:calc(var(--hx)*-1);margin-right:calc(var(--hx)*-1)}
   .kiosk{margin-left:0}
   .sun{right:-170px;top:-250px}
   .hero h1{margin-top:clamp(56px,9vh,96px)}
   .journey-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:start}
-  .mapbox{position:sticky;top:84px;margin:0}
+  .mapbox{position:sticky;top:84px;margin:0 0 150px}
+  /* the landscape starts at the map and runs off the right edge of the window */
+  .beach{margin-left:-24px;margin-right:calc((100vw - min(100vw - 56px,1240px))/-2);-webkit-mask:linear-gradient(90deg,#0000,#000 90px);mask:linear-gradient(90deg,#0000,#000 90px)}
+  .beach img{height:clamp(400px,32vw,580px);object-fit:cover;object-position:100% 100%}
+  .pano{margin-left:-24px;margin-right:calc((100vw - min(100vw - 56px,1240px))/-2);-webkit-mask:radial-gradient(circle 4px at 0 50%,#0000 94%,#000) 0 0/100% 14px repeat-y;mask:radial-gradient(circle 4px at 0 50%,#0000 94%,#000) 0 0/100% 14px repeat-y}
+  .pano img{height:clamp(360px,28vw,540px);object-fit:cover;object-position:35% 100%}
   .map{max-height:calc(100vh - 140px);margin:0 auto}
   .passes{gap:28px}
   .pw{transition:transform .5s var(--ease)}
@@ -360,7 +465,7 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
               <span>MNL</span><i><svg><use href="#i-chev"/></svg></i><span>CEB</span><i><svg><use href="#i-chev"/></svg></i><span>PPS</span><i><svg><use href="#i-chev"/></svg></i><span>ENI</span><i><svg><use href="#i-chev"/></svg></i><span>TAG</span><i><svg><use href="#i-chev"/></svg></i><span>MPH</span><i><svg><use href="#i-chev"/></svg></i><span>CEB</span>
             </p>
             <dl class="counts">
-              <div><dt>Дней</dt><dd>27</dd></div>
+              <div><dt>Дней</dt><dd>28</dd></div>
               <div><dt>Остановок</dt><dd>7</dd></div>
               <div><dt>Островов</dt><dd>5</dd></div>
               <div><dt>Перелётов</dt><dd>6</dd></div>
@@ -375,6 +480,7 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
       </div>
     </div>
   </div>
+  <button type="button" class="bay" data-open="shots/bay.webp" aria-label="Открыть снимок: бухта с лодками-бангками"><picture><source media="(max-width:639px)" srcset="assets/cut/bay-phone.webp" width="1300" height="876"><img src="assets/cut/bay.webp" width="2560" height="984" alt="Бухта в Эль-Нидо: скалы, лодки-бангки, бирюзовая вода" fetchpriority="high"></picture></button>
 </header>
 
 <nav class="strip" aria-label="Остановки">
@@ -410,7 +516,6 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
 </g>
 <rect class="frame" x=".75" y=".75" width="598.5" height="722.5" rx="13.5"/>
 </svg>
-      <figcaption class="mapcap"><span>23 апреля — 20 мая</span><b class="now">Манила</b></figcaption>
     </figure>
 
     <div class="passes">
@@ -439,6 +544,12 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
         <aside class="stub"><span class="sc"><span class="stub-code">MNL</span><span class="stub-date">23.04</span></span><div class="stamps"><span class="stamp">Транзит<small>23.04.26</small></span></div><svg class="barcode" data-code="MNL0423" aria-hidden="true"></svg></aside>
       </article></div>
 
+      <div class="hill">
+        <button type="button" class="shot" data-photo data-cap="Temple of Leah, Себу · 25 апреля" aria-label="Открыть снимок: зал Temple of Leah"><span class="shot-in"><span class="shot-tag"><b>CEB</b>25.04</span><img src="assets/shots/leah.webp" width="800" height="1200" alt="зал Temple of Leah" loading="lazy"></span></button>
+        <button type="button" class="shot" data-photo data-cap="Белая колокольня, Себу · 26 апреля" aria-label="Открыть снимок: белая колокольня в Себу"><span class="shot-in"><span class="shot-tag"><b>CEB</b>26.04</span><img src="assets/shots/cathedral.webp" width="800" height="1200" alt="белая колокольня в Себу" loading="lazy"></span></button>
+        <button type="button" class="temple" data-photo data-full="assets/shots/taoist.webp" data-w="1000" data-h="1500" data-cap="Taoist Temple, Себу · 25 апреля" aria-label="Открыть снимок: Taoist Temple, Себу"><img src="assets/cut/taoist-temple.webp" width="760" height="652" alt="Taoist Temple, Себу" loading="lazy"></button>
+      </div>
+
       <div class="pw" id="leg-2"><article class="pass" data-i="2">
         <div class="main">
           <div class="head"><svg class="livery" viewBox="-28 -45 180 90" aria-hidden="true"><use href="#flag" x="-28" y="-45" width="180" height="90"/></svg><span class="kind">Талон <em>2 / 7</em></span><span class="mode"><svg><use href="#i-plane"/></svg>Перелёт</span></div>
@@ -463,6 +574,14 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
         <aside class="stub"><span class="sc"><span class="stub-code">CEB</span><span class="stub-date">24.04</span></span><div class="stamps"><span class="stamp a">Тусовка<small>26.04.26</small></span><span class="stamp b">Экскурсии</span></div><svg class="barcode" data-code="CEB0424" aria-hidden="true"></svg></aside>
       </article></div>
 
+      <button type="button" class="pano" data-photo data-full="assets/wide/tops.webp" data-w="2400" data-h="1048" data-cap="Tops Lookout, Себу · 25 апреля" aria-label="Открыть снимок: закат над Себу с Tops Lookout"><picture><source media="(max-width:639px)" srcset="assets/wide/tops-phone.webp" width="1320" height="801"><img src="assets/wide/tops.webp" width="2400" height="1048" alt="закат над Себу с Tops Lookout" loading="lazy"></picture></button>
+
+      <div class="fan three">
+        <button type="button" class="shot" data-photo data-cap="Вход в подземную реку, Палаван · 28 апреля" aria-label="Открыть снимок: лодка у входа в подземную реку"><span class="shot-in"><span class="shot-tag"><b>PPS</b>28.04</span><img src="assets/shots/river-boat.webp" width="800" height="1200" alt="лодка у входа в подземную реку" loading="lazy"></span></button>
+        <button type="button" class="shot" data-photo data-cap="Сталактиты над входом в пещеру, Палаван · 28 апреля" aria-label="Открыть снимок: сталактиты над входом в пещеру"><span class="shot-in"><span class="shot-tag"><b>PPS</b>28.04</span><img src="assets/shots/river-cave.webp" width="800" height="1200" alt="сталактиты над входом в пещеру" loading="lazy"></span></button>
+        <button type="button" class="shot" data-photo data-cap="Берег из пещеры, Палаван · 28 апреля" aria-label="Открыть снимок: вид из пещеры на берег"><span class="shot-in"><span class="shot-tag"><b>PPS</b>28.04</span><img src="assets/shots/river-out.webp" width="800" height="1200" alt="вид из пещеры на берег" loading="lazy"></span></button>
+      </div>
+
       <div class="pw" id="leg-3"><article class="pass" data-i="3">
         <div class="main">
           <div class="head"><svg class="livery" viewBox="-28 -45 180 90" aria-hidden="true"><use href="#flag" x="-28" y="-45" width="180" height="90"/></svg><span class="kind">Талон <em>3 / 7</em></span><span class="mode"><svg><use href="#i-plane"/></svg>Перелёт</span></div>
@@ -484,6 +603,14 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
         </div>
         <aside class="stub"><span class="sc"><span class="stub-code">PPS</span><span class="stub-date">27.04</span></span><div class="stamps"><span class="stamp">Туры<small>28.04.26</small></span></div><svg class="barcode" data-code="PPS0427" aria-hidden="true"></svg></aside>
       </article></div>
+
+      <button type="button" class="beach" data-photo data-full="assets/wide/bangka.webp" data-w="1400" data-h="760" data-cap="Пляж с лодкой-бангкой, Эль-Нидо · 29 апреля" aria-label="Открыть снимок: лодка-бангка на пляже, горы на горизонте"><picture><source media="(max-width:639px)" srcset="assets/cut/beach-phone.webp" width="1300" height="744"><img src="assets/cut/beach.webp" width="2560" height="985" alt="лодка-бангка на пляже, горы на горизонте" loading="lazy"></picture></button>
+
+      <div class="fan three">
+        <button type="button" class="shot" data-photo data-cap="Пляж с пальмами, Эль-Нидо · 30 апреля" aria-label="Открыть снимок: пляж с пальмами под скалой"><span class="shot-in"><span class="shot-tag"><b>ENI</b>30.04</span><img src="assets/shots/palm-beach.webp" width="900" height="1350" alt="пляж с пальмами под скалой" loading="lazy"></span></button>
+        <button type="button" class="shot" data-photo data-cap="Красная лодка, Эль-Нидо" aria-label="Открыть снимок: красная лодка на бирюзовой воде"><span class="shot-in"><span class="shot-tag"><b>ENI</b>в море</span><img src="assets/shots/red-boat.webp" width="900" height="1350" alt="красная лодка на бирюзовой воде" loading="lazy"></span></button>
+        <button type="button" class="shot" data-photo data-cap="Бухта с бангками, Эль-Нидо · 1 мая" aria-label="Открыть снимок: бухта с лодками-бангками"><span class="shot-in"><span class="shot-tag"><b>ENI</b>01.05</span><img src="assets/shots/bay.webp" width="900" height="1350" alt="бухта с лодками-бангками" loading="lazy"></span></button>
+      </div>
 
       <div class="pw" id="leg-4"><article class="pass" data-i="4">
         <div class="main">
@@ -510,6 +637,10 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
         <aside class="stub"><span class="sc"><span class="stub-code">ENI</span><span class="stub-date">28.04</span></span><div class="stamps"><span class="stamp a">Природа<small>30.04.26</small></span><span class="stamp b">Тусовка</span></div><svg class="barcode" data-code="ENI0428" aria-hidden="true"></svg></aside>
       </article></div>
 
+      <div class="fan under last">
+        <button type="button" class="shot land" data-photo data-cap="Лодка у пляжа, Эль-Нидо · 30 апреля" aria-label="Открыть снимок: лодка-бангка на бирюзовой воде"><span class="shot-in"><img src="assets/wide/bangka-yvan.webp" width="1600" height="1067" alt="лодка-бангка на бирюзовой воде" loading="lazy"><span class="shot-tag"><b>ENI</b>30.04</span></span></button>
+      </div>
+
       <div class="pw" id="leg-5"><article class="pass" data-i="5">
         <div class="main">
           <div class="head"><svg class="livery" viewBox="-28 -45 180 90" aria-hidden="true"><use href="#flag" x="-28" y="-45" width="180" height="90"/></svg><span class="kind">Талон <em>5 / 7</em></span><span class="mode"><svg><use href="#i-plane"/></svg>Перелёт</span></div>
@@ -520,7 +651,7 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
           </div>
           <dl class="fields">
             <div><dt>Даты</dt><dd>3–10 мая</dd></div>
-            <div><dt>Ночей</dt><dd>7</dd></div>
+            <div><dt>Ночей</dt><dd>8</dd></div>
             <div><dt>Остров</dt><dd>Панглао, Бохол</dd></div>
           </dl>
           <p class="lede">Рабочая неделя у моря и два выходных на Бохоле.</p>
@@ -532,6 +663,14 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
         </div>
         <aside class="stub"><span class="sc"><span class="stub-code">TAG</span><span class="stub-date">03.05</span></span><div class="stamps"><span class="stamp a">Работа<small>04–08.05</small></span><span class="stamp b">Экскурсии</span></div><svg class="barcode" data-code="TAG0503" aria-hidden="true"></svg></aside>
       </article></div>
+
+      <div class="fan under three">
+        <button type="button" class="shot" data-photo data-cap="Река Лобок, Бохол · 9 мая" aria-label="Открыть снимок: река Лобок"><span class="shot-in"><img src="assets/shots/loboc.webp" width="900" height="1350" alt="река Лобок, пальмы и холмы" loading="lazy"><span class="shot-tag"><b>TAG</b>09.05</span></span></button>
+        <button type="button" class="shot" data-photo data-cap="Дорога через лес, Бохол · 9 мая" aria-label="Открыть снимок: дорога через лес"><span class="shot-in"><img src="assets/shots/forest.webp" width="800" height="1200" alt="дорога через лес" loading="lazy"><span class="shot-tag"><b>TAG</b>09.05</span></span></button>
+        <button type="button" class="shot" data-photo data-cap="Спуск к лодкам, Панглао · 10 мая" aria-label="Открыть снимок: спуск к морю и лодкам"><span class="shot-in"><img src="assets/shots/panglao.webp" width="800" height="1200" alt="спуск к морю и лодкам" loading="lazy"><span class="shot-tag"><b>TAG</b>10.05</span></span></button>
+      </div>
+
+      <figure class="cabin"><button type="button" class="panes" data-photo data-full="assets/wide/islands.webp" data-w="1400" data-h="691" data-alt="острова из окна самолёта" data-cap="Острова по дороге на Боракай" aria-label="Открыть снимок: острова из окна самолёта" style="--photo:url(assets/windows/islands.webp)"><span class="pane" style="--n:0"><i></i></span><span class="pane" style="--n:1"><i></i></span><span class="pane" style="--n:2"><i></i></span></button><figcaption>По дороге на Боракай</figcaption></figure>
 
       <div class="pw" id="leg-6"><article class="pass" data-i="6">
         <div class="main">
@@ -556,6 +695,13 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
         </div>
         <aside class="stub"><span class="sc"><span class="stub-code">MPH</span><span class="stub-date">11.05</span></span><div class="stamps"><span class="stamp a">Тусовка<small>11.05.26</small></span><span class="stamp b">Работа</span></div><svg class="barcode" data-code="MPH0511" aria-hidden="true"></svg></aside>
       </article></div>
+
+      <div class="fan under pair">
+        <button type="button" class="shot" data-photo data-cap="Берег с самолёта" aria-label="Открыть снимок: берег с самолёта"><span class="shot-in"><img src="assets/shots/coast.webp" width="900" height="1350" alt="берег с самолёта" loading="lazy"><span class="shot-tag"><b>MPH</b>в пути</span></span></button>
+        <button type="button" class="shot" data-photo data-cap="Закат из лодки" aria-label="Открыть снимок: закат в дверях лодки"><span class="shot-in"><img src="assets/shots/boat-sunset.webp" width="900" height="1350" alt="закат в дверях лодки" loading="lazy"><span class="shot-tag"><b>MPH</b>в пути</span></span></button>
+      </div>
+
+      <figure class="cabin"><button type="button" class="panes" data-photo data-full="assets/windows/clouds.webp" data-w="1340" data-h="760" data-alt="облака на закате из окна самолёта" data-cap="Облака по дороге в Себу" aria-label="Открыть снимок: облака на закате из окна самолёта" style="--photo:url(assets/windows/clouds.webp)"><span class="pane" style="--n:0"><i></i></span><span class="pane" style="--n:1"><i></i></span><span class="pane" style="--n:2"><i></i></span></button><figcaption>По дороге в Себу</figcaption></figure>
 
       <div class="pw" id="leg-7"><article class="pass" data-i="7">
         <div class="main">
@@ -589,13 +735,14 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
             <div class="via"><svg><use href="#i-plane"/></svg></div>
             <div class="pt to"><b class="ico"><svg role="img" aria-label="самолёт"><use href="#i-dep"/></svg></b><span>Домой</span></div>
           </div>
-          <p class="lede">Paalam, Pilipinas! 27 дней, 7 остановок, 5 островов.</p>
+          <p class="lede">Paalam, Pilipinas! 28 дней, 7 остановок, 5 островов.</p>
           <a class="film film-end" href="https://t.me/corpfromslums/146" target="_blank" rel="noopener"><span class="film-i"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span>Фильм о поездке<small>3,5 минуты · Telegram</small></span></a>
         </div>
         <aside class="stub"><span class="sc"><span class="stub-code">CEB</span><span class="stub-date">20.05</span></span><div class="stamps"><span class="stamp">Paalam<small>20.05.26</small></span></div><svg class="barcode" data-code="CEB0520" aria-hidden="true"></svg></aside>
       </article></div>
     </div>
   </div>
+  <button type="button" class="dusk" data-photo data-full="assets/shots/sunset.webp" data-w="1200" data-h="1500" data-cap="Закат, Эль-Нидо · 29 апреля" aria-label="Открыть снимок: закат над морем"><picture><source media="(max-width:639px)" srcset="assets/shots/sunset.webp" width="1200" height="1500"><img src="assets/wide/sunset.webp" width="2160" height="1040" alt="закат над морем" loading="lazy"></picture></button>
 </main>
 
 <footer class="foot">
@@ -638,7 +785,7 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
   miniBtn.type='button';miniBtn.className='minimap';miniBtn.setAttribute('aria-label','Свернуть мини-карту');miniBtn.appendChild(mini);
   var miniTag=document.createElement('span');miniTag.className='mm-tag';miniTag.setAttribute('aria-hidden','true');miniBtn.appendChild(miniTag);
   document.body.appendChild(miniBtn);
-  var maps=[map,mini],cap=document.querySelector('.mapcap .now');
+  var maps=[map,mini];
   var V=maps.map(function(m){return {gl:m.querySelector('.legs'),gs:m.querySelector('.stops'),mark:m.querySelector('.mark'),plane:m.querySelector('.m-plane'),surf:m.querySelector('.m-surf'),ico:m.querySelector('.m-ico'),stops:{}}});
   var gl=V[0].gl;
   function mk(d,c){var p=document.createElementNS(NS,'path');p.setAttribute('d',d);if(c)p.setAttribute('class',c);return p}
@@ -673,7 +820,7 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
     });
     var to=legs[i-1].to;
     V.forEach(function(v){Object.keys(v.stops).forEach(function(c){v.stops[c].classList.toggle('on',c===to)})});
-    cap.textContent=NAMES[i];miniTag.textContent=NAMES[i];
+    miniTag.textContent=NAMES[i];
     fly(legs[i-1]);
     document.querySelectorAll('.strip a').forEach(function(a){var n=+a.dataset.i;a.classList.toggle('on',n===i);a.classList.toggle('done',n<i);if(n===i&&a.scrollIntoView&&a.parentNode.parentNode.scrollWidth>a.parentNode.parentNode.clientWidth){var ol=a.parentNode.parentNode;ol.scrollTo({left:a.parentNode.offsetLeft-ol.clientWidth/2+a.parentNode.clientWidth/2,behavior:reduce?'auto':'smooth'})}});
   }
@@ -735,6 +882,30 @@ svg.nx{width:1.05em;height:1.05em;vertical-align:-.2em;color:var(--red)}
   if(phone.addEventListener)phone.addEventListener('change',packLogs);
   var packT;addEventListener('resize',function(){clearTimeout(packT);packT=setTimeout(packLogs,150)});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(packLogs);
+
+  // photo stubs: the fan opens when it comes into view, a tap shows the whole photograph
+  var fans=document.querySelectorAll('.fan');
+  if('IntersectionObserver' in window){var fanIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('open');fanIO.unobserve(e.target)}})},{threshold:.35});fans.forEach(function(f){fanIO.observe(f)})}
+  else fans.forEach(function(f){f.classList.add('open')});
+  var photos=[].slice.call(document.querySelectorAll('[data-photo]')),view=document.createElement('dialog');
+  view.className='view';view.setAttribute('aria-label','Снимки поездки');
+  view.innerHTML='<button type="button" class="x" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="pv" aria-label="Предыдущий снимок"><svg aria-hidden="true"><use href="#i-chev"/></svg></button><button type="button" class="nx" aria-label="Следующий снимок"><svg aria-hidden="true"><use href="#i-chev"/></svg></button><ul></ul>';
+  document.body.appendChild(view);
+  var row=view.querySelector('ul');
+  function step(d){row.scrollBy({left:d*row.clientWidth,behavior:reduce?'auto':'smooth'})}
+  photos.forEach(function(b,n){b.addEventListener('click',function(){
+    if(!view.showModal)return;
+    if(!row.children.length)photos.forEach(function(p){var im=p.querySelector('img'),li=document.createElement('li'),pic=new Image(),c=document.createElement('p');
+      var d=p.dataset;pic.loading='lazy';pic.width=d.w||im.getAttribute('width');pic.height=d.h||im.getAttribute('height');pic.alt=im?im.alt:d.alt;pic.src=d.full||im.getAttribute('src');c.textContent=p.dataset.cap;li.appendChild(pic);li.appendChild(c);row.appendChild(li)});
+    view.showModal();row.scrollTo({left:n*row.clientWidth,behavior:'instant'});
+  })});
+  // the hero bay opens its own photograph from the row
+  document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){var im=document.querySelector('[data-photo] img[src$="'+b.dataset.open+'"]');if(im)im.closest('[data-photo]').click()})});
+  view.querySelector('.x').addEventListener('click',function(){view.close()});
+  view.querySelector('.pv').addEventListener('click',function(){step(-1)});
+  view.querySelector('.nx').addEventListener('click',function(){step(1)});
+  row.addEventListener('click',function(e){if(e.target.tagName!=='IMG')view.close()});
+  view.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
 
   // Share: inside Telegram a chat picker with the bot link to this trip, elsewhere the system share sheet or the clipboard
   document.querySelectorAll('[data-share]').forEach(function(b){

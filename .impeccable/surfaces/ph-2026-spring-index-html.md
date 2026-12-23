@@ -7,7 +7,7 @@ related_targets: []
 
 # Surface: spring 2026 trip page (ph-2026-spring/index.html)
 
-Mode: Experience. Personal travel journal page, read mostly on a phone by its owner. Russian copy, past tense. No photos.
+Mode: Experience. Personal travel journal page, read mostly on a phone by its owner. Russian copy, past tense. Photos and video frames: the owner's own only (added December 2026).
 Source content: the stops, dates, transport legs and activities from the previous version of the page (facts kept, rewritten as a journal). Tagline from the owner's own route poster: «Солнце · Море · Ром и кола · Свобода».
 
 ## Direction contract

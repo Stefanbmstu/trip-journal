@@ -468,7 +468,7 @@
     ],
     "donts": [
       "Don't fall back to a vertical timeline of rounded cards with coloured dots, or embed a Google map.",
-      "Don't add photographs, stand-in or otherwise.",
+      "Don't add stand-in or generated photographs, loose photo blocks outside the ticket forms, or a gallery grid; no recognisable faces of other people, no metadata in the files.",
       "Don't add a second raised surface or any shadow beyond the one ticket drop shadow and the slot well.",
       "Don't lighten field labels below #5a6690 on stub paper.",
       "Don't use the chart label colours (#7388c2, #a9bcf0) outside map annotation; both are under 4.5:1 on their grounds.",

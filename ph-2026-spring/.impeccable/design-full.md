@@ -26,7 +26,7 @@ colors:
 typography:
   display:
     fontFamily: "Unbounded, Arial Black, sans-serif"
-    fontSize: "clamp(40px, 11.6vw, 96px)"
+    fontSize: "clamp(34px, 11.6vw, 96px)"
     fontWeight: 800
     lineHeight: 0.92
     letterSpacing: "-0.03em"
@@ -129,7 +129,7 @@ This file describes one world only: the spring 2026 Philippines trip page (`inde
 
 The trip is told as a stack of boarding passes, one per leg, printed on white ticket stock and laid on a drenched Philippine-blue ground. The flag supplies the entire palette and its devices: blue for the field, red for ink stamps, arrows and the livery stripe, sun yellow for the eight-ray sun and for whatever is live on the route. The page opens on a master pass that prints out of a kiosk slot under a slowly turning sun, then hands over to a sticky route strip and a hand-drawn SVG chart of the archipelago, where each leg's arc draws as its pass comes into view and the pass's rubber stamp slams onto its stub.
 
-Density is ticket-like: big IATA codes, small spaced condensed caps for field labels, tabular numbers, dashed perforation rules. The prose is short (a one-line lede per pass, then a terse day log). There are no photographs; the map, the flag mark, the sun and the stamps carry all the imagery.
+Density is ticket-like: big IATA codes, small spaced condensed caps for field labels, tabular numbers, dashed perforation rules. The prose is short (a one-line lede per pass, then a terse day log). The owner's photographs and video frames join the map, the flag mark, the sun and the stamps: cut-outs whose sky is the page or the paper, photo stubs tucked under passes, cabin windows.
 
 **Key Characteristics:**
 - Drenched flag-blue ground in three depths (field, journey, night bars); white ticket stock on top.
@@ -153,7 +153,7 @@ The flag's tricolour plus its sun, on paper-white stock and blue-black ink.
 - **Stamp Red** (#b80e20): Rubber-stamp ink only. One step deeper than Flag Red because stamps print with `mix-blend-mode: multiply` and a grain mask on pale stub paper.
 
 ### Tertiary
-- **Sun Yellow** (#fcd116): The eight-ray sun mark (hero and footer), the active route-strip stop, completed strip codes, done and live map arcs, the travelling plane marker, focus rings, text selection, map caption highlight, the "Mabuhay!" greeting.
+- **Sun Yellow** (#fcd116): The eight-ray sun mark (hero and footer), the active route-strip stop, completed strip codes, done and live map arcs, the travelling plane marker, focus rings, text selection, the "Mabuhay!" greeting.
 
 ### Neutral
 - **Ticket Paper** (#f7f8fc): Pass body and map landmass (a near-identical #f2f5fd on the chart).
@@ -163,7 +163,7 @@ The flag's tricolour plus its sun, on paper-white stock and blue-black ink.
 - **Ink Label** (#5a6690): Field labels (dt) and perforation dots. Holds 4.9:1 on stub paper; do not go lighter.
 - **Rule Line** (#d5dbea): Dashed field separators and the livery block hairline.
 - **Chart Sea** (#1550c0): The map's sea, deepening through a four-step bathymetry ramp (#0f47b3, #0a3ea6, #06359a, #022d8c) toward Blue Deep.
-- **Motto Tint** (#dfe6ff) and **Night Text** (#b9c6ef): Pale-blue text on the blue fields (motto, map caption, footer).
+- **Motto Tint** (#dfe6ff) and **Night Text** (#b9c6ef): Pale-blue text on the blue fields (motto, cabin window captions, footer).
 - **White** (#ffffff): Default text on every blue field (hero title, date tag, back link, strip codes, map code-flag text).
 - **Chart Label, Land** (#7388c2): Island names set on the landmass (Лусон, Самар, Минданао, Палаван). Measured 3.19:1 on #f2f5fd: below 4.5:1, accepted only as large uppercase map annotation (14.5px 600, 17px on phones); never for reading text.
 - **Chart Label, Water** (#a9bcf0): Sea names (at 0.8 opacity) and island names that sit on water (`.isl.w`, at 0.9 opacity: Миндоро, Панай, Бохол). Measured over the lightest sea #1550c0: 3.79:1 solid, 3.36:1 at 0.9, 2.97:1 at 0.8; 4.6–6.3:1 over the deepest ramp step #022d8c. Below 4.5:1 on light sea; map annotation only.
@@ -184,11 +184,11 @@ All three are self-hosted from `ph-2026-spring/fonts/` (Fontsource, OFL, latin +
 **Character:** A wide, round, heavy display face for the trip's name against a tight airline-ticket condensed face for codes and labels, with a plain Cyrillic-friendly grotesque for reading.
 
 ### Hierarchy
-- **Display** (Unbounded 800, clamp(40px, 11.6vw, 96px), 0.92, -0.03em): "Филиппины" in the hero only. Unbounded 600 also sets the red date tag (clamp(17px, 4.4vw, 30px), so 30px at most) and the farewell lede on the final pass (clamp(18px, 4.6vw, 24px), 1.32).
+- **Display** (Unbounded 800, clamp(34px, 11.6vw, 96px), 0.92, -0.03em): "Филиппины" in the hero only. Unbounded 600 also sets the red date tag (clamp(17px, 4.4vw, 30px), so 30px at most) and the farewell lede on the final pass (clamp(18px, 4.6vw, 24px), 1.32).
 - **Headline** (Fira Sans Extra Condensed 800, clamp(50px, 14vw, 80px), 0.86): IATA codes on leg passes. Same face at 40px on the stub (36px under 640px), min(52px, 5.8cqi) in the master route chain (all eight codes and seven chevrons on one line, justified edge to edge; about 17px on a 375px phone), 19px in the route strip, 18px on map code flags.
 - **Title** (Golos Text 500, 17px, 1.45, max 52ch): The one-line lede on each pass; the master pass's passenger fields at 600 17px.
 - **Body** (Golos Text 400, 15px, 1.5): Day-log items in Ink Muted. Field values at 600 16px with tabular numerals.
-- **Label** (Fira Sans Extra Condensed 600, 12px, 0.1em, uppercase): Field labels (dt). The same voice at 13px/0.09em for the pass kind line, transport mode and day-log headings; 13px/0.08em for the map caption; 15px/0.06em for the back link.
+- **Label** (Fira Sans Extra Condensed 600, 12px, 0.1em, uppercase): Field labels (dt). The same voice at 13px/0.09em for the pass kind line, transport mode and day-log headings; 13px/0.08em for the cabin window captions; 15px/0.06em for the back link.
 - **Stamp** (Fira Sans Extra Condensed 800, 18px, 0.07em, uppercase; 16px under 640px): Stamp words; the date line beneath at 700 12.5px/0.1em.
 - **Chart labels** (Fira Sans Extra Condensed): island names 600 14.5px/0.1em uppercase (17px/0.05em under 640px); sea names 500 17px/0.12em (22px/0.08em under 640px), small seas 12.5px; graticule ticks and scale 500 13px (17px under 640px).
 
@@ -213,7 +213,7 @@ Depth is physical and singular: paper lying on a blue table. Each pass wrapper c
 - **Livery hairline** (`box-shadow: 0 0 0 1px #d5dbea, 0 1px 2px rgba(10,22,54,.12)`): The flag block in the pass header.
 
 ### Named Rules
-**The One Paper Layer Rule.** Passes are the only raised surface. Strip, map and footer are flat bands of the blue field.
+**The One Paper Layer Rule.** Passes and the photo stubs tucked behind them are the only raised surfaces, under the same shadow. Strip, map and footer are flat bands of the blue field.
 
 ## Shapes
 
@@ -257,11 +257,13 @@ These apply to the spring 2026 page only.
 - **Do** reserve Sun Yellow on the route for live and completed state.
 - **Do** stamp each pass once on arrival and show the finished state under reduced motion.
 - **Do** generate barcodes as real Code 128 from the stub code, not as decorative stripes.
+- **Do** use only the owner's real photographs and video frames, and give each one a job in the ticket world: a cut-out landscape whose sky is the page's blue (the hero bay and the full-width El Nido beach between the PPS and ENI passes, the next pass's photo stubs standing on its sand), one torn-off panorama strip with its natural sky, perforated top and bottom and slipped under the pass (Tops Lookout over Cebu only: the whole width of the photo with the square; on wide screens it runs off the right edge), one sunset at the end whose sky melts into the blue under the farewell pass and whose shore sinks into the footer, a cut-out standing on a pass edge (the pagoda only), photo stubs tucked under a pass and fanned out above or below it (portrait, or landscape when the shot is wide; never printed inside the pass), one photograph through three cabin windows on flight legs. Pick the most beautiful frame, not a passing one: sky, horizon, boats, the whole view, taken from the original clip; never another author's footage (the drone and underwater shots in the film are from someone else's video); every photograph opens in the swipeable viewer.
+- **Do** leave a stop without pictures when there are none from it (Manila, Boracay).
 
 ### Don't:
 - **Don't** fall back to a vertical timeline of rounded cards with coloured dots, or embed a Google map.
-- **Don't** add photographs, stand-in or otherwise.
-- **Don't** add a second raised surface or any shadow beyond the one ticket drop shadow and the slot well.
+- **Don't** add stand-in or generated photographs, loose photo blocks outside the ticket forms, or a gallery grid; no recognisable faces of other people, no metadata in the files.
+- **Don't** add another raised surface or any shadow beyond the one ticket drop shadow and the slot well.
 - **Don't** lighten field labels below #5a6690 on stub paper.
 - **Don't** use the chart label colours (#7388c2, #a9bcf0) outside map annotation; both are under 4.5:1 on their grounds.
 - **Don't** carry these tokens, the livery, or the boarding-pass form onto another trip page or the home page.

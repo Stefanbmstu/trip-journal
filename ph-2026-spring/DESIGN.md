@@ -23,7 +23,7 @@ colors:
 typography:
   display:
     fontFamily: "Unbounded, Arial Black, sans-serif"
-    fontSize: "clamp(40px, 11.6vw, 96px)"
+    fontSize: "clamp(34px, 11.6vw, 96px)"
     fontWeight: 800
     lineHeight: 0.92
     letterSpacing: "-0.03em"
@@ -124,22 +124,24 @@ Spacing: pass-inset 22px, pass-inset-mobile 18px, field-row 12px, field-col 18px
 Radius: livery 2px, focus 4px, tag 6px, chip 8px, stamp 10px, pass 16px, pill 999px
 North Star: "Boarding passes in Philippine flag livery"
 Rules:
-- The Flag-Only Palette Rule. Every hue on the page comes from the Philippine flag (blue, red, white, sun yellow) or is a tonal step of one.
+- The Flag-Only Palette Rule. Every hue on the page comes from the Philippine flag (blue, red, white, sun yellow) or is a tonal step of one; photographs keep their natural colour.
 - The Sun Means Live Rule. Sun yellow on the route marks the present: the active stop, the live arc, the moving marker.
 - The Code Is the Headline Rule. On a leg pass the largest type is always the pair of three-letter codes, departure in Ink and arrival in Flag Blue.
-- The One Paper Layer Rule. Passes are the only raised surface.
+- The One Paper Layer Rule. Passes and the photo stubs tucked behind them are the only raised surfaces, under the same shadow.
 Elevation:
 - Ticket on table: filter: drop-shadow(0 14px 22px rgba(0,12,50,.38))
 - Printer slot: inset 0 3px 6px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.25)
 - Livery hairline: 0 0 0 1px #d5dbea, 0 1px 2px rgba(10,22,54,.12)
 Don't:
 - Don't fall back to a vertical timeline of rounded cards with coloured dots, or embed a Google map.
-- Don't add photographs, stand-in or otherwise.
-- Don't add a second raised surface or any shadow beyond the one ticket drop shadow and the slot well.
+- Don't add stand-in or generated photographs, loose photo blocks outside the ticket forms, or a gallery grid; no recognisable faces of other people, no metadata in the files.
+- Don't add another raised surface or any shadow beyond the one ticket drop shadow and the slot well.
 - Don't lighten field labels below #5a6690 on stub paper.
 - Don't use the chart label colours (#7388c2, #a9bcf0) outside map annotation; both are under 4.5:1 on their grounds.
 - Don't carry these tokens, the livery, or the boarding-pass form onto another trip page or the home page.
 Do:
+- Do use only the owner's real photographs and video frames, and give each one a job in the ticket world: a cut-out landscape whose sky is the page's blue (the hero bay and the full-width El Nido beach between the PPS and ENI passes, the next pass's photo stubs standing on its sand), one torn-off panorama strip with its natural sky, perforated top and bottom and slipped under the pass (Tops Lookout over Cebu only: the whole width of the photo with the square; on wide screens it runs off the right edge), one sunset at the end whose sky melts into the blue under the farewell pass and whose shore sinks into the footer, a cut-out standing on a pass edge (the pagoda only), photo stubs tucked under a pass and fanned out above or below it (portrait, or landscape when the shot is wide; never printed inside the pass), one photograph through three cabin windows on flight legs. Pick the most beautiful frame, not a passing one: sky, horizon, boats, the whole view, taken from the original clip; never another author's footage (the drone and underwater shots in the film are from someone else's video); every photograph opens in the swipeable viewer.
+- Do leave a stop without pictures when there are none from it (Manila, Boracay).
 - Do keep every hue on the page within the flag: #0038a8 family, #ce1126 / #b80e20, #fcd116, paper and ink.
 - Do give every pass the livery header: flag block plus the 50/50 blue/red 3px rule.
 - Do set codes in Fira Sans Extra Condensed 800 and labels in its 600 at 12px/0.1em uppercase in Ink Label.
