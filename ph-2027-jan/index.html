@@ -3,7 +3,8 @@
 <script src="../lang.js"></script>
 <title>Пиратская вылазка: Корон — Эль-Нидо</title>
 <meta name="theme-color" content="#120904">
-<link rel="preload" as="image" href="assets/cover/hero.webp" fetchpriority="high"><link rel="preload" as="image" href="assets/cover/rail.webp"><link rel="preload" as="image" href="assets/cover/flag.webp"><link rel="preload" as="font" type="font/woff2" href="assets/fonts/marck-400-latin.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/fonts/marck-400-cyrillic.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/fonts/oldstandard-700-cyrillic.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/fonts/ptserif-400-cyrillic.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/cover/hero.webp" fetchpriority="high"><link rel="preload" as="image" href="assets/cover/flag.webp" fetchpriority="high"><link rel="preload" as="image" href="assets/cover/lantern.webp" fetchpriority="high"><link rel="preload" as="image" href="assets/cover/mast-top.webp"><link rel="preload" as="image" href="assets/cover/mast-shaft.webp"><link rel="preload" as="image" href="assets/cover/rig.webp"><link rel="preload" as="image" href="assets/cover/rail.webp"><link rel="preload" as="font" type="font/woff2" href="assets/fonts/marck-400-latin.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/fonts/marck-400-cyrillic.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/fonts/oldstandard-700-cyrillic.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/fonts/ptserif-400-cyrillic.woff2" crossorigin>
+<script>document.documentElement.classList.add('dawn');setTimeout(()=>document.documentElement.classList.remove('dawn'),2500)</script>
 <style>
 @font-face{font-family:'Marck Script';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/marck-400-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Marck Script';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/marck-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -51,6 +52,9 @@ html[data-lang=en] .coin>span{transform:rotateY(180deg)}
 html[data-lang=en] .coin i:after{background-position:100% 0}
 
 /* ——— обложка: закат над Короном, мачты, флаг и фонарь ——— */
+/* пока картинки обложки в пути, видны размытый закат и текст; потом вся сцена проявляется разом */
+.hero>img,.mast,.flag,.lantern,.rail{transition:opacity .45s}
+.dawn .hero>img,.dawn .mast,.dawn .flag,.dawn .lantern,.dawn .rail{opacity:0}
 .hero{min-height:100svh;display:grid;align-items:end;position:relative;overflow:hidden;isolation:isolate;color:var(--cream);background:#2c3a3a url(data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADwBACdASoYABAAPpE4l0eloyIhMAgAsBIJZACdMoMjkn/UoHwAQT6AorICHsqYOAAA/gWereJ9Y0aI9RbB2jezRVGyLhvL9y725zkAcZOab0oU1Uu7ko5m/+DLeClPbvJr28m/9WMKOEWJAcJK7V21BLPKKgkDDX508ajRYgini0yXg/WTihcVaPbUNldjqWVTdOLvbh4hFxfi+SuEZv1TOAAAAA==) center/cover}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(1.04) contrast(1.06) brightness(.95)}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#07131a66,transparent 25%,#0000 50%,#140b0566 66%,#140b05c4 84%,#1d0f07)}
@@ -329,6 +333,8 @@ footer small{display:block;line-height:1.5;padding:10px 16px;font-size:11px;opac
 const cv=document.querySelector('.hero .flag');if(!cv)return;const ctx=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const FW=640,FH=462,off=document.createElement('canvas');off.width=FW;off.height=FH;const o=off.getContext('2d');
 const cloth=new Image();cloth.onload=()=>{o.drawImage(cloth,0,0,FW,FH);draw(performance.now())};cloth.src='assets/cover/flag.webp';
+const ready=i=>(i.decode?i.decode():Promise.resolve()).catch(()=>{}),pic=n=>{const i=new Image();i.src=`assets/cover/${n}.webp`;return i};
+Promise.all([cloth,...document.querySelectorAll('.hero img'),pic('rail'),pic('mast-top'),pic('mast-shaft')].map(ready)).then(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('dawn')));
 let W=0,H=0,dpr=1,run=false,t0=performance.now();
 const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr};
 const draw=now=>{const t=(now-t0)/1000;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
@@ -623,7 +629,8 @@ LANG.init({dict:EN,pinned:'nav,.pop,.desk',
 <script>
 (()=>{ // после обложки тихо догружаем отложенные картинки: прыжок по разделам не застаёт пустой стол
 const warm=()=>{const imgs=[...document.querySelectorAll('img[loading="lazy"]')].filter(i=>i.getClientRects().length);
- let k=0;const step=()=>{imgs.slice(k,k+=12).forEach(i=>{i.loading='eager';i.decode&&i.decode().catch(()=>{})});if(k<imgs.length)setTimeout(step,120)};step()};
+ // по две за раз и по порядку страницы: обложка в это время не дёргается
+ let k=0;const next=()=>{const i=imgs[k++];if(!i)return;i.fetchPriority='low';i.loading='eager';(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>idle(next,{timeout:400}))};next();next()};
 const idle=window.requestIdleCallback||(f=>setTimeout(f,300));
 if(document.readyState==='complete')idle(warm,{timeout:1500});else addEventListener('load',()=>idle(warm,{timeout:1500}));
 })();
