@@ -185,6 +185,11 @@ html:not([data-lang=en]) .lang span:first-child,html[data-lang=en] .lang span:la
 .roomy .desc{display:block;text-wrap:pretty}
 .empty{padding:28px 0;color:var(--muted);font-size:15px}
 
+/* смена языка */
+.under,.year{position:relative}
+.map .grid{transition:opacity .25s}
+.map.orbit .grid{opacity:0}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pin.on .dot::after{display:none}.map.drawn .route{opacity:1}}
 </style>
 </head>
@@ -382,6 +387,7 @@ html:not([data-lang=en]) .lang span:first-child,html[data-lang=en] .lang span:la
   }
   var settleT=0;
   function settle(){
+    map.classList.remove('orbit');
     buildGrid();layoutLabels();
     var t=active&&byId(active);
     if(t&&t.route){routeEl.style.setProperty('--dur',(REDUCED?0:1)+'s');map.classList.remove('drawn');void map.offsetWidth;map.classList.add('drawn')}else map.classList.remove('drawn');
@@ -403,7 +409,7 @@ html:not([data-lang=en]) .lang span:first-child,html[data-lang=en] .lang span:la
     var labelAll=sp.la<=13||!!active&&false;
     var order=all.slice().sort(function(a,b){return (b.on?1:0)-(a.on?1:0)||a.i-b.i});
     var allow=function(p){return p.on||(!active&&sp.la<=14)||(active&&sp.la<=14)};
-    pinList.forEach(function(p){p.lbl.classList.remove('on')});
+    var keep=[];
     order.forEach(function(p){
       if(!allow(p))return;
       var w=lblW[p.k]||60,h=14,sides=[p.side,'r','l','t','b'].filter(function(s,i,a){return a.indexOf(s)===i}),best=null;
@@ -417,8 +423,9 @@ html:not([data-lang=en]) .lang span:first-child,html[data-lang=en] .lang span:la
           if(landAt(sc.cx+(px-W/2)/(sc.s*sp.cs),sc.cy-(py-H/2)/sc.s))sc2++}
         var score=sc2*3+si;if(!best||score<best.score)best={s:s,r:r,score:score};
       });
-      if(best){p.el.dataset.side=best.s;placed.push(best.r);p.lbl.classList.add('on')}
+      if(best){p.el.dataset.side=best.s;placed.push(best.r);keep.push(p)}
     });
+    pinList.forEach(function(p){p.lbl.classList.toggle('on',keep.indexOf(p)>-1)});
     SEA_EL.forEach(function(se){
       var s=se.d,el=se.el,ok=sp.la>=s.z[0]&&sp.la<=s.z[1];
       if(ok){var lon=s.lon+360*Math.round((sc.cx-s.lon)/360),x=W/2+(lon-sc.cx)*sc.s*sp.cs,y=H/2-(s.lat-sc.cy)*sc.s;
@@ -553,6 +560,16 @@ html:not([data-lang=en]) .lang span:first-child,html[data-lang=en] .lang span:la
     });
   }
 
+  function relist(){
+    listEl.querySelectorAll('.trip').forEach(function(a){
+      var t=byId(a.dataset.id),q=function(s,v){var e=a.querySelector(s);if(e)e.textContent=v};
+      a.querySelector('.tile').setAttribute('aria-label',L('Показать на карте: ','Show on the map: ')+tx(t,'title'));
+      q('.when span',tx(t,'period'));q('.stamp',L('план','plan'));q('.open',tx(t,'title'));
+      q('.meta',tx(t,'length')+' · '+count.apply(0,[t.places.length].concat(N_PLACE)));q('.desc',tx(t,'desc').replace(/\.$/,''))});
+    listEl.querySelectorAll('.year').forEach(function(y){var g=y.querySelector('h2').textContent;
+      y.querySelector('span').textContent=count.apply(0,[shown.filter(function(t){return year(t)===g}).length].concat(N_TRIP))});
+  }
+
   /* ---- шапка, фильтры, переключатель вида ---- */
   function headline(){
     var all={},cc={};TRIPS.forEach(function(t){cc[t.country]=1;t.places.forEach(function(k){all[k]=1})});
@@ -577,9 +594,8 @@ html:not([data-lang=en]) .lang span:first-child,html[data-lang=en] .lang span:la
     Array.prototype.forEach.call($('chips').children,function(b){b.firstChild.nodeValue=(b.dataset.c==='all'?L('Все','All'):country(b.dataset.c))+' '});
     pinList.forEach(function(p){var d=PLACES[p.k];p.lbl.textContent=L(d.name,d.en||d.name)});
     SEA_EL.forEach(function(s){s.el.innerHTML=L(s.d.t,s.d.en)});
-    headline();renderList();refreshPins();
+    headline();if(shown.length)relist();else renderList();refreshPins();
     var t=active&&byId(active);if(t)pillText(t);
-    document.querySelectorAll('.trip').forEach(function(a){a.classList.toggle('hl',a.dataset.id===active)});
     measure();if(started)layoutLabels();
   }
   function setFilter(c){
@@ -596,19 +612,53 @@ html:not([data-lang=en]) .lang span:first-child,html[data-lang=en] .lang span:la
 
   function measureStage(){var r=map.getBoundingClientRect();W=r.width;H=r.height;document.documentElement.style.setProperty('--stage-h',(stage.offsetHeight)+'px')}
 
+  /* ---- смена языка: карта облетает земной шар, строки прокручиваются ---- */
+  var endRoll=null,spinT=0,MID='cubic-bezier(.6,0,.2,1)';
+  /* строки прокручиваются: старая уходит вверх ровно настолько, насколько новая выходит снизу */
+  function roll(swap,sel){
+    if(endRoll)endRoll();
+    var els=LANG.seen(sel),boxes=[].slice.call(document.querySelectorAll('.trip,.year')),
+      tops=boxes.map(function(b){return b.getBoundingClientRect().top+scrollY}),
+      old=els.map(function(el){var g=el.cloneNode(true);g.setAttribute('aria-hidden','true');g.removeAttribute('id');g.inert=true;
+        if(getComputedStyle(el).position!=='absolute')g.style.cssText='position:absolute;margin:0;pointer-events:none;left:'+el.offsetLeft+'px;top:'+el.offsetTop+'px;width:'+(el.offsetWidth+1)+'px';
+        return {g:g,html:el.innerHTML,y:el.getBoundingClientRect().top}});
+    swap();
+    var anims=[],y0=Math.min.apply(0,old.map(function(o){return o.y}));
+    els.forEach(function(el,i){var o=old[i];if(el.innerHTML===o.html||!el.isConnected)return;
+      var opt={duration:620,delay:Math.min(260,(o.y-y0)*.45),easing:MID,fill:'both'};
+      el.parentNode.appendChild(o.g);
+      anims.push(o.g.animate([{translate:'0 0',clipPath:'inset(0 -8px 0 -8px)'},{translate:'0 -100%',clipPath:'inset(100% -8px 0 -8px)'}],opt),
+        el.animate([{translate:'0 100%',clipPath:'inset(0 -8px 100% -8px)'},{translate:'0 0',clipPath:'inset(0 -8px 0 -8px)'}],opt))});
+    boxes.forEach(function(b,i){var d=tops[i]-b.getBoundingClientRect().top-scrollY;if(Math.abs(d)>.5)anims.push(b.animate([{translate:'0 '+d+'px'},{translate:'0 0'}],{duration:620,easing:MID}))});
+    var end=endRoll=function(){if(endRoll===end)endRoll=null;anims.forEach(function(a){a.cancel()});old.forEach(function(o){o.g.remove()})};
+    Promise.all(anims.map(function(a){return a.finished})).then(end,function(){});
+  }
+  var LIST='.sub,.year span,.when,.trip h3,.trip .meta,.trip .desc,.pill b,.pill em';
+  /* карта облетает земной шар и возвращается на место */
+  function mapSeen(){var r=map.getBoundingClientRect();return started&&!stage.hidden&&r.bottom>40&&r.top<innerHeight}
+  function spin(swap,east){
+    clearTimeout(spinT);
+    if(!mapSeen()){roll(swap,LIST);return}
+    orbit(east);
+    spinT=setTimeout(function(){roll(swap,LIST)},120);
+  }
+  function orbit(east){
+    cancelAnimationFrame(anim);
+    var t=active&&byId(active),to=t?fit([t]):fit(shown),dur=1900,t0=performance.now(),far=Math.log(Math.max(W/360/.85,H/170)*1.04),near=Math.log(to.s),c0=east?to.cx-360:to.cx,dir=east?360:-360;
+    map.classList.add('moving','orbit');map.classList.remove('drawn');
+    (function step(now){
+      var p=Math.min(1,Math.max(0,(now-t0)/dur)),k=Math.pow(Math.sin(Math.PI*p),.7);
+      if(p<1){apply({cx:c0+dir*ease(p),cy:to.cy+(4-to.cy)*k,s:Math.exp(near+(far-near)*k)});anim=requestAnimationFrame(step)}
+      else{apply(to);map.classList.remove('moving');settle()}
+    })(t0);
+  }
   /* ---- запуск ---- */
   var started=false;
   if(window.LANG)LANG.init({
     dict:{'Карта':'Map','Список':'List','Личный журнал путешествий: карта мест и поездки.':'A personal travel journal: a map of places and the trips.',
       'Фильтр по странам':'Filter by country','Вид':'View','Карта поездок':'Map of the trips','Показать все поездки':'Show all trips'},
     change:function(){if(started)relabel()},
-    /* слова коротко сдвигаются вверх, новые встают на их место */
-    play:function(swap){
-      var sel='.sub,.year span,.when,.trip h3,.trip .meta,.trip .desc,.lbl.on,.sea.on,.chip,.seg button,.pill b,.pill em';
-      var old=LANG.seen(sel).map(function(el){return el.animate([{opacity:0,translate:'0 -5px',offset:1}],{duration:130,easing:'ease-in',fill:'forwards'})});
-      setTimeout(function(){swap();old.forEach(function(a){a.cancel()});
-        LANG.seen(sel).forEach(function(el){el.animate([{opacity:0,translate:'0 7px'}],{duration:380,easing:'cubic-bezier(.22,1,.36,1)'})})},130);
-    }});
+    play:function(swap){spin(swap,LANG.now==='en')}});
   headline();buildBar();renderList();refreshPins();
   measureStage();
   var home=fit(shown);var intro=REDUCED?home:{cx:home.cx-6,cy:home.cy+3,s:Math.min(W/360/.85,H/170)*1.1};
